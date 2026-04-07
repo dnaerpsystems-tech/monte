@@ -1,0 +1,24 @@
+{
+  "description": "zatca phase 2 integration",
+  "name": "solution/zatca",
+  "version": "1.0.0",
+  "homepage": "https://solutionerp.com/",
+  "type": "project",
+  "authors": [
+    {
+      "name": "anoop",
+      "email": "anoopmb12@gmail.com"
+    }
+  ],
+  "repositories": [
+    {
+      "type": "vcs",
+      "url": "https://lab.solutionerpcorporate.com/anoopmb/php-zatca-xml.git"
+    }
+  ],
+  "require": {
+    "chillerlan/php-qrcode": "3.4.1"
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true
+}

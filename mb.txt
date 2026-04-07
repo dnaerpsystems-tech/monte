@@ -1,0 +1,1420 @@
+16-12-2025, 10:15 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '2576' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+16-12-2025, 10:15 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '2575' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+16-12-2025, 10:15 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '2576' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+16-12-2025, 10:17 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3124' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+16-12-2025, 11:32 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '2576' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+16-12-2025, 13:41 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '1256' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+16-12-2025, 13:41 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '1259' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+16-12-2025, 13:41 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '2576' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+16-12-2025, 16:17 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3125' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+16-12-2025, 16:27 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3126' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+16-12-2025, 16:29 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3127' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+17-12-2025, 09:27 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3035' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+17-12-2025, 09:53 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3128' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+17-12-2025, 10:45 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3129' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+17-12-2025, 10:53 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3130' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+17-12-2025, 10:56 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3131' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+17-12-2025, 10:59 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3132' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+18-12-2025, 10:31 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3133' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+18-12-2025, 10:36 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3134' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+18-12-2025, 11:36 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3135' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+18-12-2025, 13:27 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3136' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+18-12-2025, 15:23 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '2364' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+18-12-2025, 15:23 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '2364' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+18-12-2025, 15:25 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3137' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+20-12-2025, 11:16 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3138' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+20-12-2025, 11:18 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3139' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+20-12-2025, 12:47 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3140' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+20-12-2025, 13:31 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3141' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+20-12-2025, 13:40 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3142' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+20-12-2025, 13:42 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3143' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+20-12-2025, 13:50 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3144' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+20-12-2025, 14:14 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3145' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 08:55 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '559' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 08:55 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '559' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 08:56 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '1073' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 08:56 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '1073' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 08:56 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3137' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 08:56 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3137' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 11:04 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3149' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 11:09 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3150' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 11:14 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3151' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 11:38 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3151' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 11:51 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '557' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 11:51 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '557' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 11:52 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '556' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 11:52 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '556' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 11:52 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '1176' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 11:52 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '1176' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 11:53 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '1176' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 11:53 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '1176' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 12:04 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3155' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 12:08 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3156' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 12:09 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3156' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 12:13 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3157' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 12:20 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3158' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 12:26 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3159' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 12:28 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3160' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 12:31 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3161' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 12:35 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3162' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 12:37 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3163' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 14:34 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3164' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 14:35 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3165' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 14:37 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3166' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 16:06 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3167' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 16:10 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3168' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 16:27 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3168' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 16:33 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3169' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+21-12-2025, 16:35 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3170' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+22-12-2025, 12:14 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3168' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+22-12-2025, 12:14 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3171' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+22-12-2025, 13:07 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3172' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+22-12-2025, 13:27 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3173' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+23-12-2025, 10:38 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '603' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+23-12-2025, 10:38 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '603' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+23-12-2025, 10:41 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '629' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+23-12-2025, 10:41 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '629' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+23-12-2025, 10:42 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '636' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+23-12-2025, 10:42 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '636' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+23-12-2025, 10:43 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '622' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+23-12-2025, 10:43 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '622' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+23-12-2025, 10:44 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '622' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+23-12-2025, 10:44 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '622' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+23-12-2025, 10:45 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '844' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+23-12-2025, 10:45 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '844' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+23-12-2025, 10:46 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '1661' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+23-12-2025, 10:46 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '1661' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+23-12-2025, 10:47 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '1936' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+23-12-2025, 10:47 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '1936' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+23-12-2025, 10:48 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '2774' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+23-12-2025, 10:48 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '2774' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+23-12-2025, 10:50 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '2801' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+23-12-2025, 10:50 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '2801' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+23-12-2025, 11:29 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '346' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+23-12-2025, 11:29 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '346' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+23-12-2025, 12:25 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3183' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+23-12-2025, 12:28 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3184' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+23-12-2025, 12:30 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3185' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+23-12-2025, 12:42 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3185' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+23-12-2025, 13:34 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3186' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+23-12-2025, 13:39 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3187' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+23-12-2025, 16:18 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3188' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+23-12-2025, 16:21 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3189' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+23-12-2025, 16:29 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3190' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+23-12-2025, 17:14 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3191' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+24-12-2025, 11:19 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3192' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+24-12-2025, 11:22 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3193' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+24-12-2025, 12:24 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3194' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+24-12-2025, 12:29 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3194' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+24-12-2025, 17:12 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3195' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+24-12-2025, 17:30 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3196' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+25-12-2025, 09:54 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3197' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+25-12-2025, 09:59 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3198' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+25-12-2025, 10:01 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3199' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+25-12-2025, 10:02 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3200' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+25-12-2025, 10:18 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3201' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+25-12-2025, 10:31 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3202' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+27-12-2025, 10:50 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3205' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+27-12-2025, 10:54 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3206' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+27-12-2025, 10:58 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3207' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+27-12-2025, 11:00 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3208' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+27-12-2025, 11:03 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3209' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+27-12-2025, 12:08 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3210' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+27-12-2025, 12:27 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3194' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+27-12-2025, 12:27 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3211' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+27-12-2025, 13:24 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3212' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+27-12-2025, 13:28 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3213' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+27-12-2025, 13:33 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3214' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+27-12-2025, 13:35 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '567' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+27-12-2025, 13:35 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '567' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+27-12-2025, 13:38 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3216' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+27-12-2025, 13:38 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3216' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+27-12-2025, 15:07 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3217' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+28-12-2025, 13:09 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3218' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+28-12-2025, 15:36 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3219' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+28-12-2025, 15:58 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3220' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+29-12-2025, 10:44 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3221' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+29-12-2025, 14:56 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3222' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+29-12-2025, 15:56 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3223' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+29-12-2025, 16:13 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3224' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+29-12-2025, 16:41 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3225' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+29-12-2025, 16:56 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3226' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+29-12-2025, 17:38 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3227' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+29-12-2025, 17:47 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3228' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+30-12-2025, 08:30 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '2116' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+30-12-2025, 08:30 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '2116' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+30-12-2025, 09:48 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '2116' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+30-12-2025, 09:48 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '2116' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+30-12-2025, 09:54 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '2117' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+30-12-2025, 09:54 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '2117' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+30-12-2025, 10:10 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3230' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+30-12-2025, 10:25 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3232' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+30-12-2025, 10:25 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3231' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+30-12-2025, 10:46 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3233' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+30-12-2025, 11:03 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3234' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+30-12-2025, 11:04 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3235' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+30-12-2025, 11:26 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3237' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+30-12-2025, 11:26 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3236' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+30-12-2025, 12:14 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3203' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+30-12-2025, 12:14 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3203' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+30-12-2025, 12:14 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3204' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+30-12-2025, 12:14 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3204' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+30-12-2025, 12:15 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3198' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+30-12-2025, 12:15 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3198' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+30-12-2025, 12:16 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3200' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+30-12-2025, 12:16 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3200' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+31-12-2025, 10:33 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3242' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+31-12-2025, 14:41 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3243' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+01-01-2026, 10:21 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3139' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+01-01-2026, 10:22 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3139' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+01-01-2026, 10:22 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3139' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+01-01-2026, 10:24 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '17' AND type = '21'
+		AND sup.supplier_id=trans.supplier_id
+01-01-2026, 10:25 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3139' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+01-01-2026, 11:27 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3133' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+01-01-2026, 12:17 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3245' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+01-01-2026, 12:21 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3246' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+01-01-2026, 12:21 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3246' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+01-01-2026, 12:39 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3249' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+01-01-2026, 14:22 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3255' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+01-01-2026, 14:34 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3259' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+04-01-2026, 11:39 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3222' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+05-01-2026, 08:59 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3265' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+05-01-2026, 09:37 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3281' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+05-01-2026, 09:47 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3282' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+05-01-2026, 09:47 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3282' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+05-01-2026, 09:47 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3283' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+05-01-2026, 09:47 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3283' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+05-01-2026, 09:53 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3291' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+05-01-2026, 10:14 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3292' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+05-01-2026, 11:10 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3298' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+05-01-2026, 11:17 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3299' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+05-01-2026, 11:26 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3300' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+05-01-2026, 11:39 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3301' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+05-01-2026, 11:59 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3304' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+05-01-2026, 13:59 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3305' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+05-01-2026, 15:03 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3306' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+05-01-2026, 15:07 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3307' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+05-01-2026, 15:10 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3308' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+05-01-2026, 15:37 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3309' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+05-01-2026, 16:55 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3310' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+05-01-2026, 17:43 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3312' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+05-01-2026, 17:54 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3311' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+05-01-2026, 17:59 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3313' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+06-01-2026, 09:53 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3324' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+06-01-2026, 09:58 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3325' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+06-01-2026, 10:01 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3328' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+06-01-2026, 10:05 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3330' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+06-01-2026, 10:05 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3330' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+06-01-2026, 10:29 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3339' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+06-01-2026, 10:49 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3340' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+06-01-2026, 11:08 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3350' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+06-01-2026, 11:10 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3351' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+06-01-2026, 13:55 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3353' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+06-01-2026, 13:57 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3354' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+06-01-2026, 14:23 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3360' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+06-01-2026, 14:28 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3361' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+06-01-2026, 14:28 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '2964' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+06-01-2026, 14:28 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '2964' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+06-01-2026, 14:29 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3361' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+06-01-2026, 14:29 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3361' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+06-01-2026, 15:15 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3365' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+06-01-2026, 15:17 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3366' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+06-01-2026, 15:30 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3367' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+06-01-2026, 15:30 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3367' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+06-01-2026, 15:38 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3374' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+06-01-2026, 15:39 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3375' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+06-01-2026, 15:52 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3377' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+06-01-2026, 15:52 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3377' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+06-01-2026, 16:02 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3382' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+06-01-2026, 16:04 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3383' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+06-01-2026, 16:25 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3389' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+07-01-2026, 09:59 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3406' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+07-01-2026, 10:53 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3414' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+07-01-2026, 11:21 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3416' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+07-01-2026, 11:21 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3417' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+07-01-2026, 11:27 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3420' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+07-01-2026, 11:29 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3421' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+07-01-2026, 11:31 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3422' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+07-01-2026, 11:35 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3423' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+07-01-2026, 11:41 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3424' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+07-01-2026, 11:42 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3425' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+07-01-2026, 11:44 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3426' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+07-01-2026, 11:55 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3430' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+07-01-2026, 11:58 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3431' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+07-01-2026, 12:26 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3307' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+07-01-2026, 12:27 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3307' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+07-01-2026, 12:28 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '18' AND type = '21'
+		AND sup.supplier_id=trans.supplier_id
+07-01-2026, 14:24 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3432' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+07-01-2026, 14:50 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3433' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+07-01-2026, 15:03 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3434' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+07-01-2026, 15:08 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3436' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+07-01-2026, 15:10 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3437' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+07-01-2026, 15:13 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3439' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+07-01-2026, 15:20 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3440' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+07-01-2026, 15:39 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3441' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+07-01-2026, 15:41 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3442' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+07-01-2026, 15:43 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3443' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+07-01-2026, 15:44 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3444' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+07-01-2026, 15:46 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3445' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+07-01-2026, 15:50 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3447' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+07-01-2026, 15:52 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3448' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+07-01-2026, 15:58 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3451' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+07-01-2026, 16:55 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3465' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+08-01-2026, 11:25 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3468' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+08-01-2026, 11:29 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3469' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+08-01-2026, 11:33 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3470' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+08-01-2026, 11:39 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3471' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+08-01-2026, 12:06 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3238' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+08-01-2026, 12:06 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3238' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+08-01-2026, 12:06 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3472' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+08-01-2026, 12:07 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3239' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+08-01-2026, 12:07 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3239' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+08-01-2026, 12:08 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3239' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+08-01-2026, 12:08 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3239' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+08-01-2026, 12:09 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3240' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+08-01-2026, 12:09 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3240' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+08-01-2026, 12:10 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3241' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+08-01-2026, 12:10 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3241' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+08-01-2026, 12:10 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '2731' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+08-01-2026, 12:10 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '2731' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+10-01-2026, 10:49 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3304' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+10-01-2026, 11:19 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3477' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+10-01-2026, 11:21 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3478' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+10-01-2026, 12:40 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3479' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+10-01-2026, 12:42 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3480' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+10-01-2026, 12:42 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3480' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+10-01-2026, 14:32 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3481' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+10-01-2026, 15:15 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3482' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+10-01-2026, 16:00 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3483' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+10-01-2026, 16:03 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3484' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+10-01-2026, 16:07 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3485' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+10-01-2026, 16:12 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3486' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+10-01-2026, 16:18 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3487' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+10-01-2026, 16:21 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3488' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+10-01-2026, 16:24 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3489' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+10-01-2026, 16:27 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3490' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+10-01-2026, 16:33 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3491' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+10-01-2026, 16:37 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3492' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+10-01-2026, 16:39 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3493' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+10-01-2026, 16:46 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3494' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+11-01-2026, 11:06 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3495' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+11-01-2026, 11:06 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3495' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+11-01-2026, 11:08 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3496' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+11-01-2026, 11:10 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3497' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+11-01-2026, 11:12 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3498' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+11-01-2026, 11:15 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3499' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+11-01-2026, 11:22 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3500' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+11-01-2026, 15:43 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3501' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+11-01-2026, 15:55 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3502' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+11-01-2026, 16:01 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3502' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+12-01-2026, 09:31 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3503' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+12-01-2026, 09:34 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3504' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+12-01-2026, 10:05 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3505' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+12-01-2026, 10:09 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3506' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+12-01-2026, 10:44 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3507' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+12-01-2026, 11:08 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3508' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+12-01-2026, 11:22 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3509' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+12-01-2026, 14:25 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3510' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+12-01-2026, 14:29 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3511' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+13-01-2026, 11:28 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3512' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+13-01-2026, 11:30 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3513' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+13-01-2026, 12:39 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3514' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+13-01-2026, 14:15 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3515' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+13-01-2026, 14:20 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3517' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+13-01-2026, 14:21 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3516' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+13-01-2026, 14:23 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3518' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+13-01-2026, 14:44 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3519' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+15-01-2026, 15:16 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3525' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+15-01-2026, 15:29 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3526' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+15-01-2026, 15:37 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3527' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+15-01-2026, 15:59 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3528' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+17-01-2026, 12:58 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3529' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+17-01-2026, 13:08 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3530' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+17-01-2026, 13:21 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3531' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+17-01-2026, 15:24 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3530' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+17-01-2026, 15:24 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3532' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+17-01-2026, 15:36 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3506' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+17-01-2026, 16:37 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3533' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+17-01-2026, 16:58 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3534' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+17-01-2026, 17:21 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3535' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+17-01-2026, 17:25 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3536' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+17-01-2026, 18:33 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3537' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+18-01-2026, 10:15 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3538' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+18-01-2026, 12:26 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3539' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+18-01-2026, 12:27 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3539' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+18-01-2026, 12:36 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3540' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+18-01-2026, 12:42 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3541' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+18-01-2026, 17:30 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3542' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+18-01-2026, 17:44 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3543' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+19-01-2026, 12:09 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3544' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+19-01-2026, 12:11 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3544' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+19-01-2026, 12:20 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3545' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+19-01-2026, 12:29 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3546' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+19-01-2026, 15:22 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3547' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+19-01-2026, 15:33 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3548' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id
+19-01-2026, 15:36 - SELECT trans.*, supp_name,curr_code,trans.tax_included as tax_incl
+		FROM &TB_PREF&supp_trans trans,&TB_PREF&suppliers sup
+		WHERE trans_no = '3549' AND type = '20'
+		AND sup.supplier_id=trans.supplier_id

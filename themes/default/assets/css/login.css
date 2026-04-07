@@ -1,0 +1,73 @@
+
+.form-control {
+    display: block;
+    width: 100%;
+    height: calc(1.4em + .94rem + 3.7px);
+    padding: .47rem .8rem;
+    font-size: 1rem;
+    line-height: 1.4;
+    color: #475F7B;
+    background-color: #FFF;
+    background-clip: padding-box;
+    border: 1px solid #DFE3E7;
+    border-radius: .267rem;
+    -webkit-transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+}
+
+.form-control:focus {
+    color: #475F7B;
+    background-color: #FFF;
+    border-color: #5A8DEE;
+    outline: 0;
+    box-shadow: 0 3px 8px 0 rgb(0 0 0 / 10%);
+}
+
+.btn:not(:disabled):not(.disabled), .carousel-indicators li, [role=button], [type=button]:not(:disabled), [type=reset]:not(:disabled), [type=submit]:not(:disabled), button:not(:disabled), summary {
+    cursor: pointer;
+}
+
+.btn-primary.glow {
+    box-shadow: 0 2px 4px 0 rgba(90, 141, 238, .5) !important;
+}
+
+.btn-group-sm > .btn, .btn-sm {
+    font-size: .8rem;
+    line-height: 1;
+}
+
+.btn-primary {
+    border-color: #2C6DE9 !important;
+    background-color: #5A8DEE !important;
+    color: #FFF;
+}
+
+.btn-primary.hover.glow, .btn-primary:hover.glow {
+    box-shadow: 0 4px 12px 0 rgba(90, 141, 238, .6) !important;
+}
+
+.btn:not(:disabled):not(.disabled), .carousel-indicators li, [role=button], [type=button]:not(:disabled), [type=reset]:not(:disabled), [type=submit]:not(:disabled), button:not(:disabled), summary {
+    cursor: pointer;
+}
+
+button:focus:not(:focus-visible) {
+    outline: 0;
+}
+
+.btn-primary.glow {
+    box-shadow: 0 2px 4px 0 rgba(90, 141, 238, .5) !important;
+}
+
+.btn-primary.active, .btn-primary:active, .btn-primary:focus {
+    background-color: #437DEC !important;
+    color: #FFF !important;
+}
+
+.btn-primary.hover, .btn-primary:hover {
+    background-color: #719DF0 !important;
+    color: #FFF;
+}
+
+.btn.active, .btn.focus, .btn:active, .btn:focus {
+    box-shadow: none !important;
+}

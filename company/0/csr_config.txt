@@ -1,0 +1,30 @@
+oid_section = OIDs
+[OIDs]
+certificateTemplateName = 1.3.6.1.4.1.311.20.2
+[req]
+default_bits = 2048
+emailAddress = 
+req_extensions = v3_req
+x509_extensions = v3_ca
+prompt = no
+default_md = sha 256
+req_extensions = req_ext
+distinguished_name = dn
+[dn]
+C=SA
+OU=
+O=
+CN=Mantu Rose Catering Company
+[v3_req]
+basicConstraints = CA:FALSE
+keyUsage = nonRepudiation, digitalSignature, keyEncipherment
+[req_ext]
+certificateTemplateName=ASN1:PRINTABLESTRING:ZATCA-Code-Signing
+subjectAltName = dirName:alt_names
+[alt_names]
+SN=
+UID=310828989100003
+title=1100
+registeredAddress=Al Khobar – Al Madinah Al Ummal District – 10th Street
+businessCategory=Restaurent
+

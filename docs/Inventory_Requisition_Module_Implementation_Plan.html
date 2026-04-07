@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Requisition Module - Implementation Plan v1.1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: #f5f5f5;
+        }
+        .document {
+            background: white;
+            padding: 60px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #2c5aa0;
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            color: #2c5aa0;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .header .subtitle {
+            color: #666;
+            font-size: 16px;
+        }
+        .header .meta {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #888;
+        }
+        .status-badge {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+        h2 {
+            color: #2c5aa0;
+            font-size: 20px;
+            margin: 30px 0 15px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        h3 {
+            color: #444;
+            font-size: 16px;
+            margin: 20px 0 10px 0;
+        }
+        h4 {
+            color: #555;
+            font-size: 14px;
+            margin: 15px 0 8px 0;
+        }
+        p {
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px 12px;
+            text-align: left;
+        }
+        th {
+            background: #2c5aa0;
+            color: white;
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Consolas', monospace;
+            font-size: 13px;
+        }
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-size: 13px;
+            margin: 15px 0;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+        }
+        ul, ol {
+            margin: 10px 0 15px 25px;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+        .toc {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+        }
+        .toc h3 {
+            margin-top: 0;
+            color: #2c5aa0;
+        }
+        .toc ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .toc li {
+            padding: 5px 0;
+        }
+        .toc a {
+            color: #2c5aa0;
+            text-decoration: none;
+        }
+        .toc a:hover {
+            text-decoration: underline;
+        }
+        .specs-box {
+            background: #e8f5e9;
+            border: 2px solid #4caf50;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .specs-box h3 {
+            color: #2e7d32;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        .specs-box table {
+            margin: 0;
+        }
+        .specs-box th {
+            background: #4caf50;
+        }
+        .status-table td:first-child {
+            font-weight: bold;
+            text-align: center;
+        }
+        .workflow-diagram {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            font-family: monospace;
+            white-space: pre;
+            overflow-x: auto;
+        }
+        .phase-box {
+            background: #e8f4fd;
+            border-left: 4px solid #2c5aa0;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .phase-box h4 {
+            margin-top: 0;
+            color: #2c5aa0;
+        }
+        .checklist {
+            list-style: none;
+            margin-left: 0;
+            padding-left: 0;
+        }
+        .checklist li {
+            padding: 5px 0 5px 25px;
+            position: relative;
+        }
+        .checklist li:before {
+            content: "☐";
+            position: absolute;
+            left: 0;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #ffc107;
+            margin: 15px 0;
+        }
+        .approval-box {
+            background: #e3f2fd;
+            border: 2px solid #2196f3;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 30px 0;
+        }
+        .approval-box h3 {
+            color: #1565c0;
+            margin-top: 0;
+        }
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .document {
+                box-shadow: none;
+                padding: 20px;
+            }
+            pre {
+                white-space: pre-wrap;
+                word-wrap: break-word;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="document">
+        <div class="header">
+            <h1>Inventory Requisition Module</h1>
+            <div class="subtitle">Detailed Implementation Plan</div>
+            <span class="status-badge">Version 1.1 - Updated</span>
+            <div class="meta">
+                <strong>Project:</strong> Monterose ERP System<br>
+                <strong>Document Version:</strong> 1.1<br>
+                <strong>Date:</strong> April 2026<br>
+                <strong>Status:</strong> Awaiting Final Approval
+            </div>
+        </div>
+
+        <div class="specs-box">
+            <h3>Confirmed Specifications</h3>
+            <table>
+                <tr><th>Item</th><th>Decision</th></tr>
+                <tr><td><strong>Approval System</strong></td><td>Use existing <code>0_approval_rules</code> and <code>0_approval_trans</code> system</td></tr>
+                <tr><td><strong>Reference Format</strong></td><td>REQ-0001 style using existing reflines pattern with prefix</td></tr>
+                <tr><td><strong>Location Users</strong></td><td>Users attached to destination location via <code>0_approval_loc_setup</code></td></tr>
+                <tr><td><strong>Stock Validation</strong></td><td>Flexible - allow requests even if stock not fully available</td></tr>
+                <tr><td><strong>PO Supplier Selection</strong></td><td>Manual selection by user</td></tr>
+                <tr><td><strong>Multi-Company</strong></td><td>Not required</td></tr>
+                <tr><td><strong>Attachments</strong></td><td>Use existing <code>0_attachments</code> table with <code>type_no = ST_STOCKREQUISITION</code></td></tr>
+                <tr><td><strong>Reports</strong></td><td>Follow current system report format</td></tr>
+                <tr><td><strong>Email System</strong></td><td>Use <code>class.smtp</code> from <code>reporting/includes/class.smtp.inc</code></td></tr>
+            </table>
+        </div>
+
+        <div class="toc">
+            <h3>Table of Contents</h3>
+            <ul>
+                <li><a href="#current-analysis">1. Current System Analysis</a></li>
+                <li><a href="#database-schema">2. Database Schema Design</a></li>
+                <li><a href="#security">3. Security & Permissions</a></li>
+                <li><a href="#file-structure">4. File Structure</a></li>
+                <li><a href="#module-components">5. Module Components</a></li>
+                <li><a href="#workflow">6. Workflow States</a></li>
+                <li><a href="#notifications">7. Notification System (class.smtp)</a></li>
+                <li><a href="#approval">8. Approval Workflow</a></li>
+                <li><a href="#integration">9. Integration Points</a></li>
+                <li><a href="#reporting">10. Reporting</a></li>
+                <li><a href="#audit">11. Audit Trail</a></li>
+                <li><a href="#phases">12. Implementation Phases</a></li>
+                <li><a href="#testing">13. Testing Checklist</a></li>
+                <li><a href="#files">14. Files Summary</a></li>
+                <li><a href="#approval-checklist">15. Approval Checklist</a></li>
+            </ul>
+        </div>
+
+        <h2 id="current-analysis">1. Current System Analysis</h2>
+
+        <h3>1.1 Existing Related Modules</h3>
+        <table>
+            <tr>
+                <th>Module</th>
+                <th>Description</th>
+                <th>Key Files</th>
+            </tr>
+            <tr>
+                <td>Stock Transfer</td>
+                <td>Moves inventory between locations</td>
+                <td><code>inventory/transfers.php</code></td>
+            </tr>
+            <tr>
+                <td>Inventory Adjustment</td>
+                <td>Adjusts stock quantities</td>
+                <td><code>inventory/adjustments.php</code></td>
+            </tr>
+            <tr>
+                <td>Inventory Reconciliation</td>
+                <td>Draft-based reconciliation with approval</td>
+                <td><code>inventory/inventory_reconciliation.php</code></td>
+            </tr>
+            <tr>
+                <td>Purchase Orders</td>
+                <td>Orders from suppliers</td>
+                <td><code>purchasing/po_entry_items.php</code></td>
+            </tr>
+        </table>
+
+        <h3>1.2 Existing Database Tables (Relevant)</h3>
+        <table>
+            <tr><th>Table</th><th>Purpose</th></tr>
+            <tr><td><code>0_locations</code></td><td>Store locations with email field</td></tr>
+            <tr><td><code>0_stock_master</code></td><td>Item master data</td></tr>
+            <tr><td><code>0_approval_trans</code></td><td>Draft transactions pending approval</td></tr>
+            <tr><td><code>0_approval_rules</code></td><td>Approval workflow rules by role and transaction type</td></tr>
+            <tr><td><code>0_approval_loc_setup</code></td><td><strong>Role-based location access - used to determine destination users</strong></td></tr>
+            <tr><td><code>0_attachments</code></td><td>Document attachments (will use with type_no = ST_STOCKREQUISITION)</td></tr>
+            <tr><td><code>0_reflines</code></td><td>Reference number sequences with prefixes</td></tr>
+            <tr><td><code>0_users</code></td><td>User data with email</td></tr>
+        </table>
+
+        <h3>1.3 Email System (class.smtp)</h3>
+        <pre><code>require_once($path_to_root . "/reporting/includes/class.smtp.inc");
+
+$smtp = new smtp();
+$smtp->host = $company_prefs['smtp_host'];
+$smtp->port = $company_prefs['smtp_port'];
+$smtp->username = $company_prefs['smtp_username'];
+$smtp->password = $company_prefs['smtp_password'];
+
+$smtp->from($from_email, $from_name);
+$smtp->to($to_email);
+$smtp->subject($subject);
+$smtp->body($message);
+$smtp->send();</code></pre>
+
+        <h3>1.4 Reference Number System (reflines)</h3>
+        <pre><code>// Add to 0_reflines table
+// trans_type: ST_STOCKREQUISITION (106)
+// prefix: 'REQ'
+// pattern: '{001}'
+// Example output: REQ-0001, REQ-0002, etc.</code></pre>
+
+        <h2 id="database-schema">2. Database Schema Design</h2>
+
+        <h3>2.1 New Transaction Type</h3>
+        <pre><code>define('ST_STOCKREQUISITION', 106);  // Stock Requisition</code></pre>
+
+        <h3>2.2 New Tables</h3>
+
+        <h4>Table: 0_stock_requisition</h4>
+        <pre><code>CREATE TABLE IF NOT EXISTS `0_stock_requisition` (
+    `requisition_id` INT(11) NOT NULL AUTO_INCREMENT,
+    `reference` VARCHAR(60) NOT NULL DEFAULT '',
+    `from_loc` VARCHAR(5) NOT NULL DEFAULT '',
+    `to_loc` VARCHAR(5) NOT NULL DEFAULT '',
+    `requisition_date` DATE NOT NULL,
+    `required_date` DATE DEFAULT NULL,
+    `priority` TINYINT(1) NOT NULL DEFAULT '1',
+    `status` TINYINT(1) NOT NULL DEFAULT '0',
+    `requested_by` SMALLINT(6) NOT NULL,
+    `approved_by` SMALLINT(6) DEFAULT NULL,
+    `approved_date` DATETIME DEFAULT NULL,
+    `processed_by` SMALLINT(6) DEFAULT NULL,
+    `processed_date` DATETIME DEFAULT NULL,
+    `memo_` TEXT DEFAULT NULL,
+    `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (`requisition_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;</code></pre>
+
+        <h4>Table: 0_stock_requisition_details</h4>
+        <pre><code>CREATE TABLE IF NOT EXISTS `0_stock_requisition_details` (
+    `detail_id` INT(11) NOT NULL AUTO_INCREMENT,
+    `requisition_id` INT(11) NOT NULL,
+    `stock_id` VARCHAR(20) NOT NULL DEFAULT '',
+    `description` VARCHAR(200) DEFAULT NULL,
+    `quantity_requested` DOUBLE NOT NULL DEFAULT '0',
+    `quantity_approved` DOUBLE DEFAULT NULL,
+    `quantity_processed` DOUBLE NOT NULL DEFAULT '0',
+    `unit` VARCHAR(20) DEFAULT NULL,
+    `remarks` VARCHAR(255) DEFAULT NULL,
+    `line_status` TINYINT(1) NOT NULL DEFAULT '0',
+    PRIMARY KEY (`detail_id`),
+    FOREIGN KEY (`requisition_id`) REFERENCES `0_stock_requisition`(`requisition_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;</code></pre>
+
+        <h4>Table: 0_stock_requisition_history</h4>
+        <pre><code>CREATE TABLE IF NOT EXISTS `0_stock_requisition_history` (
+    `history_id` INT(11) NOT NULL AUTO_INCREMENT,
+    `requisition_id` INT(11) NOT NULL,
+    `action` VARCHAR(50) NOT NULL,
+    `action_by` SMALLINT(6) NOT NULL,
+    `action_date` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    `comments` TEXT DEFAULT NULL,
+    `old_values` TEXT DEFAULT NULL,
+    `new_values` TEXT DEFAULT NULL,
+    PRIMARY KEY (`history_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;</code></pre>
+
+        <h4>Table: 0_stock_requisition_processing</h4>
+        <pre><code>CREATE TABLE IF NOT EXISTS `0_stock_requisition_processing` (
+    `processing_id` INT(11) NOT NULL AUTO_INCREMENT,
+    `requisition_id` INT(11) NOT NULL,
+    `detail_id` INT(11) NOT NULL,
+    `trans_type` INT(11) NOT NULL,
+    `trans_no` INT(11) NOT NULL,
+    `quantity` DOUBLE NOT NULL,
+    `processed_by` SMALLINT(6) NOT NULL,
+    `processed_date` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`processing_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;</code></pre>
+
+        <h4>Reference Line Entry</h4>
+        <pre><code>INSERT INTO `0_reflines` (`trans_type`, `prefix`, `pattern`, `description`, `default`)
+VALUES (106, 'REQ', '{001}', 'Stock Requisition', 1);</code></pre>
+
+        <h2 id="security">3. Security & Permissions</h2>
+
+        <h3>3.1 New Security Areas</h3>
+        <table>
+            <tr><th>Security Area</th><th>Description</th></tr>
+            <tr><td><code>SA_STOCKREQUISITION</code></td><td>Stock Requisition Entry</td></tr>
+            <tr><td><code>SA_STOCKREQUISITION_VIEW</code></td><td>Stock Requisition Inquiry</td></tr>
+            <tr><td><code>SA_STOCKREQUISITION_APPROVE</code></td><td>Stock Requisition Approval</td></tr>
+            <tr><td><code>SA_STOCKREQUISITION_PROCESS</code></td><td>Stock Requisition Processing</td></tr>
+            <tr><td><code>SA_STOCKREQUISITION_DELETE</code></td><td>Stock Requisition Delete</td></tr>
+            <tr><td><code>SA_STOCKREQUISITION_ADMIN</code></td><td>Stock Requisition Administration</td></tr>
+        </table>
+
+        <h3>3.2 Location-Based User Detection</h3>
+        <pre><code>function get_users_for_location($loc_code) {
+    // Get roles associated with location via 0_approval_loc_setup
+    $sql = "SELECT DISTINCT u.id, u.user_id, u.real_name, u.email
+            FROM ".TB_PREF."approval_loc_setup als
+            JOIN ".TB_PREF."users u ON u.role_id = als.role_id
+            WHERE als.loc_code = ".db_escape($loc_code)."
+            AND u.email IS NOT NULL AND u.email != ''";
+    return db_query($sql, "Could not get users for location");
+}</code></pre>
+
+        <h2 id="file-structure">4. File Structure</h2>
+        <pre><code>inventory/
+├── requisition.php                    # Main entry form
+├── requisition_process.php            # Processing page
+├── includes/
+│   ├── db/
+│   │   └── items_requisition_db.inc  # Database functions
+│   ├── requisition_ui.inc             # UI helper functions
+│   └── requisition_class.inc          # Requisition cart class
+├── inquiry/
+│   └── requisition_inquiry.php        # Inquiry/search page
+└── view/
+    └── view_requisition.php           # View requisition details
+
+reporting/
+└── rep801.php                         # Requisition report</code></pre>
+
+        <h2 id="module-components">5. Module Components</h2>
+
+        <h3>5.1 Requisition Entry Form</h3>
+        <p><strong>Features:</strong></p>
+        <ul>
+            <li>Select source location (From) - validated against user permissions</li>
+            <li>Select destination location (To) - validated against user permissions</li>
+            <li>Add multiple items with quantities (flexible - no stock check on entry)</li>
+            <li>Set priority level (Normal/Urgent/Critical)</li>
+            <li>Set expected delivery date</li>
+            <li>Add remarks/memo</li>
+            <li>Attach supporting documents (using existing <code>0_attachments</code>)</li>
+            <li>Save as Draft or Submit</li>
+        </ul>
+
+        <h3>5.2 Requisition Inquiry</h3>
+        <p><strong>Filters:</strong> Date range, Source/Destination location, Status, Requested by, Search by item or reference</p>
+
+        <h3>5.3 Requisition Processing</h3>
+        <p><strong>Conversion Options:</strong></p>
+        <ul>
+            <li><strong>Stock Transfer</strong> - Creates ST_LOCTRANSFER</li>
+            <li><strong>Purchase Order</strong> - Creates ST_PURCHORDER (manual supplier selection)</li>
+            <li><strong>Inventory Adjustment</strong> - Creates ST_INVADJUST</li>
+            <li>Partial fulfillment support</li>
+        </ul>
+
+        <h2 id="workflow">6. Workflow States</h2>
+
+        <div class="workflow-diagram">[DRAFT] ──Submit──> [SUBMITTED] ──Approve──> [APPROVED] ──Process──> [COMPLETED]
+   │                    │                        │
+   │                    └──Reject──> [REJECTED]  │
+   │                                             │
+   └──Delete                        [PARTIALLY PROCESSED]
+                                         │
+                                         └──Process More──> [COMPLETED]</div>
+
+        <h3>Status Codes</h3>
+        <table class="status-table">
+            <tr><th>Code</th><th>Status</th><th>Description</th></tr>
+            <tr><td>0</td><td>Draft</td><td>Can be edited, not yet submitted</td></tr>
+            <tr><td>1</td><td>Submitted</td><td>Pending approval, notifications sent to destination users</td></tr>
+            <tr><td>2</td><td>Approved</td><td>Ready for processing</td></tr>
+            <tr><td>3</td><td>Partially Processed</td><td>Some items fulfilled</td></tr>
+            <tr><td>4</td><td>Completed</td><td>All items fulfilled</td></tr>
+            <tr><td>5</td><td>Rejected</td><td>Rejected by approver</td></tr>
+            <tr><td>6</td><td>Cancelled</td><td>Cancelled by requester</td></tr>
+        </table>
+
+        <h2 id="notifications">7. Notification System (Using class.smtp)</h2>
+
+        <h3>Email Function</h3>
+        <pre><code>function send_requisition_notification($requisition_id, $notification_type) {
+    global $path_to_root;
+    require_once($path_to_root . "/reporting/includes/class.smtp.inc");
+
+    $company = get_company_prefs();
+    $requisition = get_stock_requisition($requisition_id);
+
+    // Get recipients based on notification type
+    switch($notification_type) {
+        case 'submitted':
+            // Get users attached to destination location
+            $recipients = get_users_for_location($requisition['to_loc']);
+            break;
+        case 'approved':
+        case 'rejected':
+        case 'processed':
+            // Notify requester
+            $recipients = get_user_by_id($requisition['requested_by']);
+            break;
+    }
+
+    // Build and send email via SMTP
+    $smtp = new smtp();
+    $smtp->host = $company['smtp_host'];
+    $smtp->port = $company['smtp_port'];
+    // ... send to each recipient
+}</code></pre>
+
+        <h3>Notification Events</h3>
+        <table>
+            <tr><th>Event</th><th>Recipients</th><th>Content</th></tr>
+            <tr><td>Submission</td><td>Users at destination location (via <code>approval_loc_setup</code>)</td><td>Requisition details, items, requester info, link to view</td></tr>
+            <tr><td>Approval</td><td>Requester</td><td>Approval confirmation with approver details</td></tr>
+            <tr><td>Rejection</td><td>Requester</td><td>Rejection with comments/reason</td></tr>
+            <tr><td>Processing</td><td>Requester</td><td>Processed quantities, conversion type, transaction reference</td></tr>
+        </table>
+
+        <h2 id="approval">8. Approval Workflow (Using Existing System)</h2>
+
+        <p>Will integrate with existing <code>0_approval_rules</code> system by adding <code>ST_STOCKREQUISITION</code> (106) to the approval configuration.</p>
+
+        <pre><code>function approve_requisition($requisition_id, $user_id, $comments = '') {
+    // 1. Validate user has approval permission for destination location
+    // 2. Update requisition status to 'Approved'
+    // 3. Set approved_by and approved_date
+    // 4. Log to requisition_history
+    // 5. Send notification to requester via SMTP
+}
+
+function reject_requisition($requisition_id, $user_id, $comments) {
+    // 1. Validate user has approval permission
+    // 2. Update requisition status to 'Rejected'
+    // 3. Log to requisition_history with rejection reason
+    // 4. Send notification to requester via SMTP
+}</code></pre>
+
+        <h2 id="integration">9. Integration Points</h2>
+
+        <h3>9.1 Convert to Stock Transfer</h3>
+        <pre><code>function convert_requisition_to_transfer($requisition_id, $items) {
+    // 1. Get requisition details
+    // 2. Generate transfer reference using $Refs->get_next(ST_LOCTRANSFER)
+    // 3. Create stock transfer using add_stock_transfer()
+    // 4. Log processing record
+    // 5. Update requisition status
+    // 6. Send notification to requester via SMTP
+    // 7. Add to audit trail
+}</code></pre>
+
+        <h3>9.2 Convert to Purchase Order (Manual Supplier Selection)</h3>
+        <pre><code>function convert_requisition_to_po($requisition_id, $items, $supplier_id) {
+    // 1. User manually selects supplier
+    // 2. Create PO cart with items
+    // 3. Redirect to PO entry page OR create directly
+    // 4. Log processing and notify requester
+}</code></pre>
+
+        <h2 id="reporting">10. Reporting (Following Current System Format)</h2>
+
+        <h3>Report: rep801.php</h3>
+        <p>Following existing report pattern (rep701.php, rep702.php, etc.):</p>
+        <ul>
+            <li>Parameters: Date range, Source/Destination location, Status, Requested by</li>
+            <li>Output: PDF using existing pdf_report.inc, Excel using existing excel_report.inc</li>
+        </ul>
+
+        <h2 id="audit">11. Audit Trail</h2>
+
+        <table>
+            <tr><th>Action</th><th>Data Captured</th></tr>
+            <tr><td>created</td><td>All initial values (JSON)</td></tr>
+            <tr><td>edited</td><td>Old and new values (JSON diff)</td></tr>
+            <tr><td>submitted</td><td>Timestamp, user</td></tr>
+            <tr><td>approved</td><td>Approver ID, comments, timestamp</td></tr>
+            <tr><td>rejected</td><td>Rejector ID, reason/comments, timestamp</td></tr>
+            <tr><td>processed</td><td>Conversion type, transaction #, quantities</td></tr>
+            <tr><td>cancelled</td><td>Reason, user, timestamp</td></tr>
+        </table>
+
+        <h2 id="phases">12. Implementation Phases</h2>
+
+        <div class="phase-box">
+            <h4>Phase 1: Core Infrastructure (Week 1)</h4>
+            <ul class="checklist">
+                <li>Create SQL migration script for new tables</li>
+                <li>Add ST_STOCKREQUISITION to includes/types.inc</li>
+                <li>Add type name to includes/sysnames.inc</li>
+                <li>Add security areas to includes/access_levels.inc</li>
+                <li>Add refline entry for REQ-0001 format</li>
+                <li>Create inventory/includes/requisition_class.inc</li>
+                <li>Create inventory/includes/db/items_requisition_db.inc</li>
+            </ul>
+        </div>
+
+        <div class="phase-box">
+            <h4>Phase 2: Entry Form (Week 2)</h4>
+            <ul class="checklist">
+                <li>Create inventory/requisition.php entry form</li>
+                <li>Create inventory/includes/requisition_ui.inc</li>
+                <li>Implement draft save/load functionality</li>
+                <li>Implement submission logic with status change</li>
+                <li>Integrate with existing attachment system</li>
+            </ul>
+        </div>
+
+        <div class="phase-box">
+            <h4>Phase 3: Inquiry & View (Week 3)</h4>
+            <ul class="checklist">
+                <li>Create inventory/inquiry/requisition_inquiry.php</li>
+                <li>Create inventory/view/view_requisition.php</li>
+                <li>Add search/filter functionality</li>
+                <li>Implement status display with icons</li>
+                <li>Add action buttons based on permissions</li>
+            </ul>
+        </div>
+
+        <div class="phase-box">
+            <h4>Phase 4: Approval System (Week 4)</h4>
+            <ul class="checklist">
+                <li>Implement approval workflow using existing system</li>
+                <li>Create approval interface in inquiry page</li>
+                <li>Add rejection with comments</li>
+                <li>Implement SMTP notification system</li>
+                <li>Test email delivery</li>
+            </ul>
+        </div>
+
+        <div class="phase-box">
+            <h4>Phase 5: Processing (Week 5)</h4>
+            <ul class="checklist">
+                <li>Create inventory/requisition_process.php</li>
+                <li>Implement conversion to Stock Transfer</li>
+                <li>Implement conversion to Purchase Order (manual supplier)</li>
+                <li>Implement conversion to Inventory Adjustment</li>
+                <li>Partial fulfillment support</li>
+                <li>Processing notifications</li>
+            </ul>
+        </div>
+
+        <div class="phase-box">
+            <h4>Phase 6: Reports & Integration (Week 6)</h4>
+            <ul class="checklist">
+                <li>Create reporting/rep801.php requisition report</li>
+                <li>Add menu entries to applications/inventory.php</li>
+                <li>Add backup support for new tables</li>
+                <li>Testing and bug fixes</li>
+                <li>User documentation</li>
+            </ul>
+        </div>
+
+        <h2 id="testing">13. Testing Checklist</h2>
+
+        <h3>Functional Tests</h3>
+        <ul class="checklist">
+            <li>Create requisition with multiple items</li>
+            <li>Save as draft and reload</li>
+            <li>Edit draft requisition</li>
+            <li>Submit requisition</li>
+            <li>Verify email notification sent to destination users</li>
+            <li>Approve requisition</li>
+            <li>Reject requisition with comments</li>
+            <li>Process to Stock Transfer</li>
+            <li>Process to Purchase Order (with manual supplier selection)</li>
+            <li>Partial fulfillment</li>
+            <li>Complete remaining items</li>
+            <li>Cancel/Delete draft requisition</li>
+        </ul>
+
+        <h3>Permission & Reference Tests</h3>
+        <ul class="checklist">
+            <li>Location-based access control via approval_loc_setup</li>
+            <li>REQ-0001 generated correctly with sequential numbering</li>
+            <li>SMTP email delivery to destination users</li>
+        </ul>
+
+        <h2 id="files">14. Files Summary</h2>
+
+        <h3>New Files (9 files)</h3>
+        <table>
+            <tr><th>File</th><th>Description</th></tr>
+            <tr><td><code>inventory/requisition.php</code></td><td>Entry form</td></tr>
+            <tr><td><code>inventory/requisition_process.php</code></td><td>Processing page</td></tr>
+            <tr><td><code>inventory/includes/requisition_class.inc</code></td><td>Cart class</td></tr>
+            <tr><td><code>inventory/includes/requisition_ui.inc</code></td><td>UI helpers</td></tr>
+            <tr><td><code>inventory/includes/db/items_requisition_db.inc</code></td><td>Database functions</td></tr>
+            <tr><td><code>inventory/inquiry/requisition_inquiry.php</code></td><td>Inquiry page</td></tr>
+            <tr><td><code>inventory/view/view_requisition.php</code></td><td>View page</td></tr>
+            <tr><td><code>reporting/rep801.php</code></td><td>Report</td></tr>
+            <tr><td><code>sql/stock_requisition_tables.sql</code></td><td>Migration script</td></tr>
+        </table>
+
+        <h3>Modified Files (6 files)</h3>
+        <table>
+            <tr><th>File</th><th>Changes</th></tr>
+            <tr><td><code>includes/types.inc</code></td><td>Add ST_STOCKREQUISITION constant</td></tr>
+            <tr><td><code>includes/sysnames.inc</code></td><td>Add type name</td></tr>
+            <tr><td><code>includes/access_levels.inc</code></td><td>Add security areas</td></tr>
+            <tr><td><code>applications/inventory.php</code></td><td>Add menu entries</td></tr>
+            <tr><td><code>sql/en_US-new.sql</code></td><td>Add table definitions</td></tr>
+            <tr><td><code>admin/db/maintenance_db.inc</code></td><td>Add backup support</td></tr>
+        </table>
+
+        <div class="approval-box" id="approval-checklist">
+            <h3>15. Approval Checklist</h3>
+            <p><strong>Please confirm the following before implementation begins:</strong></p>
+            <ul class="checklist">
+                <li>Database schema design (4 new tables)</li>
+                <li>Security areas (6 new permissions)</li>
+                <li>File structure (9 new files, 6 modified)</li>
+                <li>Workflow states (7 statuses)</li>
+                <li>SMTP email notification approach</li>
+                <li>Reference format (REQ-0001)</li>
+                <li>Report number (rep801.php)</li>
+                <li>6-week implementation timeline</li>
+            </ul>
+            <p style="margin-top: 15px; font-weight: bold; color: #1565c0;">
+                Reply with "APPROVED" to begin Phase 1 implementation, or provide any modifications needed.
+            </p>
+        </div>
+
+        <hr style="margin: 40px 0; border: none; border-top: 1px solid #ddd;">
+
+        <p style="text-align: center; color: #888; font-size: 12px;">
+            <strong>Document Version:</strong> 1.1 | <strong>Project:</strong> Monterose ERP | <strong>Status:</strong> Awaiting Final Approval<br>
+            Generated for Implementation Planning - April 2026
+        </p>
+    </div>
+</body>
+</html>

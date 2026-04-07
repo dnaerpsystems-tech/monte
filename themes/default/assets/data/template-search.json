@@ -1,0 +1,851 @@
+{
+  "listItems": [
+    {
+      "name": "Sales Quotation Entry",
+      "url": "sales/sales_order_entry.php?NewQuotation=Yes",
+      "icon": "bx bx-desktop"
+    },
+    {
+      "name": "Sales Order Entry",
+      "url": "sales/sales_order_entry.php?NewOrder=Yes",
+      "icon": "bx bx-desktop"
+    },
+    {
+      "name": "Direct Delivery",
+      "url": "sales/sales_order_entry.php?NewDelivery=0",
+      "icon": "bx bx-envelope"
+    },
+    {
+      "name": "Direct Invoice",
+      "url": "sales/sales_order_entry.php?NewInvoice=0",
+      "icon": "bx bx-chat"
+    },
+    {
+      "name": "Delivery Against Sales Orders",
+      "url": "sales/inquiry/sales_orders_view.php?OutstandingOnly=1",
+      "icon": "bx bx-check-circle"
+    },
+    {
+      "name": "Invoice Against Sales Delivery",
+      "url": "sales/inquiry/sales_deliveries_view.php?OutstandingOnly=1",
+      "icon": "bx bx-calendar"
+    },
+    {
+      "name": "Customer Payments",
+      "url": "sales/customer_payments.php?",
+      "icon": "bx bx-grid-alt"
+    },
+    {
+      "name": "Customer Credit Notes",
+      "url": "sales/credit_note_entry.php?NewCredit=Yes",
+      "icon": "bx bx-file"
+    },
+    {
+      "name": "Allocate Customer Payments or Credit Notes",
+      "url": "sales/allocations/customer_allocation_main.php?",
+      "icon": "bx bx-file"
+    },
+    {
+      "name": "Customer Transaction Inquiry",
+      "url": "sales/inquiry/customer_inquiry.php?",
+      "icon": "bx bx-file"
+    },
+    {
+      "name": "Add and Manage Customers",
+      "url": "sales/manage/customers.php?",
+      "icon": "bx bx-file"
+    },
+    {
+      "name": "Customer Branches",
+      "url": "sales/manage/customer_branches.php?",
+      "icon": "bx bx-save"
+    },
+    {
+      "name": "Sales Groups",
+      "url": "sales/manage/sales_groups.php?",
+      "icon": "bx bx-search"
+    },
+    {
+      "name": "Sales Types",
+      "url": "sales/manage/sales_types.php?",
+      "icon": "bx bx-search"
+    },
+    {
+      "name": "Sales Persons",
+      "url": "sales/manage/sales_people.php?",
+      "icon": "bx bx-search"
+    },
+    {
+      "name": "Sales Areas",
+      "url": "sales/manage/sales_areas.php?",
+      "icon": "bx bx-search"
+    },
+    {
+      "name": "Credit Status Setup",
+      "url": "sales/manage/credit_status.php?",
+      "icon": "bx bx-search"
+    },
+    {
+      "name": "Sales Reports",
+      "url": "reporting/reports_main.php?Class=0",
+      "icon": "bx bx-search"
+    },
+    {
+      "name": "Purchase Order Entry",
+      "url": "modules/po_approval/po_entry_items.php?NewOrder=Yes",
+      "icon": "bx bx-repeat"
+    },
+    {
+      "name": "Direct GRN",
+      "url": "purchasing/po_entry_items.php?NewGRN=Yes",
+      "icon": "bx bx-edit-alt"
+    },
+    {
+      "name": "Direct Supplier Invoice",
+      "url": "purchasing/po_entry_items.php?NewInvoice=Yes",
+      "icon": "bx bx-font-color"
+    },
+    {
+      "name": "Supplier Invoices",
+      "url": "purchasing/supplier_invoice.php?New=1",
+      "icon": "bx bx-highlight"
+    },
+    {
+      "name": "Supplier Credit Notes",
+      "url": "purchasing/supplier_credit.php?New=1",
+      "icon": "bx bx-help-circle"
+    },
+    {
+      "name": "Allocate Supplier Payments or Credit Notes",
+      "url": "purchasing/allocations/supplier_allocation_main.php?",
+      "icon": "bx bx-help-circle"
+    },
+    {
+      "name": "Supplier Transaction Inquiry",
+      "url": "purchasing/inquiry/supplier_inquiry.php?",
+      "icon": "bx bx-help-circle"
+    },
+    {
+      "name": "Supplier and Purchasing Reports",
+      "url": "reporting/reports_main.php?Class=1",
+      "icon": "bx bx-help-circle"
+    },
+    {
+      "name": "Suppliers",
+      "url": "purchasing/manage/suppliers.php?",
+      "icon": "bx bx-help-circle"
+    },
+    {
+      "name": "Inventory Location Transfers",
+      "url": "inventory/transfers.php?NewTransfer=1",
+      "icon": "bx bx-id-card"
+    },
+    {
+      "name": "Inventory Adjustments",
+      "url": "inventory/adjustments.php?NewAdjustment=1",
+      "icon": "bx bx-grid-alt"
+    },
+    {
+      "name": "Inventory Item Movements",
+      "url": "inventory/inquiry/stock_movements.php?",
+      "icon": "bx bx-grid-alt"
+    },
+    {
+      "name": "Inventory Item Status",
+      "url": "inventory/inquiry/stock_status.php?",
+      "icon": "bx bx-grid-alt"
+    },
+    {
+      "name": "Inventory Reports",
+      "url": "reporting/reports_main.php?Class=2",
+      "icon": "bx bx-grid"
+    },
+    {
+      "name": "Items",
+      "url": "inventory/manage/items.php?",
+      "icon": "bx bx-droplet"
+    },
+    {
+      "name": "Foreign Item Codes",
+      "url": "inventory/manage/item_codes.php?",
+      "icon": "bx bx-map-pin"
+    },
+    {
+      "name": "Sales Kits",
+      "url": "inventory/manage/sales_kits.php?",
+      "icon": "bx bx-user-pin"
+    },
+    {
+      "name": "Item Categories",
+      "url": "inventory/manage/item_categories.php?",
+      "icon": "bx bx-user-pin"
+    },
+    {
+      "name": "Inventory Locations",
+      "url": "inventory/manage/locations.php?",
+      "icon": "bx bx-user-pin"
+    },
+    {
+      "name": "Units of Measure",
+      "url": "inventory/manage/item_units.php?",
+      "icon": "bx bx-user-pin"
+    },
+    {
+      "name": "Reorder Levels",
+      "url": "inventory/reorder_level.php?",
+      "icon": "bx bx-user-pin"
+    },
+    {
+      "name": "Sales Pricing",
+      "url": "inventory/prices.php?",
+      "icon": "bx bx-user-pin"
+    },
+    {
+      "name": "Purchasing Pricing",
+      "url": "inventory/purchasing_data.php?",
+      "icon": "bx bx-user-pin"
+    },
+    {
+      "name": "Standard Costs",
+      "url": "inventory/cost_update.php?",
+      "icon": "bx bx-user-pin"
+    },
+    {
+      "name": "Work Order Entry",
+      "url": "manufacturing/work_order_entry.php?",
+      "icon": "bx bx-error"
+    },
+    {
+      "name": "Outstanding Work Orders",
+      "url": "manufacturing/search_work_orders.php?outstanding_only=1",
+      "icon": "bx bx-plus-circle"
+    },
+    {
+      "name": "Costed Bill Of Material Inquiry",
+      "url": "manufacturing/inquiry/bom_cost_inquiry.php?",
+      "icon": "bx bx-dots-horizontal-rounded"
+    },
+    {
+      "name": "Manufacturing Reports",
+      "url": "reporting/reports_main.php?Class=3",
+      "icon": "bx bx-map-alt"
+    },
+    {
+      "name": "Inventory Item Where Used Inquiry",
+      "url": "manufacturing/inquiry/where_used_inquiry.php?",
+      "icon": "bx bx-exit-fullscreen"
+    },
+    {
+      "name": "Work Order Inquiry",
+      "url": "manufacturing/search_work_orders.php?",
+      "icon": "bx bx-archive-in"
+    },
+    {
+      "name": "Bills Of Material",
+      "url": "manufacturing/manage/bom_edit.php?",
+      "icon": "bx bx-list-ol"
+    },
+    {
+      "name": "Work Centres",
+      "url": "manufacturing/manage/work_centres.php?",
+      "icon": "bx bx-layout"
+    },
+    {
+      "name": "Fixed Assets Purchase",
+      "url": "purchasing/po_entry_items.php?NewInvoice=Yes&FixedAsset=1",
+      "icon": "bx bx-chevrons-right"
+    },
+    {
+      "name": "Fixed Assets Location Transfers",
+      "url": "inventory/transfers.php?NewTransfer=1&FixedAsset=1",
+      "icon": "bx bx-dock-top"
+    },
+    {
+      "name": "Fixed Assets Disposal",
+      "url": "inventory/adjustments.php?NewAdjustment=1&FixedAsset=1",
+      "icon": "bx bx-server"
+    },
+    {
+      "name": "Fixed Assets Sale",
+      "url": "sales/sales_order_entry.php?NewInvoice=0&FixedAsset=1",
+      "icon": "bx bx-toggle-right"
+    },
+    {
+      "name": "Process Depreciation",
+      "url": "fixed_assets/process_depreciation.php",
+      "icon": "bx bx-message-alt-dots"
+    },
+    {
+      "name": "Fixed Assets Movements",
+      "url": "inventory/inquiry/stock_movements.php?FixedAsset=1",
+      "icon": "bx bx-message-alt"
+    },
+    {
+      "name": "Fixed Assets Inquiry",
+      "url": "fixed_assets/inquiry/stock_inquiry.php?",
+      "icon": "bx bx-square-rounded"
+    },
+    {
+      "name": "Fixed Assets Reports",
+      "url": "reporting/reports_main.php?Class=7",
+      "icon": "bx bx-check-circle"
+    },
+    {
+      "name": "Fixed Assets",
+      "url": "inventory/manage/items.php?FixedAsset=1",
+      "icon": "bx bx-slider"
+    },
+    {
+      "name": "Fixed Assets Locations",
+      "url": "inventory/manage/locations.php?FixedAsset=1",
+      "icon": "bx bx-image-alt"
+    },
+    {
+      "name": "Fixed Assets Categories",
+      "url": "inventory/manage/item_categories.php?FixedAsset=1",
+      "icon": "bx bx-loader-circle"
+    },
+    {
+      "name": "Fixed Assets Classes",
+      "url": "fixed_assets/fixed_asset_classes.php",
+      "icon": "bx bx-server"
+    },
+    {
+      "name": "Dimension Entry",
+      "url": "dimensions/dimension_entry.php?",
+      "icon": "bx bx-user-circle"
+    },
+    {
+      "name": "Outstanding Dimensions",
+      "url": "dimensions/inquiry/search_dimensions.php?outstanding_only=1",
+      "icon": "bx bx-x-circle"
+    },
+    {
+      "name": "Dimension Inquiry",
+      "url": "dimensions/inquiry/search_dimensions.php?",
+      "icon": "bx bx-space-bar"
+    },
+    {
+      "name": "Dimension Reports",
+      "url": "reporting/reports_main.php?Class=4",
+      "icon": "bx bx-space-bar"
+    },
+    {
+      "name": "Dimension Tags",
+      "url": "admin/tags.php?type=dimension",
+      "icon": "bx bx-space-bar"
+    },
+    {
+      "name": "Payments",
+      "url": "gl/gl_bank.php?NewPayment=Yes",
+      "icon": "bx bx-receipt"
+    },
+    {
+      "name": "Deposits",
+      "url": "gl/gl_bank.php?NewDeposit=Yes",
+      "icon": "bx bx-book-content"
+    },
+    {
+      "name": "Bank Account Transfers",
+      "url": "gl/bank_transfer.php?",
+      "icon": "bx bx-plus"
+    },
+    {
+      "name": "Journal Entry",
+      "url": "gl/gl_journal.php?NewJournal=Yes",
+      "icon": "bx bx-select-multiple"
+    },
+    {
+      "name": "Budget Entry",
+      "url": "gl/gl_budget.php?",
+      "icon": "bx bx-radio-circle-marked"
+    },
+    {
+      "name": "Reconcile Bank Account",
+      "url": "gl/bank_account_reconcile.php?",
+      "icon": "bx bx-checkbox-square"
+    },
+    {
+      "name": "Revenue / Costs Accruals",
+      "url": "gl/accruals.php?",
+      "icon": "bx bx-toggle-left"
+    },
+    {
+      "name": "Journal Inquiry",
+      "url": "gl/inquiry/journal_inquiry.php?",
+      "icon": "bx bx-font-family"
+    },
+    {
+      "name": "GL Inquiry",
+      "url": "gl/inquiry/gl_account_inquiry.php?",
+      "icon": "bx bx-calendar"
+    },
+    {
+      "name": "Bank Account Inquiry",
+      "url": "gl/inquiry/bank_inquiry.php?",
+      "icon": "bx bx-edit"
+    },
+    {
+      "name": "Tax Inquiry",
+      "url": "gl/inquiry/tax_inquiry.php?",
+      "icon": "bx bx-upload"
+    },
+    {
+      "name": "Trial Balance",
+      "url": "gl/inquiry/gl_trial_balance.php?",
+      "icon": "bx bx-layout"
+    },
+    {
+      "name": "Balance Sheet Drilldown",
+      "url": "gl/inquiry/profit_loss.php?",
+      "icon": "bx bx-layer"
+    },
+    {
+      "name": "Banking Reports",
+      "url": "reporting/reports_main.php?Class=5",
+      "icon": "bx bx-check-square"
+    },
+    {
+      "name": "General Ledger Reports",
+      "url": "reporting/reports_main.php?Class=6",
+      "icon": "bx bx-copy-alt"
+    },
+    {
+      "name": "Bank Accounts",
+      "url": "gl/manage/bank_accounts.php?",
+      "icon": "bx bx-table"
+    },
+    {
+      "name": "Quick Entries",
+      "url": "gl/manage/gl_quick_entries.php?",
+      "icon": "bx bx-grid"
+    },
+    {
+      "name": "Account Tags",
+      "url": "admin/tags.php?type=account",
+      "icon": "bx bx-grid-alt"
+    },
+    {
+      "name": "Currencies",
+      "url": "gl/manage/currencies.php?",
+      "icon": "bx bx-grid-alt"
+    },
+    {
+      "name": "Exchange Rates",
+      "url": "gl/manage/exchange_rates.php?",
+      "icon": "bx bx-grid-alt"
+    },
+    {
+      "name": "GL Accounts",
+      "url": "gl/manage/gl_accounts.php?",
+      "icon": "bx bx-grid-alt"
+    },
+    {
+      "name": "GL Account Groups",
+      "url": "gl/manage/gl_account_types.php?",
+      "icon": "bx bx-grid-alt"
+    },
+    {
+      "name": "GL Account Classes",
+      "url": "gl/manage/gl_account_classes.php?",
+      "icon": "bx bx-grid-alt"
+    },
+    {
+      "name": "Closing GL Transactions",
+      "url": "gl/manage/close_period.php?",
+      "icon": "bx bx-grid-alt"
+    },
+    {
+      "name": "Revaluation of Currency Accounts",
+      "url": "gl/manage/revaluate_currencies.php?",
+      "icon": "bx bx-grid-alt"
+    },
+    {
+      "name": "Company Setup",
+      "url": "admin/company_preferences.php?",
+      "icon": "bx bx-download"
+    },
+    {
+      "name": "User Accounts Setup",
+      "url": "admin/users.php?",
+      "icon": "bx bx-user-plus"
+    },
+    {
+      "name": "Access Setup",
+      "url": "admin/security_roles.php?",
+      "icon": "bx bx-map-pin"
+    },
+    {
+      "name": "Display Setup",
+      "url": "admin/display_prefs.php?",
+      "icon": "bx bx-repost"
+    },
+    {
+      "name": "Transaction References",
+      "url": "admin/forms_setup.php?",
+      "icon": "bx bx-lock-open"
+    },
+    {
+      "name": "Taxes",
+      "url": "taxes/tax_types.php?",
+      "icon": "bx bx-time"
+    },
+    {
+      "name": "Tax Groups",
+      "url": "taxes/tax_groups.php?",
+      "icon": "bx bx-error"
+    },
+    {
+      "name": "Item Tax Types",
+      "url": "taxes/item_tax_types.php?",
+      "icon": "bx bx-error"
+    },
+    {
+      "name": "System and &General GL Setup",
+      "url": "admin/gl_setup.php?",
+      "icon": "bx bx-user-x"
+    },
+    {
+      "name": "Fiscal Years",
+      "url": "admin/fiscalyears.php?",
+      "icon": "bx bx-first-aid"
+    },
+    {
+      "name": "Print Profiles",
+      "url": "admin/print_profiles.php?",
+      "icon": "bx bx-first-aid"
+    },
+    {
+      "name": "Print Profiles",
+      "url": "admin/print_profiles.php?",
+      "icon": "bx bx-first-aid"
+    },
+    {
+      "name": "Payment Terms",
+      "url": "admin/payment_terms.php?",
+      "icon": "bx bx-first-aid"
+    },
+    {
+      "name": "Shipping Company",
+      "url": "admin/shipping_companies.php?",
+      "icon": "bx bx-first-aid"
+    },
+    {
+      "name": "Points of Sale",
+      "url": "sales/manage/sales_points.php?",
+      "icon": "bx bx-first-aid"
+    },
+    {
+      "name": "Printers",
+      "url": "admin/printers.php?",
+      "icon": "bx bx-first-aid"
+    },
+    {
+      "name": "Contact Categories",
+      "url": "admin/crm_categories.php?",
+      "icon": "bx bx-first-aid"
+    },
+    {
+      "name": "Void a Transaction",
+      "url": "admin/void_transaction.php?",
+      "icon": "bx bx-first-aid"
+    },
+    {
+      "name": "View or Print Transactions",
+      "url": "admin/view_print_transaction.php?",
+      "icon": "bx bx-first-aid"
+    },
+    {
+      "name": "Attach Documents",
+      "url": "admin/attachments.php?filterType=20",
+      "icon": "bx bx-first-aid"
+    },
+    {
+      "name": "System Diagnostics",
+      "url": "admin/system_diagnostics.php?",
+      "icon": "bx bx-first-aid"
+    },
+    {
+      "name": "Backup and Restore",
+      "url": "admin/backups.php?",
+      "icon": "bx bx-first-aid"
+    },
+    {
+      "name": "Create/Update Companies",
+      "url": "admin/create_coy.php?",
+      "icon": "bx bx-first-aid"
+    },
+    {
+      "name": "Install/Update Languages",
+      "url": "admin/inst_lang.php?",
+      "icon": "bx bx-first-aid"
+    },
+    {
+      "name": "Install/Activate Extensions",
+      "url": "admin/inst_module.php?",
+      "icon": "bx bx-first-aid"
+    },
+    {
+      "name": "Install/Activate Themes",
+      "url": "admin/inst_theme.php?",
+      "icon": "bx bx-first-aid"
+    },
+    {
+      "name": "Install/Activate Chart of Accounts",
+      "url": "admin/inst_chart.php?",
+      "icon": "bx bx-first-aid"
+    },
+    {
+      "name": "Software Upgrade",
+      "url": "admin/inst_upgrade.php?",
+      "icon": "bx bx-first-aid"
+    },
+    {
+      "name": "Pre Approved Budget Entry",
+      "url": "modules/Projects/manage/pre_budget_entry.php?",
+      "icon": "bx bx-user"
+    },
+    {
+      "name": "Item wise Estimates",
+      "url": "modules/Projects/inquiry/project_inquiry.php?type=1",
+      "icon": "bx bx-help-circle"
+    },
+    {
+      "name": "Category wise Estimates",
+      "url": "modules/Projects/inquiry/project_inquiry.php?type=4",
+      "icon": "bx bx-error-circle"
+    },
+    {
+      "name": "On Going Projects",
+      "url": "modules/Projects/inquiry/project_inquiry.php?type=2",
+      "icon": "bx bx-search"
+    },
+    {
+      "name": "Item wise Material Request",
+      "url": "modules/Projects/inquiry/out_estimate_inquiry.php?",
+      "icon": "bx bx-wrench"
+    },
+    {
+      "name": "Category wise Material Request",
+      "url": "modules/Projects/inquiry/out_cat_estimate_inquiry.php?",
+      "icon": "bx bx-bar-chart-alt"
+    },
+    {
+      "name": "Purchase Order Entry",
+      "url": "modules/Projects/inquiry/out_material_request_inquiry.php?type=18",
+      "icon": "bx bx-line-chart"
+    },
+    {
+      "name": "Material Transfer",
+      "url": "modules/Projects/manage/project_transfers.php?NewTransfer=1",
+      "icon": "bx bx-pie-chart-alt"
+    },
+    {
+      "name": "Outstanding Purchase Orders",
+      "url": "modules/Projects/inquiry/project_po_search.php?",
+      "icon": "bx bx-map"
+    },
+    {
+      "name": "Create Supplier Invoice",
+      "url": "modules/Projects/manage/project_supplier_invoice.php?New=1",
+      "icon": "bx bx-error"
+    },
+    {
+      "name": "Issue Items to Project",
+      "url": "modules/Projects/manage/project_stock_adjustments.php?NewAdjustment=1",
+      "icon": "bx bx-map-alt"
+    },
+    {
+      "name": "Additional Material Requests",
+      "url": "modules/Projects/manage/material_request.php?AddMR=1",
+      "icon": "bx bx-slider-alt"
+    },
+    {
+      "name": "Additional Expense Request",
+      "url": "modules/Projects/manage/project_supplier_invoice.php?New=1&add=1",
+      "icon": "bx bx-copy-alt"
+    },
+    {
+      "name": "Inspections",
+      "url": "modules/Projects/inquiry/project_sales_orders_view.php?OutstandingOnly=1",
+      "icon": "bx bx-paper-plane"
+    },
+    {
+      "name": "Project Invoice",
+      "url": "modules/Projects/inquiry/project_sales_deliveries_view.php?OutstandingOnly=1",
+      "icon": "bx bx-tab"
+    },
+    {
+      "name": "Project Reports",
+      "url": "reporting/reports_main.php?Class=88",
+      "icon": "bx bx-tab"
+    },
+    {
+      "name": "Add and Manage Project",
+      "url": "modules/Projects/manage/projects.php?",
+      "icon": "bx bx-tab"
+    },
+    {
+      "name": "Project Tags",
+      "url": "modules/Projects/manage/tags.php?type=dimension",
+      "icon": "bx bx-tab"
+    },
+    {
+      "name": "Add Users for Projects",
+      "url": "modules/Projects/manage/project_user.php?",
+      "icon": "bx bx-tab"
+    },
+    {
+      "name": "Settings",
+      "url": "modules/Projects/manage/project_setup.php?",
+      "icon": "bx bx-tab"
+    },
+    {
+      "name": "Approval Level Settings",
+      "url": "modules/Projects/manage/project_ap_setup.php?",
+      "icon": "bx bx-tab"
+    },
+    {
+      "name": "Inventory Category Issue Accounts",
+      "url": "modules/Projects/manage/category_accounts.php?",
+      "icon": "bx bx-tab"
+    },
+    {
+      "name": "Attendance Sheet",
+      "url": "modules/FrontHrm/manage/attendance_sheet.php?",
+      "icon": "bx bx-menu-alt-left"
+    },
+    {
+      "name": "Payslip Entry",
+      "url": "modules/FrontHrm/manage/payslip.php?NewPayslip=Yes",
+      "icon": "bx bx-fullscreen"
+    },
+    {
+      "name": "Document Expiration",
+      "url": "modules/FrontHrm/manage/employee_docs.php?",
+      "icon": "bx bx-music"
+    },
+    {
+      "name": "Payslip Batch",
+      "url": "modules/FrontHrm/manage/payslip_batch.php?New=1",
+      "icon": "bx bx-sitemap"
+    },
+    {
+      "name": "Payment Batch",
+      "url": "modules/FrontHrm/manage/payment_batch.php?New=1",
+      "icon": "bx bx-globe"
+    },
+    {
+      "name": "Payment Advice",
+      "url": "modules/FrontHrm/manage/employee_bank_entry.php?NewPayment=Yes",
+      "icon": "bx bx-star"
+    },
+    {
+      "name": "Employee Advances",
+      "url": "modules/FrontHrm/manage/employee_bank_entry.php?NewAdvance=Yes",
+      "icon": "bx bx-star"
+    },
+    {
+      "name": "Employee Requests",
+      "url": "modules/FrontHrm/manage/employee_requests.php?NewRequest=1",
+      "icon": "bx bx-star"
+    },
+    {
+      "name": "Advance Recovery",
+      "url": "modules/FrontHrm/manage/advance_recovery.php?NewRecovery=1",
+      "icon": "bx bx-star"
+    },
+    {
+      "name": "Warning Letter Recovery",
+      "url": "modules/FrontHrm/manage/warning_recovery.php?NewWRecovery=1",
+      "icon": "bx bx-star"
+    },
+    {
+      "name": "Overtime Budget",
+      "url": "modules/FrontHrm/manage/overtime_budget.php",
+      "icon": "bx bx-star"
+    },
+    {
+      "name": "TimeSheet",
+      "url": "modules/FrontHrm/inquiry/time_sheet.php?",
+      "icon": "bx bx-star"
+    },
+    {
+      "name": "Employee Transaction Inquiry",
+      "url": "modules/FrontHrm/inquiry/emp_inquiry.php?",
+      "icon": "bx bx-star"
+    },
+    {
+      "name": "Employee Document Inquiry",
+      "url": "modules/FrontHrm/manage/employee_docs.php?View=yes",
+      "icon": "bx bx-star"
+    },
+    {
+      "name": "Employee Request Inquiry",
+      "url": "modules/FrontHrm/inquiry/request_inquiry.php?View=yes",
+      "icon": "bx bx-star"
+    },
+    {
+      "name": "Employee Reports",
+      "url": "reporting/reports_main.php?Class=8",
+      "icon": "bx bx-star"
+    },
+    {
+      "name": "Employees",
+      "url": "modules/FrontHrm/manage/employee.php?",
+      "icon": "bx bx-star"
+    },
+    {
+      "name": "Document Types",
+      "url": "modules/FrontHrm/manage/doc_type.php?",
+      "icon": "bx bx-star"
+    },
+    {
+      "name": "Departments",
+      "url": "modules/FrontHrm/manage/department.php?",
+      "icon": "bx bx-star"
+    },
+    {
+      "name": "Manage Overtime",
+      "url": "modules/FrontHrm/manage/overtime.php?",
+      "icon": "bx bx-star"
+    },
+    {
+      "name": "Leave Types",
+      "url": "modules/FrontHrm/manage/leave_types.php?",
+      "icon": "bx bx-star"
+    },
+    {
+      "name": "Default Settings",
+      "url": "modules/FrontHrm/manage/default_setup.php?",
+      "icon": "bx bx-star"
+    },
+    {
+      "name": "Job Positions",
+      "url": "modules/FrontHrm/manage/position.php?",
+      "icon": "bx bx-star"
+    },
+    {
+      "name": "Manage Grades",
+      "url": "modules/FrontHrm/manage/grade.php?",
+      "icon": "bx bx-star"
+    },
+    {
+      "name": "Pay Elements",
+      "url": "modules/FrontHrm/manage/accounts.php?",
+      "icon": "bx bx-star"
+    },
+    {
+      "name": "Pay Elements Allocation",
+      "url": "modules/FrontHrm/manage/payroll_rules.php?",
+      "icon": "bx bx-star"
+    },
+    {
+      "name": "Salary Structure",
+      "url": "modules/FrontHrm/manage/salary_structure.php?",
+      "icon": "bx bx-star"
+    }
+  ]
+}
+
+

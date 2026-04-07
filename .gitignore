@@ -1,0 +1,42 @@
+# IDE and Editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
+cache/
+
+# Compiled files
+*.pyc
+*.pyo
+
+# Environment files (keep config_db.php tracked for this project)
+.env
+.env.local
+.env.*.local
+
+# Vendor dependencies (if using composer)
+vendor/
+
+# Node modules (if any)
+node_modules/
+
+# Company specific data folders (may contain sensitive data)
+company/*/pdf_files/
+company/*/backup/
+company/*/js_cache/
+
+# Uploads that shouldn't be tracked
+attachments/

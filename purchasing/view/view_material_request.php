@@ -9,7 +9,8 @@ $path_to_root = "../..";
 
 include_once($path_to_root . "/includes/session.inc");
 include_once($path_to_root . "/includes/date_functions.inc");
-include_once($path_to_root . "/inventory/includes/material_request_ui.inc");
+include_once($path_to_root . "/includes/db/approval_db.inc");
+include_once($path_to_root . "/purchasing/includes/material_request_ui.inc");
 
 page(_($help_context = "View Material Request"), true);
 
@@ -73,7 +74,7 @@ if ($request['status'] == 3 || $request['status'] == 4 || $request['status'] == 
     table_header($th);
     start_row();
     label_cell($request['approved_by_name'] ? $request['approved_by_name'] : "-");
-    label_cell($request['approved_date'] ? sql2datetime($request['approved_date']) : "-");
+    label_cell($request['approved_date'] ? sql2date(substr($request['approved_date'], 0, 10)) : "-");
     end_row();
     end_table(1);
 }
@@ -85,7 +86,7 @@ if ($request['status'] == 6) {
     table_header($th);
     start_row();
     label_cell($request['rejected_by_name'] ? $request['rejected_by_name'] : "-");
-    label_cell($request['rejected_date'] ? sql2datetime($request['rejected_date']) : "-");
+    label_cell($request['rejected_date'] ? sql2date(substr($request['rejected_date'], 0, 10)) : "-");
     label_cell($request['rejection_reason'] ? $request['rejection_reason'] : "-");
     end_row();
     end_table(1);
@@ -99,6 +100,12 @@ if (!empty($request['memo_'])) {
     display_heading(_("Memo"));
     start_table(TABLESTYLE, "width='80%'");
     label_row(_("Memo:"), nl2br(htmlspecialchars($request['memo_'])));
+    end_table(1);
+}
+
+if (has_attachment(ST_MATERIALREQUEST, $request['request_id'])) {
+    start_table(TABLESTYLE2);
+    show_attachments(ST_MATERIALREQUEST, $request['request_id']);
     end_table(1);
 }
 
@@ -190,7 +197,7 @@ if (db_num_rows($processing) > 0) {
     
     while ($proc = db_fetch($processing)) {
         start_row();
-        label_cell(sql2datetime($proc['processed_date']));
+        label_cell(sql2date(substr($proc['processed_date'], 0, 10)));
         
         if ($proc['trans_type'] == ST_LOCTRANSFER) {
             label_cell(_("Transfer"));
@@ -228,7 +235,7 @@ if (db_num_rows($history) > 0) {
     
     while ($hist = db_fetch($history)) {
         start_row();
-        label_cell(sql2datetime($hist['action_date']));
+        label_cell(sql2date(substr($hist['action_date'], 0, 10)));
         label_cell(ucfirst($hist['action']));
         label_cell($hist['action_by_name']);
         label_cell($hist['comments']);
@@ -247,7 +254,7 @@ start_table(TABLESTYLE2);
 
 // Edit button (only for drafts)
 if ($request['status'] == 0) {
-    hyperlink_params("$path_to_root/inventory/material_request.php", _("Edit Request"), "ModifyRequest=" . $request_id);
+    hyperlink_params("$path_to_root/purchasing/material_request.php", _("Edit Request"), "ModifyRequest=" . $request_id);
 }
 
 // Print button

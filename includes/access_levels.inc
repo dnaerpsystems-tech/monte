@@ -212,7 +212,6 @@ $security_areas = array(
     'SA_RECON' => array(SS_ITEMS | 10, _("Inventory Reconciliation Reason")),
     'SA_MATERIALREQUEST' => array(SS_ITEMS | 11, _("Material Request Entry")),
     'SA_MATERIALREQUEST_VIEW' => array(SS_ITEMS | 12, _("Material Request Inquiry")),
-    'SA_MATERIALREQUEST_APPROVE' => array(SS_ITEMS | 13, _("Material Request Approval")),
     'SA_MATERIALREQUEST_PROCESS' => array(SS_ITEMS | 14, _("Material Request Processing")),
     'SA_MATERIALREQUEST_DELETE' => array(SS_ITEMS | 15, _("Material Request Delete")),
 
@@ -302,6 +301,7 @@ $security_areas = array(
     'SA_APPROVAL' => array(SS_APPROVAL | 2, _("Allow to Approve Transactions")),
     'SA_APPROVAL_SETUP' => array(SS_APPROVAL | 3, _("Approval Settings")),
     'SA_APPROVAL_DELETE' => array(SS_APPROVAL | 4, _("Allow to Delete Drafts")),
+    'SA_APPROVAL_LOC_SETUP' => array(SS_APPROVAL | 5, _("Approval Location Setup")),
 
     'SA_CSVSALES' => array(SS_IMPORT_EXPORT | 1, _("Import/Export Sales Data")),
     'SA_CSVPURCHASE' => array(SS_IMPORT_EXPORT | 2, _("Import/Export Purchases Data")),

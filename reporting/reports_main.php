@@ -197,6 +197,51 @@ $reports->addReport(RC_SUPPLIER, 204, _('Outstanding &GRNs Report'),
         _('Comments') => 'TEXTBOX',
         _('Orientation') => 'ORIENTATION',
         _('Destination') => 'DESTINATION'));
+// Material Request Reports
+$reports->addReport(RC_SUPPLIER, 801, _('Material &Requests Report'),
+    array(_('Start Date') => 'DATEBEGINM',
+        _('End Date') => 'DATEENDM',
+        _('From Location') => 'LOCATIONS',
+        _('To Location') => 'LOCATIONS',
+        _('Status') => 'MR_STATUS',
+        _('Priority') => 'MR_PRIORITY',
+        _('Comments') => 'TEXTBOX',
+        _('Orientation') => 'ORIENTATION',
+        _('Destination') => 'DESTINATION'));
+$reports->addReport(RC_SUPPLIER, 802, _('&Pending Material Requests'),
+    array(_('As of Date') => 'DATE',
+        _('Destination Location') => 'LOCATIONS',
+        _('Priority') => 'MR_PRIORITY',
+        _('Summary Only') => 'YES_NO',
+        _('Comments') => 'TEXTBOX',
+        _('Orientation') => 'ORIENTATION',
+        _('Destination') => 'DESTINATION'));
+$reports->addReport(RC_SUPPLIER, 803, _('Pending &Approvals'),
+    array(_('Start Date') => 'DATEBEGINM',
+        _('End Date') => 'DATEENDM',
+        _('To Location') => 'LOCATIONS',
+        _('Priority') => 'MR_PRIORITY',
+        _('Comments') => 'TEXTBOX',
+        _('Orientation') => 'ORIENTATION',
+        _('Destination') => 'DESTINATION'));
+$reports->addReport(RC_SUPPLIER, 804, _('&Fulfilled vs Pending Items'),
+    array(_('Start Date') => 'DATEBEGINM',
+        _('End Date') => 'DATEENDM',
+        _('To Location') => 'LOCATIONS',
+        _('Status') => 'MR_STATUS',
+        _('Comments') => 'TEXTBOX',
+        _('Orientation') => 'ORIENTATION',
+        _('Destination') => 'DESTINATION'));
+$reports->addReport(RC_SUPPLIER, 805, _('Item-wise &Requisition History'),
+    array(_('Start Date') => 'DATEBEGINM',
+        _('End Date') => 'DATEENDM',
+        _('Item') => 'ITEMS_ALL',
+        _('To Location') => 'LOCATIONS',
+        _('Status') => 'MR_STATUS',
+        _('Comments') => 'TEXTBOX',
+        _('Orientation') => 'ORIENTATION',
+        _('Destination') => 'DESTINATION'));
+
 $reports->addReport(RC_SUPPLIER, 205, _('Supplier &Detail Listing'),
     array(_('Activity Since') => 'DATEBEGIN',
         _('Activity Greater Than') => 'TEXT',
@@ -309,25 +354,6 @@ $reports->addReport(RC_INVENTORY, '_sales_kit', _('Costed Sales Kit Report'),
     array(_('Sales Kit')=>'SALES_KIT',
         _('Orientation') => 'ORIENTATION'));
 
-// Material Request Reports
-$reports->addReport(RC_INVENTORY, 801, _('Material &Requests Report'),
-    array(_('Start Date') => 'DATEBEGINM',
-        _('End Date') => 'DATEENDM',
-        _('From Location') => 'LOCATIONS',
-        _('To Location') => 'LOCATIONS',
-        _('Status') => 'MR_STATUS',
-        _('Priority') => 'MR_PRIORITY',
-        _('Comments') => 'TEXTBOX',
-        _('Orientation') => 'ORIENTATION',
-        _('Destination') => 'DESTINATION'));
-$reports->addReport(RC_INVENTORY, 802, _('&Pending Material Requests'),
-    array(_('As of Date') => 'DATE',
-        _('Destination Location') => 'LOCATIONS',
-        _('Priority') => 'MR_PRIORITY',
-        _('Summary Only') => 'YES_NO',
-        _('Comments') => 'TEXTBOX',
-        _('Orientation') => 'ORIENTATION',
-        _('Destination') => 'DESTINATION'));
 
 if (get_company_pref('use_manufacturing')) {
     $reports->addReportClass(_('Manufacturing'), RC_MANUFACTURE);

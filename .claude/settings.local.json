@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(xargs grep:*)",
+      "Bash(grep -n \"set_mark\\\\|ajax-loader\\\\|progressbar\" C:/laragon/www/monte/js/*.js)",
+      "Bash(grep -n \"SA_MATERIALREQUEST\" C:/laragon/www/monte/includes/*.inc C:/laragon/www/monte/includes/**/*.inc)",
+      "Bash(php -l C:/laragon/www/monte/inventory/includes/material_request_class.inc)",
+      "Bash(php -l C:/laragon/www/monte/inventory/includes/material_request_ui.inc)",
+      "Bash(php -l C:/laragon/www/monte/inventory/material_request.php)",
+      "Bash(C:/laragon/bin/php/php8.2.4/php.exe -l C:/laragon/www/monte/inventory/includes/material_request_class.inc)",
+      "Bash(C:/laragon/bin/php/php8.2.4/php.exe -l C:/laragon/www/monte/inventory/includes/material_request_ui.inc)",
+      "Bash(C:/laragon/bin/php/php8.2.4/php.exe -l C:/laragon/www/monte/inventory/material_request.php)",
+      "Bash(grep -n 'var $role\\\\|public $role\\\\|\\\\bvar $\\\\|->role\\\\b\\\\|->user\\\\b\\\\|->id\\\\b' C:/laragon/www/monte/includes/current_user.inc)"
+    ]
+  }
+}

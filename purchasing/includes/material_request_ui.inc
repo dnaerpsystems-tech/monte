@@ -5,8 +5,9 @@
  ***********************************************************************/
 
 include_once($path_to_root . "/includes/ui.inc");
-include_once($path_to_root . "/inventory/includes/material_request_class.inc");
-include_once($path_to_root . "/inventory/includes/db/material_request_db.inc");
+include_once($path_to_root . "/purchasing/includes/material_request_class.inc");
+include_once($path_to_root . "/purchasing/includes/db/material_request_db.inc");
+include_once($path_to_root . "/admin/db/approval_loc_settings_db.inc");
 
 //--------------------------------------------------------------------------------
 // Add item to the material request cart
@@ -30,17 +31,113 @@ function add_to_request(&$request, $stock_id, $qty, $remarks = '')
 }
 
 //--------------------------------------------------------------------------------
+// From Location list — all active locations (free selection)
+//--------------------------------------------------------------------------------
+function request_from_loc_list($name, $selected_id = null)
+{
+    $sql = "SELECT loc_code, location_name FROM " . TB_PREF . "locations
+            WHERE inactive = 0";
+    return combo_input($name, $selected_id, $sql, 'loc_code', 'location_name',
+        array('where' => array(), 'order' => 'location_name'));
+}
+
+function request_from_loc_list_cells($label, $name, $selected_id = null)
+{
+    if ($label != null)
+        echo "<td class='label'>$label</td>\n";
+    echo "<td>";
+    echo request_from_loc_list($name, $selected_id);
+    echo "</td>\n";
+}
+
+function request_from_loc_list_row($label, $name, $selected_id = null)
+{
+    echo "<tr>";
+    request_from_loc_list_cells($label, $name, $selected_id);
+    echo "</tr>\n";
+}
+
+//--------------------------------------------------------------------------------
+// To Location list — all active locations (same as From Location)
+//--------------------------------------------------------------------------------
+// Returns array of [loc_code => location_name] for the current user's role
+function _get_role_to_locations()
+{
+    $role_id = $_SESSION['wa_current_user']->access;
+    $sql = "SELECT l.loc_code, l.location_name
+            FROM " . TB_PREF . "locations l
+            INNER JOIN " . TB_PREF . "approval_loc_setup als ON l.loc_code = als.loc_code
+            WHERE l.inactive = 0
+              AND als.role_id = " . db_escape($role_id) . "
+            ORDER BY l.location_name";
+    $result = db_query($sql, "could not get role locations");
+    $locations = array();
+    while ($row = db_fetch($result))
+        $locations[$row['loc_code']] = $row['location_name'];
+    return $locations;
+}
+
+function request_to_loc_list($name, $selected_id = null)
+{
+    $locations = _get_role_to_locations();
+    $count = count($locations);
+
+    if ($count === 0) {
+        // No locations configured — show warning, hidden empty field
+        return "<span style='color:#dc3545;font-size:12px;'>" . _("No location assigned to your role. Contact administrator.") . "</span>"
+             . "<input type='hidden' name='" . $name . "' value=''>";
+    }
+
+    if ($count === 1) {
+        // Exactly one location — locked, non-editable
+        $loc_code = key($locations);
+        $loc_name = current($locations);
+        // Auto-select if nothing selected yet
+        if ($selected_id === null)
+            $selected_id = $loc_code;
+        return "<span style='font-weight:bold;'>" . htmlspecialchars($loc_name) . "</span>"
+             . "<input type='hidden' name='" . $name . "' value='" . htmlspecialchars($loc_code) . "'>";
+    }
+
+    // More than one location — render dropdown
+    $role_id = $_SESSION['wa_current_user']->access;
+    $sql = "SELECT l.loc_code, l.location_name
+            FROM " . TB_PREF . "locations l
+            INNER JOIN " . TB_PREF . "approval_loc_setup als ON l.loc_code = als.loc_code
+            WHERE l.inactive = 0
+              AND als.role_id = " . db_escape($role_id);
+    return combo_input($name, $selected_id, $sql, 'loc_code', 'location_name',
+        array('where' => array(), 'order' => 'location_name'));
+}
+
+function request_to_loc_list_cells($label, $name, $selected_id = null)
+{
+    if ($label != null)
+        echo "<td class='label'>$label</td>\n";
+    echo "<td>";
+    echo request_to_loc_list($name, $selected_id);
+    echo "</td>\n";
+}
+
+function request_to_loc_list_row($label, $name, $selected_id = null)
+{
+    echo "<tr>";
+    request_to_loc_list_cells($label, $name, $selected_id);
+    echo "</tr>\n";
+}
+
+//--------------------------------------------------------------------------------
 // Display the request header fields
 //--------------------------------------------------------------------------------
 function display_request_header(&$request)
 {
     global $Refs;
-    
-    start_outer_table(TABLESTYLE, "width='80%'");
-    
+
+    start_outer_table(TABLESTYLE, "width='70%'");
+
     table_section(1);
-    
-    // Reference (auto-generated, read-only for new requests)
+
+    // Reference
     if ($request->request_id > 0) {
         label_row(_("Reference:"), $request->reference);
         hidden('reference', $request->reference);
@@ -48,66 +145,17 @@ function display_request_header(&$request)
         $ref = $Refs->get_next(ST_MATERIALREQUEST, null, array('date' => get_post('request_date', Today())));
         ref_row(_("Reference:"), 'reference', '', $ref, false, ST_MATERIALREQUEST);
     }
-    
-    // From Location - FREE dropdown with ALL locations
-    echo "<tr><td class='label'>" . _("From Location:") . "</td><td>";
-    echo "<select name='from_loc' class='combo'>";
-    
-    $locations = get_all_locations_for_request();
-    $selected_from = get_post('from_loc', $request->from_loc);
-    
-    while ($loc = db_fetch($locations)) {
-        $selected = ($loc['loc_code'] == $selected_from) ? " selected" : "";
-        echo "<option value='" . htmlspecialchars($loc['loc_code']) . "'$selected>" 
-             . htmlspecialchars($loc['location_name']) . "</option>";
-    }
-    echo "</select></td></tr>";
-    
-    // To Location - Based on user's approval_loc_setup access
-    $user_locations = get_user_locations_for_request();
-    $loc_count = db_num_rows($user_locations);
-    
-    if ($loc_count == 0) {
-        label_row(_("To Location:"), "<span class='redfg'>" . _("No locations assigned to your role") . "</span>");
-        hidden('to_loc', '');
-    } elseif ($loc_count == 1) {
-        // Single location - locked
-        $loc = db_fetch($user_locations);
-        label_row(_("To Location:"), $loc['location_name']);
-        hidden('to_loc', $loc['loc_code']);
-    } else {
-        // Multiple locations - dropdown
-        echo "<tr><td class='label'>" . _("To Location:") . "</td><td>";
-        echo "<select name='to_loc' class='combo'>";
-        
-        $selected_to = get_post('to_loc', $request->to_loc);
-        
-        // Reset the result set
-        $user_locations = get_user_locations_for_request();
-        while ($loc = db_fetch($user_locations)) {
-            $selected = ($loc['loc_code'] == $selected_to) ? " selected" : "";
-            echo "<option value='" . htmlspecialchars($loc['loc_code']) . "'$selected>" 
-                 . htmlspecialchars($loc['location_name']) . "</option>";
-        }
-        echo "</select></td></tr>";
-    }
-    
+
+    request_from_loc_list_row(_("From Location:"), 'from_loc', get_post('from_loc', $request->from_loc));
+
+    request_to_loc_list_row(_("To Location:"), 'to_loc', get_post('to_loc', $request->to_loc));
+
     table_section(2);
-    
-    // Request Date
+
     date_row(_("Request Date:"), 'request_date', '', true);
-    
-    // Required Date
     date_row(_("Required Date:"), 'required_date', '', false);
-    
-    // Priority
     priority_list_row(_("Priority:"), 'priority', get_post('priority', $request->priority));
-    
-    table_section(3);
-    
-    // Memo
-    textarea_row(_("Memo:"), 'memo', get_post('memo', $request->memo), 35, 3);
-    
+
     end_outer_table(1);
 }
 
@@ -144,13 +192,13 @@ function display_request_items($title, &$request)
     
     div_start('items_table');
     
-    start_table(TABLESTYLE, "width='80%'");
+    start_table(TABLESTYLE, "width='95%'");
     
     $th = array(
-        _("Item Code"), 
-        _("Description"), 
-        _("Quantity"), 
-        _("Unit"), 
+        _("Item Code"),
+        _("Description"),
+        _("Quantity"),
+        _("Unit"),
         _("Remarks"),
         '', ''
     );
@@ -189,60 +237,67 @@ function display_request_items($title, &$request)
 }
 
 //--------------------------------------------------------------------------------
+// Memo and options below the items table (mirrors transfer_options_controls)
+//--------------------------------------------------------------------------------
+function request_options_controls(&$request)
+{
+    echo "<br>";
+    start_table();
+    textarea_row(_("Memo:"), 'memo', get_post('memo', $request->memo), 50, 3);
+    end_table(1);
+}
+
+//--------------------------------------------------------------------------------
 // Item edit controls (for adding/editing line items)
 //--------------------------------------------------------------------------------
 function request_edit_item_controls(&$request, $line_no = -1)
 {
     global $Ajax;
-    
+
     start_row();
-    
+
     $id = find_submit('Edit');
-    
+
     if ($line_no != -1 && $line_no == $id) {
         // Editing existing line
         $line = $request->line_items[$line_no];
         $_POST['stock_id'] = $line->stock_id;
         $_POST['qty'] = qty_format($line->quantity, $line->stock_id, $dec);
+        $_POST['units'] = $line->unit;
         $_POST['line_remarks'] = $line->remarks;
         hidden('stock_id', $_POST['stock_id']);
         label_cell($_POST['stock_id']);
         label_cell($line->description);
+        $Ajax->activate('items_table');
     } else {
-        // Adding new line
-        stock_costable_items_list_cells(null, 'stock_id', null, false, false, false);
-        
+        // Adding new line — search_box + select = 2 cells (Item Code + Name cols)
+        stock_costable_items_list_cells(null, 'stock_id', null, false, true, true);
         if (list_updated('stock_id')) {
-            $Ajax->activate('items_table');
+            $Ajax->activate('units');
+            $Ajax->activate('qty');
         }
-        
-        $item_info = get_item(get_post('stock_id'));
-        if ($item_info) {
-            label_cell($item_info['description']);
-        } else {
-            label_cell('');
-        }
+        $item_info = get_item_edit_info(get_post('stock_id'));
+        doLog($item_info['decimals']);
+        $dec = $item_info ? $item_info['decimals'] : user_qty_dec();
+        $_POST['qty'] = number_format2(0, $dec);
+        $_POST['units'] = $item_info ? $item_info['units'] : '';
     }
-    
-    // Quantity input
-    $dec = get_qty_dec(get_post('stock_id'));
-    qty_cells(null, 'qty', null, null, null, $dec);
-    
-    // Unit (read-only)
-    $item_info = get_item(get_post('stock_id'));
-    label_cell($item_info ? $item_info['units'] : '');
-    
-    // Remarks
+
+    small_qty_cells(null, 'qty', $_POST['qty'], null, null, $dec);
+
+    label_cell($_POST['units'], '', 'units');
+
     text_cells(null, 'line_remarks', null, 20, 50);
-    
+
     if ($id != -1) {
         button_cell('UpdateItem', _("Update"), _('Confirm changes'), ICON_UPDATE);
         button_cell('CancelItemChanges', _("Cancel"), _('Cancel changes'), ICON_CANCEL);
         hidden('line_no', $line_no);
+        set_focus('qty');
     } else {
-        submit_add_or_update_center($id == -1, '', 'both');
+        submit_cells('AddItem', _("Add Item"), "colspan=2", _('Add new item to document'), true);
     }
-    
+
     end_row();
 }
 
@@ -438,6 +493,15 @@ function can_process_request()
     
     if (get_post('from_loc') == get_post('to_loc')) {
         display_error(_("From Location and To Location must be different."));
+        set_focus('to_loc');
+        return false;
+    }
+
+    // Validate that the selected To Location is allowed for the current user's role
+    $role_id = $_SESSION['wa_current_user']->access;
+    $allowed = get_approval_locations_with_role($role_id);
+    if (!in_array(get_post('to_loc'), $allowed)) {
+        display_error(_("You are not authorised to request materials to the selected location. Please contact your administrator."));
         set_focus('to_loc');
         return false;
     }

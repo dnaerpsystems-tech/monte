@@ -11,7 +11,7 @@ $path_to_root = "..";
 include_once($path_to_root . "/includes/session.inc");
 include_once($path_to_root . "/includes/date_functions.inc");
 include_once($path_to_root . "/includes/data_checks.inc");
-include_once($path_to_root . "/inventory/includes/db/material_request_db.inc");
+include_once($path_to_root . "/purchasing/includes/db/material_request_db.inc");
 
 //----------------------------------------------------------------------------------------------------
 
@@ -204,10 +204,12 @@ function print_material_requests_report()
     $rep->End();
 }
 
+if (!function_exists('get_location_name')) {
 function get_location_name($loc_code)
 {
     $sql = "SELECT location_name FROM ".TB_PREF."locations WHERE loc_code = ".db_escape($loc_code);
     $result = db_query($sql);
     $row = db_fetch($result);
     return $row ? $row['location_name'] : $loc_code;
+}
 }

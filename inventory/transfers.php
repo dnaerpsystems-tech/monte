@@ -15,6 +15,7 @@ include_once($path_to_root . "/inventory/includes/stock_transfers_ui.inc");
 include_once($path_to_root . "/inventory/includes/inventory_db.inc");
 include_once($path_to_root . '/includes/ui/import_export.inc');
 include_once($path_to_root . "/includes/db/approval_db.inc");
+include_once($path_to_root . "/admin/db/approval_loc_settings_db.inc");
 
 $js = "";
 if ($SysPrefs->use_popup_windows)
@@ -97,6 +98,7 @@ function can_process() {
 
     $tr = &$_SESSION['transfer_items'];
     $input_error = 0;
+    $locations = get_approval_locations_with_role($_SESSION['wa_current_user']->access);
 
     if (count($tr->line_items) == 0) {
         display_error(_("You must enter at least one non empty item line."));
@@ -113,6 +115,14 @@ function can_process() {
     } elseif (!is_date_in_fiscalyear($_POST['AdjDate'])) {
         display_error(_("The entered date is out of fiscal year or is closed for further data entry."));
         set_focus('AdjDate');
+        $input_error = 1;
+    } elseif (!in_array($_POST['FromStockLocation'], $locations)) {
+        display_error(_("You dont have enough permissions to make transfer from selected inventory location."));
+        set_focus('FromStockLocation');
+        $input_error = 1;
+    } elseif (!in_array($_POST['ToStockLocation'], $locations)) {
+        display_error(_("You dont have enough permissions to make transfer to selected inventory location."));
+        set_focus('ToStockLocation');
         $input_error = 1;
     } elseif ($_POST['FromStockLocation'] == $_POST['ToStockLocation']) {
         display_error(_("The locations to transfer from and to must be different."));

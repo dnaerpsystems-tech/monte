@@ -37,6 +37,8 @@ class setup_app extends application
 
         $this->add_module(_("Miscellaneous"));
         $this->add_lapp_function(1, _('Approval Setup'), 'admin/settings.php?', 'SA_APPROVAL_SETUP', MENU_MAINTENANCE);
+        $this->add_lapp_function(1, _("Approval Location Setup"),
+            "admin/approval_loc_settings.php?", 'SA_APPROVAL_LOC_SETUP', MENU_MAINTENANCE);
         $this->add_lapp_function(1, _("Pa&yment Terms"),
             "admin/payment_terms.php?", 'SA_PAYTERMS', MENU_MAINTENANCE);
         $this->add_lapp_function(1, _("Shi&pping Company"),

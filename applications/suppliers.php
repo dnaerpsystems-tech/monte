@@ -10,6 +10,8 @@ class suppliers_app extends application
         parent::__construct("AP", _($this->help_context = "&Purchases"));
 
         $this->add_module(_("Transactions"));
+        $this->add_lapp_function(0, _("Material &Request"),
+            "purchasing/material_request.php?NewRequest=1", 'SA_MATERIALREQUEST', MENU_TRANSACTION);
         $this->add_lapp_function(0, _("Purchase &Order Entry"),
             "purchasing/po_entry_items.php?NewOrder=Yes", 'SA_PURCHASEORDER', MENU_TRANSACTION);
         $this->add_lapp_function(0, _("&Outstanding Purchase Orders Maintenance"),
@@ -37,6 +39,8 @@ class suppliers_app extends application
         $this->add_lapp_function(1, _("Supplier Allocation &Inquiry"),
             "purchasing/inquiry/supplier_allocation_inquiry.php?", 'SA_SUPPLIERALLOC', MENU_INQUIRY);
         $this->add_lapp_function(1, _('Supplier Drafts Inquiry'), 'purchasing/inquiry/supplier_approval_inquiry.php?', 'SA_APPROVAL', MENU_INQUIRY);
+        $this->add_lapp_function(1, _("Material Request Inquiry"),
+            "purchasing/inquiry/material_request_inquiry.php?", 'SA_MATERIALREQUEST_VIEW', MENU_INQUIRY);
 
 
         $this->add_rapp_function(1, _("Supplier and Purchasing &Reports"),

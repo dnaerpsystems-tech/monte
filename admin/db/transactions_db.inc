@@ -239,6 +239,8 @@ function get_systype_db_info($type)
             return array(TB_PREF . "suppliers", null, "supplier_id", "supp_ref", null);
         case     ST_PRODUCTION_PLAN :
             return array(TB_PREF . "production_plan", null, "trans_id", "reference", null);
+        case     ST_MATERIALREQUEST :
+            return array(TB_PREF . "material_request", null, "request_id", "reference", "request_date");
     }
 
     display_db_error("invalid type ($type) sent to get_systype_db_info", "", true);

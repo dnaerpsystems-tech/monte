@@ -4,8 +4,9 @@
  * Copyright (C) Monterose ERP System
  ***********************************************************************/
 
-include_once($path_to_root . "/reporting/includes/class.mail.inc");
-include_once($path_to_root . "/inventory/includes/db/material_request_db.inc");
+include_once($path_to_root . "/reporting/includes/class.smtp.inc");
+include_once($path_to_root . "/purchasing/includes/db/material_request_db.inc");
+include_once($path_to_root . "/admin/db/users_db.inc");
 
 /**
  * Send material request notification email
@@ -23,7 +24,6 @@ function send_material_request_notification($request_id, $notification_type)
         return false;
     }
     
-    $company = get_company_prefs();
     $recipients = array();
     $subject = '';
     $body = '';
@@ -120,16 +120,12 @@ function send_material_request_notification($request_id, $notification_type)
     
     try {
         $mailer = new SmtpMailer(true);
-        $mailer->mailer->setFrom($company['email'], $company['coy_name']);
-        $mailer->mailer->Subject = $subject;
-        $mailer->mailer->Body = $body;
-        $mailer->mailer->AltBody = strip_tags($body);
-        
+
         foreach ($recipients as $recipient) {
-            $mailer->mailer->addAddress($recipient['email'], $recipient['name']);
+            $mailer->add_to_address($recipient['email'], $recipient['name']);
         }
-        
-        return $mailer->mailer->send();
+
+        return $mailer->send($subject, $body);
     } catch (Exception $e) {
         // Log error but don't break the flow
         error_log("Material Request Notification Error: " . $e->getMessage());
@@ -216,7 +212,7 @@ function build_approved_email_body($request)
             <tr><td><strong>" . _("From Location:") . "</strong></td><td>{$request['from_loc_name']}</td></tr>
             <tr><td><strong>" . _("To Location:") . "</strong></td><td>{$request['to_loc_name']}</td></tr>
             <tr><td><strong>" . _("Approved By:") . "</strong></td><td>{$request['approved_by_name']}</td></tr>
-            <tr><td><strong>" . _("Approved Date:") . "</strong></td><td>" . sql2datetime($request['approved_date']) . "</td></tr>
+            <tr><td><strong>" . _("Approved Date:") . "</strong></td><td>" . sql2date(substr($request['approved_date'], 0, 10)) . "</td></tr>
         </table>
         
         <p>" . _("The request is now ready for processing (stock transfer or purchase order creation).") . "</p>
@@ -248,7 +244,7 @@ function build_rejected_email_body($request)
             <tr><td><strong>" . _("From Location:") . "</strong></td><td>{$request['from_loc_name']}</td></tr>
             <tr><td><strong>" . _("To Location:") . "</strong></td><td>{$request['to_loc_name']}</td></tr>
             <tr><td><strong>" . _("Rejected By:") . "</strong></td><td>{$request['rejected_by_name']}</td></tr>
-            <tr><td><strong>" . _("Rejected Date:") . "</strong></td><td>" . sql2datetime($request['rejected_date']) . "</td></tr>
+            <tr><td><strong>" . _("Rejected Date:") . "</strong></td><td>" . sql2date(substr($request['rejected_date'], 0, 10)) . "</td></tr>
         </table>
         
         <p><strong>" . _("Rejection Reason:") . "</strong></p>
@@ -352,12 +348,3 @@ function build_completed_email_body($request)
     return $body;
 }
 
-/**
- * Get user by ID
- */
-function get_user($user_id)
-{
-    $sql = "SELECT * FROM ".TB_PREF."users WHERE id = ".db_escape($user_id);
-    $result = db_query($sql, "Could not get user");
-    return db_fetch($result);
-}

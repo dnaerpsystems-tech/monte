@@ -4,6 +4,8 @@
  * Copyright (C) Monterose ERP System
  ***********************************************************************/
 
+include_once($path_to_root . "/admin/db/approval_loc_settings_db.inc");
+
 //------------------------------------------------------------------------------
 // MATERIAL REQUEST HEADER FUNCTIONS
 //------------------------------------------------------------------------------
@@ -261,7 +263,7 @@ function submit_material_request($request_id)
     
     commit_transaction();
     
-    return db_affected_rows() > 0;
+    return true;
 }
 
 /**
@@ -284,7 +286,7 @@ function approve_material_request($request_id, $comments = '')
     
     commit_transaction();
     
-    return db_affected_rows() > 0;
+    return true;
 }
 
 /**
@@ -308,7 +310,31 @@ function reject_material_request($request_id, $reason)
     
     commit_transaction();
     
-    return db_affected_rows() > 0;
+    return true;
+}
+
+/**
+ * Resubmit a rejected material request
+ */
+function resubmit_material_request($request_id)
+{
+    begin_transaction();
+
+    $sql = "UPDATE ".TB_PREF."material_request SET
+            status = 1,
+            rejected_by = NULL,
+            rejected_date = NULL,
+            rejection_reason = NULL
+            WHERE request_id = ".db_escape($request_id)."
+            AND status = 6";
+
+    db_query($sql, "Could not resubmit material request");
+
+    add_material_request_history($request_id, 'resubmitted');
+
+    commit_transaction();
+
+    return true;
 }
 
 /**

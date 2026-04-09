@@ -14,8 +14,8 @@ include_once($path_to_root . "/includes/ui/items_cart.inc");
 include_once($path_to_root . "/includes/db/inventory_db.inc");
 include_once($path_to_root . "/inventory/includes/inventory_db.inc");
 include_once($path_to_root . "/inventory/includes/db/items_transfer_db.inc");
-include_once($path_to_root . "/inventory/includes/material_request_ui.inc");
-include_once($path_to_root . "/inventory/includes/material_request_notification.inc");
+include_once($path_to_root . "/purchasing/includes/material_request_ui.inc");
+include_once($path_to_root . "/purchasing/includes/material_request_notification.inc");
 include_once($path_to_root . "/purchasing/includes/db/po_db.inc");
 include_once($path_to_root . "/purchasing/includes/db/suppliers_db.inc");
 include_once($path_to_root . "/purchasing/includes/po_class.inc");
@@ -59,10 +59,10 @@ page($_SESSION['page_title'], false, false, "", $js);
 //-----------------------------------------------------------------------------------------------
 
 // Process Transfer
-if (isset($_POST['CreateTransfer'])) {
-    $detail_id = $_POST['detail_id'];
-    $from_loc = $_POST['transfer_from_loc'];
-    $transfer_qty = input_num('transfer_qty', 0);
+if (isset($_GET['CreateTransfer'])) {
+    $detail_id = $_GET['detail_id'];
+    $from_loc = $_GET['transfer_from_loc'];
+    $transfer_qty = (float)$_GET['transfer_qty'];
 
     $input_error = 0;
 
@@ -109,10 +109,11 @@ if (isset($_POST['CreateTransfer'])) {
 }
 
 // Process Purchase Order
-if (isset($_POST['CreatePO'])) {
-    $detail_id = $_POST['detail_id'];
-    $supplier_id = $_POST['po_supplier'];
-    $po_qty = input_num('po_qty', 0);
+if (isset($_GET['CreatePO'])) {
+    $detail_id = $_GET['detail_id'];
+    $supplier_id = $_GET['po_supplier'];
+    $po_qty = (float)$_GET['po_qty'];
+    $po_price = (float)($_GET['po_price'] ?? 0);
 
     $input_error = 0;
 
@@ -138,7 +139,7 @@ if (isset($_POST['CreatePO'])) {
 
     if ($input_error == 0) {
         // Create the PO
-        $po_no = create_po_from_material_request($request_id, $detail_id, $supplier_id, $po_qty);
+        $po_no = create_po_from_material_request($request_id, $detail_id, $supplier_id, $po_qty, $po_price);
 
         if ($po_no) {
             display_notification(sprintf(_("Purchase Order #%d created successfully."), $po_no));
@@ -208,7 +209,7 @@ function create_transfer_from_material_request($request_id, $detail_id, $from_lo
     return false;
 }
 
-function create_po_from_material_request($request_id, $detail_id, $supplier_id, $quantity)
+function create_po_from_material_request($request_id, $detail_id, $supplier_id, $quantity, $price = 0)
 {
     global $Refs;
 
@@ -222,21 +223,18 @@ function create_po_from_material_request($request_id, $detail_id, $supplier_id, 
         return false;
     }
 
-    // Get item purchasing data
-    $sql = "SELECT * FROM ".TB_PREF."purch_data
-            WHERE stock_id = ".db_escape($detail['stock_id'])."
-            AND supplier_id = ".db_escape($supplier_id);
-    $result = db_query($sql);
-    $purch_data = db_fetch($result);
+    // Get item purchasing data (fallback price if none provided)
+    if ($price <= 0) {
+        $sql = "SELECT price FROM ".TB_PREF."purch_data
+                WHERE stock_id = ".db_escape($detail['stock_id'])."
+                AND supplier_id = ".db_escape($supplier_id);
+        $result = db_query($sql);
+        $purch_data = db_fetch($result);
+        $price = $purch_data ? (float)$purch_data['price'] : 0;
+    }
 
     // Get item info
     $item_info = get_item($detail['stock_id']);
-
-    // Determine price
-    $price = 0;
-    if ($purch_data) {
-        $price = $purch_data['price'];
-    }
 
     // Create PO object
     $po = new purch_order();
@@ -340,10 +338,6 @@ function get_suppliers_for_item($stock_id)
 // Display the processing page
 //-----------------------------------------------------------------------------------------------
 
-start_form();
-
-hidden('request_id', $request_id);
-
 // Request header information
 echo "<div class='card' style='margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px;'>";
 
@@ -380,6 +374,8 @@ $items_array = array();
 while ($row = db_fetch($details)) {
     $items_array[] = $row;
 }
+
+$all_price_maps = array();
 
 if (count($items_array) == 0) {
     display_note(_("No items found."));
@@ -454,11 +450,10 @@ if (count($items_array) == 0) {
 
                     // Action button
                     echo "<td align='center'>";
-                    echo "<button type='submit' name='CreateTransfer' value='1' class='btn btn-primary btn-sm' "
-                         . "onclick='setTransferDetails(" . $detail['detail_id'] . ", \"" . $loc['loc_code']
-                         . "\", document.getElementsByName(\"transfer_qty_" . $detail['detail_id'] . "_"
-                         . $loc['loc_code'] . "\")[0].value);'>"
-                         . _("Create Transfer") . "</button>";
+                    echo "<span style='cursor:pointer;padding:4px 10px;background:#2196f3;color:#fff;border-radius:4px;font-size:12px;user-select:none;' "
+                         . "onclick='doTransfer(" . $detail['detail_id'] . ", \"" . $loc['loc_code']
+                         . "\", \"transfer_qty_" . $detail['detail_id'] . "_" . $loc['loc_code'] . "\");'>"
+                         . _("Create Transfer") . "</span>";
                     echo "</td>";
                     end_row();
                 }
@@ -475,39 +470,49 @@ if (count($items_array) == 0) {
             echo "<div style='background: #fff3e0; padding: 10px; border-radius: 4px;'>";
             echo "<h5 style='margin: 0 0 10px 0;'>" . _("Option 2: Create Purchase Order") . "</h5>";
 
+            // Accumulate supplier price map for this item (used in JS auto-fill)
+            $supp_prices = array();
+            $supp_price_res = get_suppliers_for_item($detail['stock_id']);
+            while ($sp = db_fetch($supp_price_res)) {
+                if ($sp['price'] !== null)
+                    $supp_prices[(string)$sp['supplier_id']] = (float)$sp['price'];
+            }
+            $all_price_maps[(string)$detail['detail_id']] = $supp_prices;
+
             start_table(TABLESTYLE, "width='100%'");
+            $po_th = array(_("Supplier"), _("Quantity"), _("Unit Price"), _("Action"));
+            table_header($po_th);
             start_row();
 
-            // Supplier dropdown
-            echo "<td>" . _("Supplier:") . "</td>";
-            echo "<td>";
-            echo "<select name='po_supplier_" . $detail['detail_id'] . "' class='combo' style='width: 250px;'>";
-            echo "<option value=''>" . _("Select Supplier") . "</option>";
-
-            $suppliers = get_suppliers_for_item($detail['stock_id']);
-            while ($supp = db_fetch($suppliers)) {
-                $price_info = $supp['price'] ? " - " . price_format($supp['price']) : "";
-                echo "<option value='" . $supp['supplier_id'] . "'>"
-                     . $supp['supp_name'] . $price_info . "</option>";
-            }
-            echo "</select>";
+            // Supplier - combo_input
+            echo "<td style='padding:6px;'>";
+            $supp_sql = "SELECT supplier_id, supp_name FROM ".TB_PREF."suppliers WHERE inactive=0";
+            echo combo_input('po_supplier_' . $detail['detail_id'], null, $supp_sql,
+                'supplier_id', 'supp_name',
+                array('select_submit' => false, 'async' => false));
             echo "</td>";
 
             // Quantity
-            echo "<td>" . _("Quantity:") . "</td>";
-            echo "<td>";
+            echo "<td style='padding:6px;' align='center'>";
             echo "<input type='number' name='po_qty_" . $detail['detail_id']
-                 . "' value='" . $remaining . "' step='0.01' min='0' max='" . $remaining
-                 . "' style='width: 100px; text-align: right;'>";
+                 . "' value='" . $remaining . "' step='0.01' min='0.01' max='" . $remaining
+                 . "' style='width:100px;text-align:right;'>";
+            echo "</td>";
+
+            // Unit Price
+            echo "<td style='padding:6px;' align='center'>";
+            echo "<input type='number' name='po_price_" . $detail['detail_id']
+                 . "' value='0.00' step='0.0001' min='0'"
+                 . " style='width:100px;text-align:right;'>";
             echo "</td>";
 
             // Action button
-            echo "<td>";
-            echo "<button type='submit' name='CreatePO' value='1' class='btn btn-warning btn-sm' "
-                 . "onclick='setPODetails(" . $detail['detail_id'] . ", "
-                 . "document.getElementsByName(\"po_supplier_" . $detail['detail_id'] . "\")[0].value, "
-                 . "document.getElementsByName(\"po_qty_" . $detail['detail_id'] . "\")[0].value);'>"
-                 . _("Create PO") . "</button>";
+            echo "<td style='padding:6px;' align='center'>";
+            echo "<span style='cursor:pointer;padding:4px 10px;background:#ff9800;color:#fff;border-radius:4px;font-size:12px;user-select:none;' "
+                 . "onclick='doPO(" . $detail['detail_id'] . ", \"po_supplier_" . $detail['detail_id']
+                 . "\", \"po_qty_" . $detail['detail_id']
+                 . "\", \"po_price_" . $detail['detail_id'] . "\");'>"
+                 . _("Create PO") . "</span>";
             echo "</td>";
 
             end_row();
@@ -518,13 +523,6 @@ if (count($items_array) == 0) {
         echo "</div>";
     }
 }
-
-// Hidden fields for form submission
-echo "<input type='hidden' name='detail_id' id='detail_id' value=''>";
-echo "<input type='hidden' name='transfer_from_loc' id='transfer_from_loc' value=''>";
-echo "<input type='hidden' name='transfer_qty' id='transfer_qty' value=''>";
-echo "<input type='hidden' name='po_supplier' id='po_supplier' value=''>";
-echo "<input type='hidden' name='po_qty' id='po_qty' value=''>";
 
 // Processing History
 echo "<h3 style='margin-top: 30px;'>" . _("Processing History") . "</h3>";
@@ -572,32 +570,64 @@ if ($proc_count == 0) {
 
 end_table();
 
-end_form();
-
-// JavaScript for form handling
-?>
-<script>
-function setTransferDetails(detailId, fromLoc, qty) {
-    document.getElementById('detail_id').value = detailId;
-    document.getElementById('transfer_from_loc').value = fromLoc;
-    document.getElementById('transfer_qty').value = qty;
+$price_maps_json = json_encode($all_price_maps);
+$proc_js = "
+var _mrPriceMaps = " . $price_maps_json . ";
+function mrFillPrice(detailId) {
+    var suppEl  = document.getElementsByName('po_supplier_' + detailId)[0];
+    var priceEl = document.getElementsByName('po_price_' + detailId)[0];
+    if (!suppEl || !priceEl) return;
+    var prices = _mrPriceMaps[String(detailId)] || {};
+    var suppId  = suppEl.value;
+    priceEl.value = (prices[suppId] !== undefined)
+        ? parseFloat(prices[suppId]).toFixed(4) : '0.0000';
 }
-
-function setPODetails(detailId, supplierId, qty) {
-    if (!supplierId) {
-        alert('<?php echo _("Please select a supplier."); ?>');
-        return false;
+document.addEventListener('change', function(e) {
+    var name = (e.target && e.target.name) ? e.target.name : '';
+    if (name.indexOf('po_supplier_') === 0)
+        mrFillPrice(name.replace('po_supplier_', ''));
+});
+function doTransfer(detailId, fromLoc, inputName) {
+    var inp = document.getElementsByName(inputName)[0];
+    var qty = inp ? inp.value : '';
+    if (!qty || parseFloat(qty) <= 0) {
+        alert('" . addslashes(_("Transfer quantity must be greater than zero.")) . "');
+        return;
     }
-    document.getElementById('detail_id').value = detailId;
-    document.getElementById('po_supplier').value = supplierId;
-    document.getElementById('po_qty').value = qty;
+    window.location.href = location.pathname
+        + '?request_id=" . $request_id . "&CreateTransfer=1'
+        + '&detail_id=' + detailId
+        + '&transfer_from_loc=' + encodeURIComponent(fromLoc)
+        + '&transfer_qty=' + encodeURIComponent(qty);
 }
-</script>
-<?php
+function doPO(detailId, suppInputName, qtyInputName, priceInputName) {
+    var suppEl  = document.getElementsByName(suppInputName)[0];
+    var qtyEl   = document.getElementsByName(qtyInputName)[0];
+    var priceEl = document.getElementsByName(priceInputName)[0];
+    var supp  = suppEl  ? suppEl.value  : '';
+    var qty   = qtyEl   ? qtyEl.value   : '';
+    var price = priceEl ? priceEl.value : '0';
+    if (!supp) {
+        alert('" . addslashes(_("Please select a supplier.")) . "');
+        return;
+    }
+    if (!qty || parseFloat(qty) <= 0) {
+        alert('" . addslashes(_("Order quantity must be greater than zero.")) . "');
+        return;
+    }
+    window.location.href = location.pathname
+        + '?request_id=" . $request_id . "&CreatePO=1'
+        + '&detail_id=' + detailId
+        + '&po_supplier=' + encodeURIComponent(supp)
+        + '&po_qty=' + encodeURIComponent(qty)
+        + '&po_price=' + encodeURIComponent(price || '0');
+}
+";
+if (in_ajax()) { $Ajax->addScript(true, $proc_js); } else { add_js_source($proc_js); }
 
 // Back button
 br();
-hyperlink_params("$path_to_root/inventory/inquiry/material_request_inquiry.php",
+hyperlink_params("$path_to_root/purchasing/inquiry/material_request_inquiry.php",
     _("Back to Material Request Inquiry"), "");
 
 end_page();

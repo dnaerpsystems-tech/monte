@@ -15,7 +15,7 @@ include_once($path_to_root . "/fixed_assets/includes/fixed_assets_db.inc");
 include_once($path_to_root . "/inventory/includes/item_adjustments_ui.inc");
 include_once($path_to_root . "/inventory/includes/inventory_db.inc");
 include_once($path_to_root . "/includes/db/approval_db.inc");
-
+include_once($path_to_root . "/admin/db/approval_loc_settings_db.inc");
 
 $js = "";
 if ($SysPrefs->use_popup_windows)
@@ -159,10 +159,17 @@ function can_process()
     global $SysPrefs;
 
     $adj = &$_SESSION['adj_items'];
+    $locations = get_approval_locations_with_role($_SESSION['wa_current_user']->access);
 
     if (count($adj->line_items) == 0) {
         display_error(_("You must enter at least one non empty item line."));
         set_focus('stock_id');
+        return false;
+    }
+
+    if (!in_array($_POST['StockLocation'], $locations)) {
+        display_error(_("You dont have enough permissions to make adjustments in selected inventory location."));
+        set_focus('StockLocation');
         return false;
     }
 

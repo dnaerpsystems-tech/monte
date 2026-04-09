@@ -7,13 +7,15 @@
 $page_security = 'SA_MATERIALREQUEST';
 $path_to_root = "..";
 
+include_once($path_to_root . "/purchasing/includes/material_request_class.inc");
 include_once($path_to_root . "/includes/session.inc");
 include_once($path_to_root . "/includes/date_functions.inc");
 include_once($path_to_root . "/includes/data_checks.inc");
 include_once($path_to_root . "/includes/ui/items_cart.inc");
 include_once($path_to_root . "/inventory/includes/inventory_db.inc");
-include_once($path_to_root . "/inventory/includes/material_request_ui.inc");
-include_once($path_to_root . "/inventory/includes/material_request_notification.inc");
+include_once($path_to_root . "/purchasing/includes/material_request_ui.inc");
+include_once($path_to_root . "/purchasing/includes/material_request_notification.inc");
+include_once($path_to_root . "/includes/db/approval_db.inc");
 
 $js = "";
 if ($SysPrefs->use_popup_windows)
@@ -61,11 +63,22 @@ if (isset($_GET['AddedID'])) {
 if (isset($_GET['SubmittedID'])) {
     $request_id = $_GET['SubmittedID'];
     display_notification_centered(_("Material Request has been submitted for approval."));
-    
+
     display_note(get_material_request_view_str($request_id, _("&View this request")));
-    
+
     hyperlink_params($_SERVER['PHP_SELF'], _("Enter &Another Material Request"), "NewRequest=1");
-    
+
+    display_footer_exit();
+}
+
+if (isset($_GET['ApprovedID'])) {
+    $request_id = $_GET['ApprovedID'];
+    display_notification_centered(_("Material Request has been submitted and approved."));
+
+    display_note(get_material_request_view_str($request_id, _("&View this request")));
+
+    hyperlink_params($_SERVER['PHP_SELF'], _("Enter &Another Material Request"), "NewRequest=1");
+
     display_footer_exit();
 }
 
@@ -86,7 +99,7 @@ if (isset($_GET['UpdatedID'])) {
 
 function get_material_request_view_str($request_id, $label)
 {
-    return viewer_link($label, "inventory/view/view_material_request.php?request_id=" . $request_id, 'viewlink');
+    return viewer_link($label, "purchasing/view/view_material_request.php?request_id=" . $request_id, 'viewlink');
 }
 
 //-----------------------------------------------------------------------------------------------
@@ -180,19 +193,20 @@ if ($delete !== false) {
 // Edit item
 $edit = find_submit('Edit');
 if ($edit !== false) {
+    global $Ajax;
     $_POST['line_no'] = $edit;
 }
 
 // Save as Draft
 if (isset($_POST['SaveDraft'])) {
     copy_from_post($request);
-    
+
     if (can_process_request()) {
         $is_new = ($request->request_id == 0);
         $request_id = save_request_to_db($request, $is_new);
-        
+        add_attachment_to_trans(ST_MATERIALREQUEST, $request_id, ST_MATERIALREQUEST, $request->reference);
+
         unset($_SESSION['material_request']);
-        
         meta_forward($_SERVER['PHP_SELF'], "AddedID=" . $request_id);
     }
 }
@@ -200,32 +214,36 @@ if (isset($_POST['SaveDraft'])) {
 // Submit for Approval
 if (isset($_POST['SubmitRequest'])) {
     copy_from_post($request);
-    
+
     if (can_process_request()) {
         $is_new = ($request->request_id == 0);
         $request_id = save_request_to_db($request, $is_new);
-        
-        // Submit the request
-        submit_material_request($request_id);
-        
-        // Send notifications to destination location users
-        send_material_request_notification($request_id, 'submitted');
-        
-        unset($_SESSION['material_request']);
-        
-        meta_forward($_SERVER['PHP_SELF'], "SubmittedID=" . $request_id);
+        add_attachment_to_trans(ST_MATERIALREQUEST, $request_id, ST_MATERIALREQUEST, $request->reference);
+
+        if (approval_required(ST_MATERIALREQUEST)) {
+            submit_material_request($request_id);
+            send_material_request_notification($request_id, 'submitted');
+            unset($_SESSION['material_request']);
+            meta_forward($_SERVER['PHP_SELF'], "SubmittedID=" . $request_id);
+        } else {
+            submit_material_request($request_id);
+            approve_material_request($request_id, _("Auto-approved: no approval rules configured."));
+            send_material_request_notification($request_id, 'approved');
+            unset($_SESSION['material_request']);
+            meta_forward($_SERVER['PHP_SELF'], "ApprovedID=" . $request_id);
+        }
     }
 }
 
 // Update existing
 if (isset($_POST['UpdateRequest'])) {
     copy_from_post($request);
-    
+
     if (can_process_request()) {
         save_request_to_db($request, false);
-        
+        add_attachment_to_trans(ST_MATERIALREQUEST, $request->request_id, ST_MATERIALREQUEST, $request->reference);
+
         unset($_SESSION['material_request']);
-        
         meta_forward($_SERVER['PHP_SELF'], "UpdatedID=" . $request->request_id);
     }
 }
@@ -236,10 +254,10 @@ if (isset($_POST['UpdateRequest'])) {
 
 function line_item_reset()
 {
-    unset($_POST['stock_id']);
-    unset($_POST['qty']);
+    global $Ajax;
+    $Ajax->activate('items_table');
+    set_focus('_stock_id_edit');
     unset($_POST['line_remarks']);
-    unset($_POST['line_no']);
 }
 
 //-----------------------------------------------------------------------------------------------
@@ -260,13 +278,18 @@ function send_material_request_notification_email($request_id, $type)
 // Display the form
 //-----------------------------------------------------------------------------------------------
 
-start_form();
+start_form(true);
 
 display_request_header($request);
 
+start_table(TABLESTYLE, "width='70%'", 10);
+start_row();
+echo "<td>";
 display_request_items(_("Request Items"), $request);
-
-br();
+request_options_controls($request);
+echo "</td>";
+end_row();
+end_table(1);
 
 start_table(TABLESTYLE2);
 
@@ -275,24 +298,36 @@ if ($request->request_id > 0) {
     label_row(_("Status:"), display_status_badge($request->status));
 }
 
+file_row(_("Attach File:"), 'filename', 'filename');
+
+if ($request->request_id > 0)
+    show_attachments(ST_MATERIALREQUEST, $request->request_id);
+
 end_table(1);
 
 // Action buttons
-start_table(TABLESTYLE2);
+$needs_approval = approval_required(ST_MATERIALREQUEST);
 
 if ($request->request_id == 0) {
     // New request
-    submit_center_first('SaveDraft', _("Save as Draft"), true, '', 'default');
-    submit_center_last('SubmitRequest', _("Submit for Approval"), true, '', true);
+    if ($needs_approval) {
+        submit_center_first('SaveDraft', _("Save as Draft"), true, '', 'default');
+        submit_center_last('SubmitRequest', _("Submit for Approval"), true, '', true);
+    } else {
+        submit_center('SubmitRequest', _("Submit Request"), true, '', true);
+    }
 } else {
     // Editing existing draft
     if ($request->can_edit()) {
-        submit_center_first('UpdateRequest', _("Update Draft"), true, '', 'default');
-        submit_center_last('SubmitRequest', _("Submit for Approval"), true, '', true);
+        if ($needs_approval) {
+            submit_center_first('UpdateRequest', _("Update Draft"), true, '', 'default');
+            submit_center_last('SubmitRequest', _("Submit for Approval"), true, '', true);
+        } else {
+            submit_center_first('UpdateRequest', _("Update Draft"), true, '', 'default');
+            submit_center_last('SubmitRequest', _("Submit Request"), true, '', true);
+        }
     }
 }
-
-end_table();
 
 end_form();
 

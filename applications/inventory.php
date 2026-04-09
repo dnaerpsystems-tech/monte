@@ -20,8 +20,6 @@ class inventory_app extends application
             "inventory/reconcilation_merge.php?New=1", 'SA_INVENTORYRECONCILATION', MENU_TRANSACTION);
         $this->add_lapp_function(0, _('Import Inventory Reconciliation'),
             "inventory/import_inventory_reconcile_transactions.php?", 'SA_INVENTORY_RECONCILIATION_IMPORT', MENU_TRANSACTION);
-        $this->add_lapp_function(0, _("Material &Request"),
-            "inventory/material_request.php?NewRequest=1", 'SA_MATERIALREQUEST', MENU_TRANSACTION);
 
 
         $this->add_module(_("Inquiries and Reports"));
@@ -31,8 +29,6 @@ class inventory_app extends application
             "inventory/inquiry/stock_status.php?", 'SA_ITEMSSTATVIEW', MENU_INQUIRY);
         $this->add_lapp_function(1, _('Inventory Drafts Inquiry'), 'inventory/inquiry/stock_approval_inquiry.php?', 'SA_APPROVAL', MENU_INQUIRY);
         $this->add_lapp_function(1, _('Inventory Reconciliation Draft Inquiry'), 'inventory/inquiry/reconciliation_draft_inquiry.php?', 'SA_INVENTORY_RECONCILIATION_VIEW', MENU_INQUIRY);
-        $this->add_lapp_function(1, _("Material Request Inquiry"),
-            "inventory/inquiry/material_request_inquiry.php?", 'SA_MATERIALREQUEST_VIEW', MENU_INQUIRY);
 
         $this->add_rapp_function(1, _("Inventory &Reports"),
             "reporting/reports_main.php?Class=2", 'SA_ITEMSTRANSVIEW', MENU_REPORT);

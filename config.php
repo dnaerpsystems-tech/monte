@@ -12,7 +12,7 @@ Debugging info level also determined by settings in PHP.ini
 if $debug=1 show debugging info, dont show if $debug=0 */
 
 if (!isset($path_to_root) || isset($_GET['path_to_root']) || isset($_POST['path_to_root']))
-    die("Restricted access");
+	die("Restricted access");
 
 // Server time zone. Since php 5.3.0 time zone have to be set either here or in server php ini file
 ini_set('date.timezone', 'Asia/Qatar');
@@ -26,8 +26,8 @@ $debug = 1;    // show sql on database errors
 
 
 $show_sql = 0;    // show all sql queries in page footer for debugging purposes
-$go_debug = 0;    // set to 1 for basic debugging, or 2 to see also backtrace after failure.
-$pdf_debug =0;    // display pdf source instead reports for debugging when $go_debug!=0
+$go_debug = 2;    // set to 1 for basic debugging, or 2 to see also backtrace after failure.
+$pdf_debug = 0;    // display pdf source instead reports for debugging when $go_debug!=0
 // set $sql_trail to 1 only if you want to perform bugtracking sql trail
 // Warning: this produces huge amount of data in sql_trail table.
 // Don't forget switch the option off and flush the table manually after
@@ -72,13 +72,13 @@ $show_users_online = 0;
 // Wiki context help configuration
 // If your help wiki use translated page titles uncomment next line
 // $old_style_help = 1; // this setting is depreciated and subject to removal in next SERP versions
-	$old_style_help = 0;
-	// 	locally installed wiki module
-	// $help_base_url = $path_to_root.'/modules/wiki/index.php?n='._('Help').'.';
-	// 	context help feed from support.solutionerp.co
-	$help_base_url = 'https://support.solutionerp.co/index.php?n=Help.';
-	// 	set to null if not used:
-	//	$help_base_url = null;
+$old_style_help = 0;
+// 	locally installed wiki module
+// $help_base_url = $path_to_root.'/modules/wiki/index.php?n='._('Help').'.';
+// 	context help feed from support.solutionerp.co
+$help_base_url = 'https://support.solutionerp.co/index.php?n=Help.';
+// 	set to null if not used:
+//	$help_base_url = null;
 
 /* per user data/cache directory */
 $comp_path = $path_to_root . '/company';
@@ -153,7 +153,7 @@ $UTF8_fontfile = isset($_SESSION['language']) && $_SESSION['language']->dir == '
 $text_company_selection = false;
 
 /*  Should SERP hide menu items (Applications, Modules, and Actions) from the user if they don't have access to them?
-    0 for no       1 for yes
+	0 for no       1 for yes
 */
 
 $hide_inaccessible_menu_items = 1;
@@ -205,11 +205,11 @@ $max_rows_in_search = 10;
 
 function doLog($text)
 {
-    global $path_to_root;
+	global $path_to_root;
 
-    // open log file
-    $filename =$path_to_root.'/mb.txt';
-    $fh = fopen($filename, "a") or die("Could not open log file.");
-    fwrite($fh, date("d-m-Y, H:i")." - ".print_r($text,true)."\n") or die("Could not write file!");
-    fclose($fh);
+	// open log file
+	$filename = $path_to_root . '/mb.txt';
+	$fh = fopen($filename, "a") or die("Could not open log file.");
+	fwrite($fh, date("d-m-Y, H:i") . " - " . print_r($text, true) . "\n") or die("Could not write file!");
+	fclose($fh);
 }

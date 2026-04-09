@@ -90,6 +90,16 @@ CREATE TABLE IF NOT EXISTS `0_material_request_history` (
         REFERENCES `0_material_request` (`request_id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
+-- Table: 0_approval_loc_setup
+-- Maps security roles to allowed destination locations for Material Requests
+CREATE TABLE IF NOT EXISTS `0_approval_loc_setup` (
+    `id` INT(11) NOT NULL AUTO_INCREMENT,
+    `role_id` VARCHAR(20) NOT NULL DEFAULT '',
+    `loc_code` VARCHAR(20) NOT NULL,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `role_loc` (`role_id`, `loc_code`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
 -- Add reference line for Material Request (MR-0001 format)
 INSERT INTO `0_reflines` (`trans_type`, `prefix`, `pattern`, `description`, `default`)
 VALUES (106, 'MR', '{0001}', 'Material Request', 1)

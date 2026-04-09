@@ -36,6 +36,7 @@ $refline_options = array(
     ST_LOCTRANSFER => array('date', 'location', 'user'),
     ST_INVADJUST => array('date', 'location', 'user'),
     ST_INVRECONCILE => array('date', 'location', 'user'),
+    ST_MATERIALREQUEST => array('date', 'location', 'user'),
 
     ST_PURCHORDER => array('date', 'location', 'supplier', 'user'),
     ST_SUPPINVOICE => array('date', 'location', 'supplier', 'user'),

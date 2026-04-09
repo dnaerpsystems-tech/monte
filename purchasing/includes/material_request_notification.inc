@@ -7,6 +7,7 @@
 include_once($path_to_root . "/reporting/includes/class.smtp.inc");
 include_once($path_to_root . "/purchasing/includes/db/material_request_db.inc");
 include_once($path_to_root . "/admin/db/users_db.inc");
+include_once($path_to_root . "/admin/db/attachments_db.inc");
 
 /**
  * Send material request notification email
@@ -123,6 +124,15 @@ function send_material_request_notification($request_id, $notification_type)
 
         foreach ($recipients as $recipient) {
             $mailer->add_to_address($recipient['email'], $recipient['name']);
+        }
+
+        // Attach any files uploaded against this Material Request
+        $attachments = get_attached_documents(ST_MATERIALREQUEST, $request_id);
+        while ($att = db_fetch($attachments)) {
+            $file_path = company_path() . '/attachments/' . $att['unique_name'];
+            if (file_exists($file_path)) {
+                $mailer->add_attachments($file_path, $att['filename']);
+            }
         }
 
         return $mailer->send($subject, $body);

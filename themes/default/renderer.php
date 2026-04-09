@@ -50,10 +50,10 @@ class renderer
 
             include_once($theme_path . '/notification.php');
             $noti = new show_notification();
-            $pfound = $noti->check_module('Projects') || $noti->check_module('FrontHrm') || $noti->check_module('po_approval');
+            $module_found = $noti->check_module('Projects') || $noti->check_module('FrontHrm') || $noti->check_module('po_approval');
+            $pfound = true; // MR notifications are built-in; bell always visible
 
-
-            if ($pfound) {
+            if ($module_found) {
                 echo '<script src="https://www.gstatic.com/firebasejs/4.9.1/firebase.js"></script>';
 //                echo '<link rel="' . $theme_path . '/libraries/manifest.json" href="' . $theme_path . '/libraries/manifest.json">';
             }

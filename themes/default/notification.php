@@ -25,8 +25,10 @@ class show_notification
         if ($this->check_module('po_approval'))
             $po_counts = $this->get_po_notifications_count();
 
+        $mr_counts = $this->get_mr_notifications_count();
 
-        $total_count = $project_counts['total_count'] + $hrm_counts['total_count'] + $po_counts['total_count'];
+        $total_count = $project_counts['total_count'] + $hrm_counts['total_count']
+            + $po_counts['total_count'] + $mr_counts['total_count'];
 
         echo "<li class='dropdown dropdown-notification nav-item'>
             <a class='nav-link nav-link-label' href='javascript:void(0);' data-toggle='dropdown'>
@@ -52,6 +54,7 @@ class show_notification
             $this->add_hrm_notifications($hrm_counts['counts'], $hrm_counts['status']);
         if ($this->check_module('po_approval'))
             $this->add_po_notifications($po_counts['counts'], $po_counts['status']);
+        $this->add_mr_notifications($mr_counts['counts'], $mr_counts['status']);
 
 
         if ($total_count == 0) {
@@ -2432,6 +2435,114 @@ class show_notification
 
         }
 
+    }
+
+    // -----------------------------------------------------------------------
+    // Material Request notifications (built-in, no module check required)
+    // -----------------------------------------------------------------------
+
+    function get_mr_notifications_count()
+    {
+        $user_id = $_SESSION['wa_current_user']->user;
+        $role_id = $_SESSION['wa_current_user']->access;
+
+        // Rejections: MRs rejected that were submitted by the current user
+        $rej_count = 0;
+        $sql = "SELECT COUNT(*) FROM " . TB_PREF . "material_request
+                WHERE status = 6 AND requested_by = " . db_escape($user_id);
+        $result = db_query($sql, "could not get MR rejection count");
+        if (db_num_rows($result))
+            $rej_count = (int)db_fetch($result)[0];
+
+        // Pending approvals: submitted MRs, only shown if current role can approve
+        $pending_count = 0;
+        $can_approve = false;
+        $sql = "SELECT COUNT(*) FROM " . TB_PREF . "approval_rules
+                WHERE role_id = " . db_escape($role_id) . " AND trans_type = 106";
+        $result = db_query($sql, "could not check MR approval rules");
+        if (db_num_rows($result) && (int)db_fetch($result)[0] > 0) {
+            $can_approve = true;
+            $sql = "SELECT COUNT(*) FROM " . TB_PREF . "material_request WHERE status = 1";
+            $result = db_query($sql, "could not get MR pending count");
+            if (db_num_rows($result))
+                $pending_count = (int)db_fetch($result)[0];
+        }
+
+        return [
+            'total_count' => $pending_count + $rej_count,
+            'counts'      => [$pending_count, $rej_count],
+            'status'      => [$can_approve],
+        ];
+    }
+
+    function add_mr_notifications($count_array, $status_array)
+    {
+        global $path_to_root;
+
+        list($pending_count, $rej_count) = $count_array;
+        list($can_approve) = $status_array;
+
+        if ($pending_count && $can_approve) {
+            echo "<li class='dropdown-menu-footer'>";
+            echo "<span class='dropdown-item p-50 text-primary justify-content-left border-bottom'>"
+                . _('Material Request Approvals') . " ($pending_count)</span></li>";
+            echo "<li class='media-list ps'>";
+
+            $sql = "SELECT mr.request_id, mr.reference, mr.priority,
+                    lt.location_name as to_loc_name, u.real_name as requested_by_name
+                    FROM " . TB_PREF . "material_request mr
+                    LEFT JOIN " . TB_PREF . "locations lt ON mr.to_loc = lt.loc_code
+                    LEFT JOIN " . TB_PREF . "users u ON mr.requested_by = u.id
+                    WHERE mr.status = 1
+                    ORDER BY mr.priority DESC, mr.request_date ASC LIMIT 3";
+            $result = db_query($sql);
+            while ($row = db_fetch($result)) {
+                $pri_color = $row['priority'] == 3 ? '#dc3545' : ($row['priority'] == 2 ? '#fd7e14' : '#28a745');
+                $pri_label = $row['priority'] == 3 ? _('Critical') : ($row['priority'] == 2 ? _('Urgent') : _('Normal'));
+                echo "<a href='$path_to_root/purchasing/inquiry/material_request_inquiry.php' class='dropdown_content'>
+                    <div class='media d-flex align-items-center'>
+                        <div class='media-body' style='width:80%'>
+                            <h6 class='media-heading'><span class='text-bold-500'>" . htmlspecialchars($row['reference']) . "</span></h6>
+                            <p class='notification-text mb-0'>" . htmlspecialchars($row['requested_by_name']) . " &rarr; " . htmlspecialchars($row['to_loc_name']) . "</p>
+                        </div>
+                        <div class='media-right pl-0' style='width:20%'>
+                            <div class='row border-left text-center'>
+                                <div class='col-12 px-50 py-75'>
+                                    <small style='color:" . $pri_color . ";font-weight:bold;'>" . $pri_label . "</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div></a>";
+            }
+            echo "</li>\n";
+        }
+
+        if ($rej_count) {
+            echo "<li class='dropdown-menu-footer'>";
+            echo "<span class='dropdown-item p-50 text-primary justify-content-left border-bottom'>"
+                . _('Material Request Rejections') . " ($rej_count)</span></li>";
+            echo "<li class='media-list ps'>";
+
+            $user_id = $_SESSION['wa_current_user']->user;
+            $sql = "SELECT mr.request_id, mr.reference, mr.rejection_reason,
+                    lt.location_name as to_loc_name
+                    FROM " . TB_PREF . "material_request mr
+                    LEFT JOIN " . TB_PREF . "locations lt ON mr.to_loc = lt.loc_code
+                    WHERE mr.status = 6 AND mr.requested_by = " . db_escape($user_id) . "
+                    ORDER BY mr.rejected_date DESC LIMIT 3";
+            $result = db_query($sql);
+            while ($row = db_fetch($result)) {
+                $reason = htmlspecialchars(substr($row['rejection_reason'] ?? '', 0, 60));
+                echo "<a href='$path_to_root/purchasing/inquiry/material_request_inquiry.php' class='dropdown_content'>
+                    <div class='media d-flex align-items-center'>
+                        <div class='media-body' style='width:100%'>
+                            <h6 class='media-heading'><span class='text-bold-500'>" . htmlspecialchars($row['reference']) . "</span></h6>
+                            <p class='notification-text mb-0' style='color:#dc3545;font-size:11px;'>" . $reason . "</p>
+                        </div>
+                    </div></a>";
+            }
+            echo "</li>\n";
+        }
     }
 
     function add_po_notifications($count_array, $status_array)

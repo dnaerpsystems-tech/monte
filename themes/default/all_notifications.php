@@ -2239,6 +2239,91 @@ function hrm_notifications()
     }
 }
 
+function mr_notifications()
+{
+    global $path_to_root;
+
+    $user_id = $_SESSION['wa_current_user']->user;
+    $role_id = $_SESSION['wa_current_user']->access;
+
+    // Check if current role can approve MRs
+    $can_approve = false;
+    $sql = "SELECT COUNT(*) FROM " . TB_PREF . "approval_rules
+            WHERE role_id = " . db_escape($role_id) . " AND trans_type = 106";
+    $result = db_query($sql, "could not check MR approval rules");
+    if (db_num_rows($result) && (int)db_fetch($result)[0] > 0)
+        $can_approve = true;
+
+    // Pending approvals
+    if ($can_approve) {
+        $sql = "SELECT COUNT(*) FROM " . TB_PREF . "material_request WHERE status = 1";
+        $result = db_query($sql);
+        $pending_count = db_num_rows($result) ? (int)db_fetch($result)[0] : 0;
+
+        if ($pending_count) {
+            display_noti_heading(_('Material Request Approvals (' . $pending_count . ')'));
+            start_noti_table(TABLESTYLE2, 'width="80%"');
+            $th = array(_('Reference'), _('To Location'), _('Requested By'), _('Date'), _('Priority'), '');
+            table_header($th);
+
+            $sql = "SELECT mr.request_id, mr.reference, mr.request_date, mr.priority,
+                    lt.location_name as to_loc_name, u.real_name as requested_by_name
+                    FROM " . TB_PREF . "material_request mr
+                    LEFT JOIN " . TB_PREF . "locations lt ON mr.to_loc = lt.loc_code
+                    LEFT JOIN " . TB_PREF . "users u ON mr.requested_by = u.id
+                    WHERE mr.status = 1
+                    ORDER BY mr.priority DESC, mr.request_date ASC";
+            $result = db_query($sql);
+            while ($row = db_fetch($result)) {
+                $pri_label = $row['priority'] == 3 ? _('Critical') : ($row['priority'] == 2 ? _('Urgent') : _('Normal'));
+                $pri_color = $row['priority'] == 3 ? 'color:#dc3545;font-weight:bold' : ($row['priority'] == 2 ? 'color:#fd7e14;font-weight:bold' : '');
+                start_row();
+                label_cell($row['reference']);
+                label_cell($row['to_loc_name']);
+                label_cell($row['requested_by_name']);
+                label_cell(sql2date($row['request_date']));
+                echo "<td><span style='" . $pri_color . "'>" . $pri_label . "</span></td>";
+                echo "<td><a class='btn btn-sm btn-primary glow' href='"
+                    . $path_to_root . "/purchasing/inquiry/material_request_inquiry.php'>View</a></td>";
+                end_row();
+            }
+            end_noti_table(2);
+        }
+    }
+
+    // Rejections for current user
+    $sql = "SELECT COUNT(*) FROM " . TB_PREF . "material_request
+            WHERE status = 6 AND requested_by = " . db_escape($user_id);
+    $result = db_query($sql);
+    $rej_count = db_num_rows($result) ? (int)db_fetch($result)[0] : 0;
+
+    if ($rej_count) {
+        display_noti_heading(_('Material Request Rejections (' . $rej_count . ')'));
+        start_noti_table(TABLESTYLE2, 'width="80%"');
+        $th = array(_('Reference'), _('To Location'), _('Date'), _('Reason'), '');
+        table_header($th);
+
+        $sql = "SELECT mr.request_id, mr.reference, mr.request_date, mr.rejection_reason,
+                lt.location_name as to_loc_name
+                FROM " . TB_PREF . "material_request mr
+                LEFT JOIN " . TB_PREF . "locations lt ON mr.to_loc = lt.loc_code
+                WHERE mr.status = 6 AND mr.requested_by = " . db_escape($user_id) . "
+                ORDER BY mr.rejected_date DESC";
+        $result = db_query($sql);
+        while ($row = db_fetch($result)) {
+            start_row();
+            label_cell($row['reference']);
+            label_cell($row['to_loc_name']);
+            label_cell(sql2date($row['request_date']));
+            label_cell(htmlspecialchars(substr($row['rejection_reason'] ?? '', 0, 80)));
+            echo "<td><a class='btn btn-sm btn-warning glow' href='"
+                . $path_to_root . "/purchasing/inquiry/material_request_inquiry.php'>Resubmit</a></td>";
+            end_row();
+        }
+        end_noti_table(2);
+    }
+}
+
 function po_notifications()
 {
 
@@ -2351,7 +2436,7 @@ if (check_module('FrontHrm'))
     hrm_notifications();
 if (check_module('po_approval'))
     po_notifications();
-
+mr_notifications();
 
 end_outer_table();
 end_form();

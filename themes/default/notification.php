@@ -27,8 +27,10 @@ class show_notification
 
         $mr_counts = $this->get_mr_notifications_count();
 
-        $total_count = $project_counts['total_count'] + $hrm_counts['total_count']
-            + $po_counts['total_count'] + $mr_counts['total_count'];
+        $total_count = (is_array($project_counts) ? $project_counts['total_count'] : 0)
+            + (is_array($hrm_counts) ? $hrm_counts['total_count'] : 0)
+            + (is_array($po_counts) ? $po_counts['total_count'] : 0)
+            + $mr_counts['total_count'];
 
         echo "<li class='dropdown dropdown-notification nav-item'>
             <a class='nav-link nav-link-label' href='javascript:void(0);' data-toggle='dropdown'>

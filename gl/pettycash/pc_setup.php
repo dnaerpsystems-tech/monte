@@ -100,7 +100,7 @@ if ($Mode == 'Delete') {
     $account = get_petty_cash_account($selected_id);
     if ($account) {
         // Check for issuances
-        $sql = "SELECT COUNT(*) as cnt FROM ".TB_PREF."petty_cash_issuance 
+        $sql = "SELECT COUNT(*) as cnt FROM ".TB_PREF."petty_cash_issuance
                 WHERE loc_code = ".db_escape($account['loc_code']);
         $result = db_query($sql, "Could not check issuances");
         $row = db_fetch($result);
@@ -111,7 +111,7 @@ if ($Mode == 'Delete') {
 
         // Check for expenses
         if (!$cancel_delete) {
-            $sql = "SELECT COUNT(*) as cnt FROM ".TB_PREF."petty_cash_expense 
+            $sql = "SELECT COUNT(*) as cnt FROM ".TB_PREF."petty_cash_expense
                     WHERE loc_code = ".db_escape($account['loc_code']);
             $result = db_query($sql, "Could not check expenses");
             $row = db_fetch($result);
@@ -123,7 +123,7 @@ if ($Mode == 'Delete') {
 
         // Check for GL transactions
         if (!$cancel_delete) {
-            $sql = "SELECT COUNT(*) as cnt FROM ".TB_PREF."gl_trans 
+            $sql = "SELECT COUNT(*) as cnt FROM ".TB_PREF."gl_trans
                     WHERE account = ".db_escape($account['pc_gl_account']);
             $result = db_query($sql, "Could not check GL transactions");
             $row = db_fetch($result);
@@ -181,7 +181,7 @@ while ($myrow = db_fetch($result)) {
     label_cell($myrow['pc_name']);
     label_cell($myrow['pc_gl_account'] . " - " . $myrow['gl_account_name']);
     amount_cell($myrow['max_limit']);
-    
+
     // Calculate and display current balance
     $balance = get_petty_cash_balance($myrow['loc_code']);
     echo "<td align='right'>" . display_petty_cash_balance($myrow['loc_code']) . "</td>";
@@ -215,7 +215,7 @@ if ($selected_id != -1) {
 // Location dropdown
 if ($selected_id != -1) {
     // Editing - show locked location or use special dropdown
-    label_row(_("Branch/Location:"), get_post('loc_code') . " - " . 
+    label_row(_("Branch/Location:"), get_post('loc_code') . " - " .
               get_location_name(get_post('loc_code')));
     hidden('loc_code', $_POST['loc_code']);
 } else {
@@ -226,7 +226,7 @@ if ($selected_id != -1) {
 }
 
 // GL Account dropdown
-gl_all_accounts_list_row(_("Petty Cash GL Account:"), 'pc_gl_account', null, false, false, 
+gl_all_accounts_list_row(_("Petty Cash GL Account:"), 'pc_gl_account', null, false, false,
                           _("Select GL Account"));
 
 // Name
@@ -240,15 +240,5 @@ end_table(1);
 submit_add_or_update_center($selected_id == -1, '', 'both');
 
 end_form();
-
-//-----------------------------------------------------------------------------------
-// Helper function to get location name
-//-----------------------------------------------------------------------------------
-function get_location_name($loc_code) {
-    $sql = "SELECT location_name FROM ".TB_PREF."locations WHERE loc_code = ".db_escape($loc_code);
-    $result = db_query($sql, "Could not get location name");
-    $row = db_fetch($result);
-    return $row ? $row['location_name'] : '';
-}
 
 end_page();

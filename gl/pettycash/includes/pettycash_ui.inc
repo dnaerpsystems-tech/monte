@@ -71,7 +71,8 @@ function petty_cash_accounts_list($name, $selected_id = null, $all_option = fals
         array(
             'spec_option' => $all_option ? _("All Accounts") : false,
             'spec_id' => '',
-            'select_submit' => $submit_on_change
+            'select_submit' => $submit_on_change,
+            'order' => false
         ));
 }
 
@@ -109,7 +110,8 @@ function petty_cash_locations_list($name, $selected_id = null, $all_option = fal
         array(
             'spec_option' => $all_option ? _("All Locations") : false,
             'spec_id' => '',
-            'select_submit' => $submit_on_change
+            'select_submit' => $submit_on_change,
+            'order' => false
         ));
 }
 
@@ -168,7 +170,8 @@ function user_petty_cash_locations_list($name, $selected_id = null, $submit_on_c
     
     return combo_input($name, $selected_id, $sql, 'loc_code', 'name',
         array(
-            'select_submit' => $submit_on_change
+            'select_submit' => $submit_on_change,
+            'order' => false
         ));
 }
 
@@ -207,7 +210,8 @@ function expense_status_list($name, $selected_id = null, $all_option = true,
         array(
             'spec_option' => $all_option ? _("All Statuses") : false,
             'spec_id' => -1,
-            'select_submit' => $submit_on_change
+            'select_submit' => $submit_on_change,
+            'order' => false
         ));
 }
 
@@ -244,7 +248,8 @@ function pc_tax_types_list($name, $selected_id = null, $none_option = true,
         array(
             'spec_option' => $none_option ? _("No Tax") : false,
             'spec_id' => '',
-            'select_submit' => $submit_on_change
+            'select_submit' => $submit_on_change,
+            'order' => false
         ));
 }
 
@@ -414,7 +419,8 @@ function cash_bank_accounts_list($name, $selected_id = null, $submit_on_change =
     
     return combo_input($name, $selected_id, $sql, 'id', 'name',
         array(
-            'select_submit' => $submit_on_change
+            'select_submit' => $submit_on_change,
+            'order' => false
         ));
 }
 
@@ -543,7 +549,8 @@ function locations_without_pc_list($name, $selected_id = null, $submit_on_change
     
     return combo_input($name, $selected_id, $sql, 'loc_code', 'location_name',
         array(
-            'select_submit' => $submit_on_change
+            'select_submit' => $submit_on_change,
+            'order' => false
         ));
 }
 
@@ -581,6 +588,7 @@ function all_locations_for_edit_list($name, $selected_id = null, $current_loc_co
     
     return combo_input($name, $selected_id, $sql, 'loc_code', 'location_name',
         array(
-            'select_submit' => $submit_on_change
+            'select_submit' => $submit_on_change,
+            'order' => false
         ));
 }

@@ -877,7 +877,7 @@ function approve_petty_cash_expense_with_gl($expense_id, $approval_comments = ''
     );
     
     // Save reference
-    $Refs->save(ST_JOURNAL, $trans_no, $reference);
+    // Note: Reference already saved for ST_PETTYCASH_EXPENSE, no need to save again
     
     // Add journal header
     add_journal(

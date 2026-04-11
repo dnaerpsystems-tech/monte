@@ -592,3 +592,86 @@ function all_locations_for_edit_list($name, $selected_id = null, $current_loc_co
             'order' => false
         ));
 }
+
+//-----------------------------------------------------------------------------------
+// Email utility functions
+//-----------------------------------------------------------------------------------
+
+/**
+ * Send mail using SMTP for petty cash notifications
+ * 
+ * @param string $to_email Recipient email address
+ * @param string $subject Email subject
+ * @param string $message Email body (can be plain text or HTML)
+ * @param string $to_name Optional recipient name
+ * @return bool True on success, false on failure
+ */
+function send_mail($to_email, $subject, $message, $to_name = '')
+{
+    global $path_to_root;
+
+    if (empty($to_email)) {
+        return false;
+    }
+
+    include_once($path_to_root . "/reporting/includes/class.smtp.inc");
+
+    try {
+        // Check if message contains HTML
+        $is_html = (stripos($message, '<html') !== false || stripos($message, '<body') !== false);
+        
+        $mail = new SmtpMailer($is_html);
+        $mail->add_to_address($to_email, $to_name);
+        
+        // Get company info for reply address
+        $company = get_company_prefs();
+        if (!empty($company['email'])) {
+            $mail->add_reply_address($company['email'], $company['coy_name']);
+        }
+        
+        return $mail->send($subject, $message);
+    } catch (Exception $e) {
+        // Log error but don't break the transaction
+        error_log("Petty Cash Email Error: " . $e->getMessage());
+        return false;
+    }
+}
+
+/**
+ * Build HTML email body for petty cash notifications
+ * 
+ * @param string $title Email title/heading
+ * @param string $intro Introduction text
+ * @param array $details Key-value pairs for the details table
+ * @param string $footer Optional footer text
+ * @return string HTML email body
+ */
+function build_petty_cash_email($title, $intro, $details, $footer = '')
+{
+    $company = get_company_prefs();
+    
+    $body = "<html><body style='font-family: Arial, sans-serif;'>";
+    $body .= "<h2 style='color: #333;'>" . $title . "</h2>";
+    $body .= "<p>" . $intro . "</p>";
+    $body .= "<table border='1' cellpadding='8' cellspacing='0' style='border-collapse: collapse; margin: 15px 0;'>";
+    
+    foreach ($details as $label => $value) {
+        $body .= "<tr>";
+        $body .= "<td style='background-color: #f5f5f5; font-weight: bold; width: 150px;'>" . $label . "</td>";
+        $body .= "<td>" . $value . "</td>";
+        $body .= "</tr>";
+    }
+    
+    $body .= "</table>";
+    
+    if (!empty($footer)) {
+        $body .= "<p>" . $footer . "</p>";
+    }
+    
+    $body .= "<p style='color: #666; font-size: 12px; margin-top: 20px;'>";
+    $body .= _("This is an automated message from") . " " . $company['coy_name'];
+    $body .= "</p>";
+    $body .= "</body></html>";
+    
+    return $body;
+}

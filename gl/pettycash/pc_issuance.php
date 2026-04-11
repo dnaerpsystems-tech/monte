@@ -174,8 +174,7 @@ if (isset($_POST['Process']) && can_process()) {
         $reference, $issuance_date, -$amount, PT_MISC, 0,
         get_company_pref('curr_default'), "", 1);
 
-    // Save reference
-    $Refs->save(ST_JOURNAL, $trans_no, $reference);
+    // Note: Reference already saved by add_petty_cash_issuance()
 
     // Add journal header
     add_journal(ST_JOURNAL, $trans_no, $amount, $issuance_date, get_company_pref('curr_default'),
@@ -288,8 +287,6 @@ end_form();
 //-----------------------------------------------------------------------------------
 function send_petty_cash_issuance_notification($issuance_id)
 {
-    global $path_to_root;
-
     $issuance = get_petty_cash_issuance($issuance_id);
     if (!$issuance) return;
 
@@ -297,32 +294,32 @@ function send_petty_cash_issuance_notification($issuance_id)
     $users = get_users_for_petty_cash_location($issuance['loc_code']);
     if (!$users) return;
 
-    $company = get_company_prefs();
-
     $subject = sprintf(_("Petty Cash Issued: %s"), $issuance['reference']);
 
-    $body = "<html><body>";
-    $body .= "<h2>" . _("Petty Cash Issuance Notification") . "</h2>";
-    $body .= "<p>" . sprintf(_("A petty cash issuance has been made to your branch.")) . "</p>";
-    $body .= "<table border='1' cellpadding='5' cellspacing='0'>";
-    $body .= "<tr><td><b>" . _("Reference") . "</b></td><td>" . $issuance['reference'] . "</td></tr>";
-    $body .= "<tr><td><b>" . _("Branch") . "</b></td><td>" . $issuance['pc_name'] . "</td></tr>";
-    $body .= "<tr><td><b>" . _("Amount") . "</b></td><td>" . price_format($issuance['amount']) . "</td></tr>";
-    $body .= "<tr><td><b>" . _("Date") . "</b></td><td>" . sql2date($issuance['issuance_date']) . "</td></tr>";
-    $body .= "<tr><td><b>" . _("Issued By") . "</b></td><td>" . $issuance['issued_by_name'] . "</td></tr>";
+    // Build email details
+    $details = array(
+        _("Reference") => $issuance['reference'],
+        _("Branch") => $issuance['pc_name'],
+        _("Amount") => price_format($issuance['amount']),
+        _("Date") => sql2date($issuance['issuance_date']),
+        _("Issued By") => $issuance['issued_by_name']
+    );
+
     if (!empty($issuance['memo_'])) {
-        $body .= "<tr><td><b>" . _("Memo") . "</b></td><td>" . $issuance['memo_'] . "</td></tr>";
+        $details[_("Memo")] = $issuance['memo_'];
     }
-    $body .= "</table>";
-    $body .= "<p>" . _("You can now use this petty cash for approved expenses.") . "</p>";
-    $body .= "<p><small>" . _("This is an automated message from") . " " . $company['coy_name'] . "</small></p>";
-    $body .= "</body></html>";
+
+    $body = build_petty_cash_email(
+        _("Petty Cash Issuance Notification"),
+        _("A petty cash issuance has been made to your branch."),
+        $details,
+        _("You can now use this petty cash for approved expenses.")
+    );
 
     // Send to each user
     while ($user = db_fetch($users)) {
         if (!empty($user['email'])) {
-            send_mail($user['email'], $user['real_name'], $subject, $body,
-                $company['email'], $company['coy_name']);
+            send_mail($user['email'], $subject, $body, $user['real_name']);
         }
     }
 }
@@ -340,22 +337,6 @@ function get_users_for_petty_cash_location($loc_code)
             AND u.email != ''
             AND u.inactive = 0";
     return db_query($sql, "Could not get users for location");
-}
-
-/**
- * Simple mail function
- */
-function send_mail($to_email, $to_name, $subject, $body, $from_email, $from_name)
-{
-    global $path_to_root;
-
-    include_once($path_to_root . "/reporting/includes/class.mail.inc");
-
-    $mail = new email($from_name, $from_email);
-    $mail->to($to_email);
-    $mail->subject($subject);
-    $mail->text($body);
-    $mail->send();
 }
 
 end_page();

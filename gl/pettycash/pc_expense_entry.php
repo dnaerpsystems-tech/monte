@@ -127,8 +127,11 @@ $expense = &$_SESSION['pc_expense'];
 //-----------------------------------------------------------------------------------
 // Handle location change (AJAX)
 //-----------------------------------------------------------------------------------
-if (isset($_POST['loc_code']) && $_POST['loc_code'] != $expense['loc_code']) {
-    $expense['loc_code'] = $_POST['loc_code'];
+if (isset($_POST['loc_code'])) {
+    // Always update session and activate balance refresh on any loc_code post
+    if ($_POST['loc_code'] != $expense['loc_code']) {
+        $expense['loc_code'] = $_POST['loc_code'];
+    }
     $Ajax->activate('pc_balance_value');
 }
 
@@ -326,11 +329,13 @@ if ($expense['expense_id'] > 0) {
 }
 echo "</td></tr>";
 // Show balance if location selected - wrap in span for AJAX update
+// Use $_POST value directly if available (for AJAX refresh), otherwise fall back to session
+$current_loc_code = get_post('loc_code', $expense['loc_code']);
 start_row();
 label_cell(_("Available Balance:"));
 echo "<td><span id='pc_balance_value'>";
-if (!empty($expense['loc_code'])) {
-    echo display_petty_cash_balance($expense['loc_code']);
+if (!empty($current_loc_code)) {
+    echo display_petty_cash_balance($current_loc_code);
 } else {
     echo "<span class='infotext'>" . _("Select a branch") . "</span>";
 }

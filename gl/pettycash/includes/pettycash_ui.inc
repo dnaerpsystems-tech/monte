@@ -108,7 +108,7 @@ function petty_cash_locations_list($name, $selected_id = null, $all_option = fal
     
     return combo_input($name, $selected_id, $sql, 'loc_code', 'name',
         array(
-            'spec_option' => $all_option ? _("All Locations") : false,
+            'spec_option' => $all_option ? _("All Locations") : _("-- Select Branch --"),
             'spec_id' => '',
             'select_submit' => $submit_on_change,
             'order' => false
@@ -170,6 +170,8 @@ function user_petty_cash_locations_list($name, $selected_id = null, $submit_on_c
     
     return combo_input($name, $selected_id, $sql, 'loc_code', 'name',
         array(
+            'spec_option' => _("-- Select Branch --"),
+            'spec_id' => '',
             'select_submit' => $submit_on_change,
             'order' => false
         ));

@@ -52,6 +52,9 @@ define('SS_GL_A', 63 << 8);
 if (!defined('SS_APPROVAL')) {
     define('SS_APPROVAL', 71 << 8);
 }
+if (!defined('SS_PETTYCASH')) {
+    define('SS_PETTYCASH', 81 << 8);
+}
 if (!defined('SS_IMPORT_EXPORT')) {
     define('SS_IMPORT_EXPORT', 72 << 8);
 }
@@ -88,7 +91,8 @@ $security_sections = array(
     SS_GL => _("Banking & GL transactions"),
     SS_GL_A => _("Banking & GL Analytics"),
     SS_APPROVAL => _("Transaction Approvals"),
-    SS_IMPORT_EXPORT => _("Import and Export Transaction Data")
+    SS_IMPORT_EXPORT => _("Import and Export Transaction Data"),
+    SS_PETTYCASH => _("Petty Cash Management")
 );
 
 /*
@@ -298,6 +302,15 @@ $security_areas = array(
     'SA_GLREP' => array(SS_GL_A | 4, _("GL reports and inquiries")),
 
     'SA_DIRECT_ENTRY' => array(SS_APPROVAL | 1, _("Allow Direct GL Posting")),
+//
+// Petty Cash Management
+//
+    'SA_PETTYCASH_SETUP' => array(SS_PETTYCASH | 1, _("Petty Cash Setup")),
+    'SA_PETTYCASH_ISSUANCE' => array(SS_PETTYCASH | 2, _("Petty Cash Issuance")),
+    'SA_PETTYCASH_EXPENSE' => array(SS_PETTYCASH | 3, _("Petty Cash Expense Entry")),
+    'SA_PETTYCASH_VIEW' => array(SS_PETTYCASH | 4, _("Petty Cash Inquiry")),
+    'SA_PETTYCASH_APPROVE' => array(SS_PETTYCASH | 5, _("Petty Cash Approval")),
+    'SA_PETTYCASH_REPORT' => array(SS_PETTYCASH | 6, _("Petty Cash Reports")),
     'SA_APPROVAL' => array(SS_APPROVAL | 2, _("Allow to Approve Transactions")),
     'SA_APPROVAL_SETUP' => array(SS_APPROVAL | 3, _("Approval Settings")),
     'SA_APPROVAL_DELETE' => array(SS_APPROVAL | 4, _("Allow to Delete Drafts")),

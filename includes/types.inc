@@ -21,6 +21,8 @@ define('ST_LOCTRANSFER', 16);
 define('ST_INVADJUST', 17);
 define('ST_INVRECONCILE', 105);//reconcile
 define('ST_MATERIALREQUEST', 106); // Material Request
+define('ST_PETTYCASH_ISSUANCE', 107); // Petty Cash Issuance
+define('ST_PETTYCASH_EXPENSE', 108); // Petty Cash Expense
 
 define('ST_PURCHORDER', 18);
 define('ST_SUPPINVOICE', 20);

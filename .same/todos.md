@@ -146,3 +146,28 @@ All phases of the Material Request Module have been implemented:
 - `/taxes` - Tax management
 - `/themes` - UI themes
 - `/zatca` - ZATCA e-invoicing integration
+
+## Next Project: Petty Cash Management Module
+
+### Status: **Phase 1 COMPLETED - Starting Phase 2**
+
+### Petty Cash Completed Phases
+- [x] **Phase 1: Core Infrastructure & Database** - COMPLETED
+
+### Phase 1 Completed Items (Petty Cash)
+- [x] SQL migration script (`sql/petty_cash_tables.sql`)
+- [x] Transaction type constants `ST_PETTYCASH_ISSUANCE` (107) and `ST_PETTYCASH_EXPENSE` (108)
+- [x] Added to `systypes_array` in sysnames.inc
+- [x] Security section `SS_PETTYCASH` and 6 security areas in access_levels.inc
+- [x] Reference lines for PCI-0001 and PCE-0001 formats
+- [x] Directory structure under `gl/pettycash/`
+- [x] Database functions (`gl/pettycash/includes/db/pettycash_db.inc`)
+
+### Pending Phases (Petty Cash)
+- [ ] Phase 2: Branch Petty Cash Account Setup
+- [ ] Phase 3: Petty Cash Issuance (Finance)
+- [ ] Phase 4: Expense Entry (Branch Level)
+- [ ] Phase 5: Approval Workflow
+- [ ] Phase 6: GL Posting & Tax Handling
+- [ ] Phase 7: Reports & Inquiries
+- [ ] Phase 8: Testing & Documentation

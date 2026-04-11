@@ -6,6 +6,7 @@ $path_to_root = '../..';
 include_once($path_to_root . '/includes/session.inc');
 include_once($path_to_root . '/includes/ui.inc');
 include_once($path_to_root . '/includes/ui/db_pager_view.inc');
+include_once($path_to_root . '/includes/db/approval_db.inc');
 add_access_extensions();
 page(_('Read All Notifications'));
 
@@ -137,10 +138,10 @@ function project_notifications()
         $sql = "SELECT  est.id, est.est_date,prj.project_name FROM " . TB_PREF . "project_pre_budgets est," . TB_PREF . "projects prj ";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
             $sql .= " , " . TB_PREF . "project_users pu";
-        $sql .= " WHERE est.project_id = prj.project_id AND est.status IN (" . implode(',', $pba_status) . ") 
+        $sql .= " WHERE est.project_id = prj.project_id AND est.status IN (" . implode(',', $pba_status) . ")
              and approved=0 ";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=prj.project_id  
+            $sql .= " AND pu.project_id=prj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $sql .= " ORDER BY est.est_date,est.status DESC ";
 
@@ -186,10 +187,10 @@ function project_notifications()
         $sql = "SELECT  est.id, est.rejected_on,prj.project_name FROM " . TB_PREF . "project_pre_budgets est," . TB_PREF . "projects prj ";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
             $sql .= " , " . TB_PREF . "project_users pu";
-        $sql .= " WHERE est.project_id = prj.project_id AND est.rejected_by>0 
+        $sql .= " WHERE est.project_id = prj.project_id AND est.rejected_by>0
             AND est.user=" . db_escape($_SESSION['wa_current_user']->user);
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=prj.project_id  
+            $sql .= " AND pu.project_id=prj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $sql .= " ORDER BY est.rejected_on,est.id DESC ";
         $result = db_query($sql);
@@ -216,7 +217,7 @@ function project_notifications()
             $sql .= " ," . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=0 and approved=0 and rejected_by=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
         AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
 
         $result = db_query($sql, "could not get sales type");
@@ -231,7 +232,7 @@ function project_notifications()
             $sql .= " ," . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=1 and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
         AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
 
         $result = db_query($sql, "could not get sales type");
@@ -274,7 +275,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=4 and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
 
         $result = db_query($sql, "could not get sales type");
@@ -293,10 +294,10 @@ function project_notifications()
         $sql = "SELECT  est.est_id, est.est_date,prj.project_name FROM " . TB_PREF . "project_estimates est," . TB_PREF . "projects prj ";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
             $sql .= " , " . TB_PREF . "project_users pu";
-        $sql .= " WHERE est.project_id = prj.project_id AND est.status IN (" . implode(',', $est_status) . ") 
+        $sql .= " WHERE est.project_id = prj.project_id AND est.status IN (" . implode(',', $est_status) . ")
              and approved=0 ";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=prj.project_id  
+            $sql .= " AND pu.project_id=prj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $sql .= " ORDER BY est.est_date,est.status DESC ";
 
@@ -325,7 +326,7 @@ function project_notifications()
     $sql .= " where rejected_by>0 AND
          user=" . db_escape($_SESSION['wa_current_user']->user);
     if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-        $sql .= " AND pu.project_id=prj.project_id AND e.project_id=prj.project_id 
+        $sql .= " AND pu.project_id=prj.project_id AND e.project_id=prj.project_id
         AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
     $result = db_query($sql, "could not get estimate_details");
     if (db_num_rows($result)) {
@@ -342,10 +343,10 @@ function project_notifications()
         $sql = "SELECT  est.est_id, est.rejected_on,prj.project_name FROM " . TB_PREF . "project_estimates est," . TB_PREF . "projects prj ";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
             $sql .= " , " . TB_PREF . "project_users pu";
-        $sql .= " WHERE est.project_id = prj.project_id AND est.rejected_by>0 
+        $sql .= " WHERE est.project_id = prj.project_id AND est.rejected_by>0
             AND est.user=" . db_escape($_SESSION['wa_current_user']->user);
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=prj.project_id  
+            $sql .= " AND pu.project_id=prj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $sql .= " ORDER BY est.rejected_on,est.est_id DESC ";
         $result = db_query($sql);
@@ -372,7 +373,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=0 and approved=0 and rejected_by=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
 
         $result = db_query($sql, "could not get sales type");
@@ -387,7 +388,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=1 and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get sales type");
         if (db_num_rows($result)) {
@@ -401,7 +402,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=2 and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get sales type");
         if (db_num_rows($result)) {
@@ -415,7 +416,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=3 and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get sales type");
         if (db_num_rows($result)) {
@@ -429,7 +430,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=4 and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get sales type");
         if (db_num_rows($result)) {
@@ -450,7 +451,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "project_users pu";
         $sql .= " WHERE est.project_id = prj.project_id AND est.status IN (" . implode(',', $cat_est_status) . ") and approved=0 ";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=prj.project_id  
+            $sql .= " AND pu.project_id=prj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $sql .= " ORDER BY est.est_date,est.status DESC";
         $result = db_query($sql);
@@ -479,7 +480,7 @@ function project_notifications()
     $sql .= " where rejected_by>0 AND
          user=" . db_escape($_SESSION['wa_current_user']->user);
     if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-        $sql .= " AND pu.project_id=prj.project_id AND e.project_id=prj.project_id 
+        $sql .= " AND pu.project_id=prj.project_id AND e.project_id=prj.project_id
         AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
     $result = db_query($sql, "could not get category wise estimate_details");
     if (db_num_rows($result)) {
@@ -497,7 +498,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "project_users pu";
         $sql .= " WHERE est.project_id = prj.project_id AND est.rejected_by>0 AND est.user=" . db_escape($_SESSION['wa_current_user']->user);
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=prj.project_id  
+            $sql .= " AND pu.project_id=prj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $sql .= " ORDER BY est.rejected_on,est.est_id DESC ";
         $result = db_query($sql);
@@ -523,7 +524,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=0 and approved=0 and rejected_by=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get budget change details");
         if (db_num_rows($result)) {
@@ -537,7 +538,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=1 and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get budget change details");
         if (db_num_rows($result)) {
@@ -551,7 +552,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=2 and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get budget change details");
         if (db_num_rows($result)) {
@@ -565,7 +566,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=3 and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get budget change details");
         if (db_num_rows($result)) {
@@ -579,7 +580,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=4 and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get budget change details");
         if (db_num_rows($result)) {
@@ -599,7 +600,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "project_users pu";
         $sql .= " WHERE mr.project_id = prj.project_id AND mr.status IN (" . implode(',', $bcr_status) . ") and approved=0 ";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=prj.project_id  
+            $sql .= " AND pu.project_id=prj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $sql .= " ORDER BY mr.date_,mr.status DESC";
 
@@ -627,7 +628,7 @@ function project_notifications()
     $sql .= " where rejected_by>0 AND
          user=" . db_escape($_SESSION['wa_current_user']->user);
     if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-        $sql .= " AND pu.project_id=prj.project_id AND e.project_id=prj.project_id 
+        $sql .= " AND pu.project_id=prj.project_id AND e.project_id=prj.project_id
         AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
     $result = db_query($sql, "could not get item issue details");
     if (db_num_rows($result)) {
@@ -645,7 +646,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "project_users pu";
         $sql .= " WHERE est.project_id = prj.project_id AND est.rejected_by>0 AND est.user=" . db_escape($_SESSION['wa_current_user']->user);
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=prj.project_id  
+            $sql .= " AND pu.project_id=prj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $sql .= " ORDER BY est.rejected_on,est.request_id DESC";
 
@@ -673,7 +674,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=0 and approved=0 and rejected_by=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get budget change details");
         if (db_num_rows($result)) {
@@ -687,7 +688,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=1 and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get budget change details");
         if (db_num_rows($result)) {
@@ -701,7 +702,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=2 and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get budget change details");
         if (db_num_rows($result)) {
@@ -715,7 +716,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=3 and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get budget change details");
         if (db_num_rows($result)) {
@@ -729,7 +730,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=4 and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get budget change details");
         if (db_num_rows($result)) {
@@ -749,7 +750,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "project_users pu";
         $sql .= " WHERE mr.project_id = prj.project_id AND mr.status IN (" . implode(',', $cat_bcr_status) . ") and approved=0 ";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=prj.project_id  
+            $sql .= " AND pu.project_id=prj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $sql .= " ORDER BY mr.date_,mr.status DESC ";
 
@@ -776,7 +777,7 @@ function project_notifications()
     $sql .= " where rejected_by>0 AND
          user=" . db_escape($_SESSION['wa_current_user']->user);
     if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-        $sql .= " AND pu.project_id=prj.project_id AND e.project_id=prj.project_id 
+        $sql .= " AND pu.project_id=prj.project_id AND e.project_id=prj.project_id
         AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
     $result = db_query($sql, "could not get item issue details");
     if (db_num_rows($result)) {
@@ -794,7 +795,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "project_users pu";
         $sql .= " WHERE est.project_id = prj.project_id AND est.rejected_by>0 AND est.user=" . db_escape($_SESSION['wa_current_user']->user);
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=prj.project_id  
+            $sql .= " AND pu.project_id=prj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $sql .= " ORDER BY est.rejected_on,est.request_id DESC ";
 
@@ -821,7 +822,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=0 and approved=0 and rejected_by=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get budget change details");
         if (db_num_rows($result)) {
@@ -835,7 +836,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=1 and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get budget change details");
         if (db_num_rows($result)) {
@@ -849,7 +850,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=2 and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get budget change details");
         if (db_num_rows($result)) {
@@ -863,7 +864,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=3 and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get budget change details");
         if (db_num_rows($result)) {
@@ -877,7 +878,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=4 and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get budget change details");
         if (db_num_rows($result)) {
@@ -898,7 +899,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "project_users pu";
         $sql .= " WHERE mr.project_id = prj.project_id AND sm.stock_id=mr.stock_id AND mr.status IN (" . implode(',', $com_status) . ") and approved=0 ";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=prj.project_id  
+            $sql .= " AND pu.project_id=prj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $sql .= " ORDER BY mr.status DESC ";
 
@@ -925,7 +926,7 @@ function project_notifications()
     $sql .= " where rejected_by>0 AND
          user=" . db_escape($_SESSION['wa_current_user']->user);
     if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-        $sql .= " AND pu.project_id=prj.project_id AND e.project_id=prj.project_id 
+        $sql .= " AND pu.project_id=prj.project_id AND e.project_id=prj.project_id
         AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
     $result = db_query($sql, "could not get item issue details");
     if (db_num_rows($result)) {
@@ -943,7 +944,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "project_users pu";
         $sql .= " WHERE est.project_id = prj.project_id AND est.rejected_by>0 AND est.user=" . db_escape($_SESSION['wa_current_user']->user);
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=prj.project_id  
+            $sql .= " AND pu.project_id=prj.project_id
                  AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $sql .= " ORDER BY est.rejected_on,est.cmp_id DESC ";
 
@@ -971,7 +972,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=0 and approved=0 and rejected_by=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get sales type");
         if (db_num_rows($result)) {
@@ -985,7 +986,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=1 and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get sales type");
         if (db_num_rows($result)) {
@@ -999,7 +1000,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=2 and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get sales type");
         if (db_num_rows($result)) {
@@ -1013,7 +1014,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=3 and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get sales type");
         if (db_num_rows($result)) {
@@ -1027,7 +1028,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=4 and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get sales type");
         if (db_num_rows($result)) {
@@ -1048,7 +1049,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "project_users pu";
         $sql .= " WHERE mr.project_id = prj.project_id AND mr.status IN (" . implode(',', $mr_status) . ") and approved=0 ";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=prj.project_id  
+            $sql .= " AND pu.project_id=prj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $sql .= " ORDER BY mr.date_,mr.status DESC ";
 
@@ -1076,7 +1077,7 @@ function project_notifications()
     $sql .= " where rejected_by>0 AND
          user=" . db_escape($_SESSION['wa_current_user']->user);
     if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-        $sql .= " AND pu.project_id=prj.project_id AND e.project_id=prj.project_id 
+        $sql .= " AND pu.project_id=prj.project_id AND e.project_id=prj.project_id
         AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
     $result = db_query($sql, "could not get mr details");
     if (db_num_rows($result)) {
@@ -1094,7 +1095,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "project_users pu";
         $sql .= " WHERE mr.project_id = prj.project_id AND mr.rejected_by>0 AND mr.user=" . db_escape($_SESSION['wa_current_user']->user);
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=prj.project_id  
+            $sql .= " AND pu.project_id=prj.project_id
                  AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $sql .= " ORDER BY mr.rejected_on,mr.request_id DESC ";
         $result = db_query($sql);
@@ -1121,7 +1122,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=0 and approved=0  and rejected_by=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get item issue details");
         if (db_num_rows($result)) {
@@ -1135,7 +1136,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=1 and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get item issue details");
         if (db_num_rows($result)) {
@@ -1149,7 +1150,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=2 and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get item issue details");
         if (db_num_rows($result)) {
@@ -1163,7 +1164,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=3 and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get item issue details");
         if (db_num_rows($result)) {
@@ -1177,7 +1178,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=4 and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get item issue details");
         if (db_num_rows($result)) {
@@ -1198,7 +1199,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "project_users pu";
         $sql .= " WHERE est.project_id = prj.project_id AND est.status IN (" . implode(',', $item_is_status) . ") and approved=0 ";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=prj.project_id  
+            $sql .= " AND pu.project_id=prj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $sql .= " ORDER BY est.tran_date,est.status DESC";
 
@@ -1225,7 +1226,7 @@ function project_notifications()
     $sql .= " where rejected_by>0 AND
          user=" . db_escape($_SESSION['wa_current_user']->user);
     if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-        $sql .= " AND pu.project_id=prj.project_id AND e.project_id=prj.project_id 
+        $sql .= " AND pu.project_id=prj.project_id AND e.project_id=prj.project_id
         AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
     $result = db_query($sql, "could not get item issue details");
     if (db_num_rows($result)) {
@@ -1243,7 +1244,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "project_users pu";
         $sql .= " WHERE est.project_id = prj.project_id AND est.rejected_by>0 AND est.user=" . db_escape($_SESSION['wa_current_user']->user);
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=prj.project_id  
+            $sql .= " AND pu.project_id=prj.project_id
                  AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $sql .= " ORDER BY est.rejected_on,est.adj_no DESC ";
         $result = db_query($sql);
@@ -1271,7 +1272,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=0 and approved=0 and rejected_by=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get sales type");
         if (db_num_rows($result)) {
@@ -1285,7 +1286,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=1 and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get sales type");
         if (db_num_rows($result)) {
@@ -1299,7 +1300,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=2 and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get sales type");
         if (db_num_rows($result)) {
@@ -1313,7 +1314,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=3 and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get sales type");
         if (db_num_rows($result)) {
@@ -1327,7 +1328,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=4 and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get sales type");
         if (db_num_rows($result)) {
@@ -1350,7 +1351,7 @@ function project_notifications()
         $sql .= " WHERE ppo.order_no = po.order_no AND  s.supplier_id = po.supplier_id AND ppo.project_id=prj.project_id
             AND ppo.status IN (" . implode(',', $po_status) . ") and approved=0 ";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=prj.project_id  
+            $sql .= " AND pu.project_id=prj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $sql .= " ORDER BY po.ord_date,ppo.status DESC ";
         $result = db_query($sql);
@@ -1377,7 +1378,7 @@ function project_notifications()
     $sql .= " where rejected_by>0 AND
          user=" . db_escape($_SESSION['wa_current_user']->user);
     if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-        $sql .= " AND pu.project_id=prj.project_id AND e.project_id=prj.project_id 
+        $sql .= " AND pu.project_id=prj.project_id AND e.project_id=prj.project_id
         AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
     $result = db_query($sql, "could not get po details");
     if (db_num_rows($result)) {
@@ -1394,10 +1395,10 @@ function project_notifications()
     " . TB_PREF . "purch_orders po," . TB_PREF . "suppliers s," . TB_PREF . "projects prj ";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
             $sql .= " , " . TB_PREF . "project_users pu";
-        $sql .= " WHERE ppo.order_no = po.order_no AND 
+        $sql .= " WHERE ppo.order_no = po.order_no AND
      ppo.project_id=prj.project_id AND s.supplier_id = po.supplier_id AND ppo.rejected_by>0 AND ppo.user=" . db_escape($_SESSION['wa_current_user']->user);
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=prj.project_id  
+            $sql .= " AND pu.project_id=prj.project_id
                 AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $sql .= " ORDER BY ppo.rejected_on,ppo.order_no  DESC ";
         $result = db_query($sql);
@@ -1424,7 +1425,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=0 and approved=0  and rejected_by=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get transfer details");
         if (db_num_rows($result)) {
@@ -1438,7 +1439,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=1 and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get transfer details");
         if (db_num_rows($result)) {
@@ -1452,7 +1453,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=2 and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get transfer details");
         if (db_num_rows($result)) {
@@ -1466,7 +1467,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=3 and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get transfer details");
         if (db_num_rows($result)) {
@@ -1480,7 +1481,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=4 and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get transfer details");
         if (db_num_rows($result)) {
@@ -1501,7 +1502,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "project_users pu";
         $sql .= " WHERE tr.project_id = prj.project_id AND tr.status IN (" . implode(',', $tr_status) . ") and approved=0 ";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=prj.project_id  
+            $sql .= " AND pu.project_id=prj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $sql .= " ORDER BY tr.tran_date,tr.status DESC ";
 
@@ -1529,7 +1530,7 @@ function project_notifications()
     $sql .= " where rejected_by>0 AND
          user=" . db_escape($_SESSION['wa_current_user']->user);
     if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-        $sql .= " AND pu.project_id=prj.project_id AND e.project_id=prj.project_id 
+        $sql .= " AND pu.project_id=prj.project_id AND e.project_id=prj.project_id
         AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
     $result = db_query($sql, "could not get transfer details");
     if (db_num_rows($result)) {
@@ -1547,10 +1548,10 @@ function project_notifications()
     " . TB_PREF . "projects prj ";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
             $sql .= " , " . TB_PREF . "project_users pu";
-        $sql .= " WHERE tr.project_id = prj.project_id AND tr.rejected_by>0 
+        $sql .= " WHERE tr.project_id = prj.project_id AND tr.rejected_by>0
     AND tr.user=" . db_escape($_SESSION['wa_current_user']->user);
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=prj.project_id  
+            $sql .= " AND pu.project_id=prj.project_id
                 AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $sql .= " ORDER BY tr.rejected_on,tr.id DESC";
         $result = db_query($sql);
@@ -1578,7 +1579,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=0 and approved=0  and rejected_by=0 AND type=" . ST_CUSTDELIVERY;
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get inspection details");
         if (db_num_rows($result)) {
@@ -1592,7 +1593,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=1 and approved=0 AND type=" . ST_CUSTDELIVERY;
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get inspection details");
         if (db_num_rows($result)) {
@@ -1606,7 +1607,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=2 and approved=0 AND type=" . ST_CUSTDELIVERY;
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get inspection details");
         if (db_num_rows($result)) {
@@ -1620,7 +1621,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=3 and approved=0 AND type=" . ST_CUSTDELIVERY;
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get inspection details");
         if (db_num_rows($result)) {
@@ -1634,7 +1635,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=4 and approved=0 AND type=" . ST_CUSTDELIVERY;
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get inspection details");
         if (db_num_rows($result)) {
@@ -1653,10 +1654,10 @@ function project_notifications()
         $sql = "SELECT  sorder.trans_no, debtor.name,sorder.ov_amount,proj.project_name FROM " . TB_PREF . "project_debtor_trans sorder," . TB_PREF . "debtors_master as debtor, " . TB_PREF . "projects as proj";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
             $sql .= " ," . TB_PREF . "project_users pu";
-        $sql .= " WHERE debtor.debtor_no = sorder.debtor_no AND sorder.project_id=proj.project_id AND sorder.status IN (" . implode(',', $ins_status) . ") 
+        $sql .= " WHERE debtor.debtor_no = sorder.debtor_no AND sorder.project_id=proj.project_id AND sorder.status IN (" . implode(',', $ins_status) . ")
              AND sorder.type=" . ST_CUSTDELIVERY . " and approved=0 ";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id  
+            $sql .= " AND pu.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $sql .= " ORDER BY sorder.tran_date,sorder.status DESC";
 
@@ -1686,7 +1687,7 @@ function project_notifications()
     $sql .= " where rejected_by>0 AND
          user=" . db_escape($_SESSION['wa_current_user']->user);
     if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-        $sql .= " AND pu.project_id=prj.project_id AND e.project_id=prj.project_id 
+        $sql .= " AND pu.project_id=prj.project_id AND e.project_id=prj.project_id
         AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
     $result = db_query($sql, "could not get inspections_details");
     if (db_num_rows($result)) {
@@ -1703,10 +1704,10 @@ function project_notifications()
     " . TB_PREF . "debtors_master as debtor," . TB_PREF . "projects prj ";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
             $sql .= " , " . TB_PREF . "project_users pu";
-        $sql .= " WHERE debtor.debtor_no = sorder.debtor_no AND sorder.project_id = prj.project_id AND 
+        $sql .= " WHERE debtor.debtor_no = sorder.debtor_no AND sorder.project_id = prj.project_id AND
     sorder.rejected_by>0 AND sorder.user=" . db_escape($_SESSION['wa_current_user']->user);
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=prj.project_id  
+            $sql .= " AND pu.project_id=prj.project_id
                 AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $sql .= "ORDER BY sorder.rejected_on,sorder.trans_no   DESC ";
         $result = db_query($sql);
@@ -1860,7 +1861,7 @@ function project_notifications()
 
         table_header($th);
 
-        $sql = "SELECT  est.contract_no,debtor.name, prj.project_name,est.project_id, est.rejected_on 
+        $sql = "SELECT  est.contract_no,debtor.name, prj.project_name,est.project_id, est.rejected_on
         FROM " . TB_PREF . "project_contract est," . TB_PREF . "debtors_master as debtor,
             " . TB_PREF . "projects prj ";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
@@ -1895,7 +1896,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=0 and trans_type=" . ST_SALESQUOTE . " and approved=0 and rejected_by=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get sales type");
         if (db_num_rows($result)) {
@@ -1909,7 +1910,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=1 and trans_type=" . ST_SALESQUOTE . " and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get sales type");
         if (db_num_rows($result)) {
@@ -1923,7 +1924,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=2 and trans_type=" . ST_SALESQUOTE . " and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get sales type");
         if (db_num_rows($result)) {
@@ -1937,7 +1938,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=3 and trans_type=" . ST_SALESQUOTE . " and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get sales type");
         if (db_num_rows($result)) {
@@ -1951,7 +1952,7 @@ function project_notifications()
             $sql .= " , " . TB_PREF . "projects as proj," . TB_PREF . "project_users pu";
         $sql .= " where status=4 and trans_type=" . ST_SALESQUOTE . " and approved=0";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id 
+            $sql .= " AND pu.project_id=proj.project_id AND e.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $result = db_query($sql, "could not get sales type");
         if (db_num_rows($result)) {
@@ -1971,10 +1972,10 @@ function project_notifications()
         $sql = "SELECT  sorder.order_no, debtor.name,sorder.total,proj.project_name FROM " . TB_PREF . "project_sales_orders sorder," . TB_PREF . "debtors_master as debtor, " . TB_PREF . "projects as proj ";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
             $sql .= " ," . TB_PREF . "project_users pu";
-        $sql .= " WHERE debtor.debtor_no = sorder.debtor_no AND sorder.project_id=proj.project_id AND sorder.status IN (" . implode(',', $prop_status) . ") 
+        $sql .= " WHERE debtor.debtor_no = sorder.debtor_no AND sorder.project_id=proj.project_id AND sorder.status IN (" . implode(',', $prop_status) . ")
             and trans_type=" . ST_SALESQUOTE . " and approved=0 ";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=proj.project_id  
+            $sql .= " AND pu.project_id=proj.project_id
             AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $sql .= " ORDER BY sorder.delivery_date,sorder.status DESC";
 
@@ -2002,7 +2003,7 @@ function project_notifications()
     $sql .= " where rejected_by>0 AND
          user=" . db_escape($_SESSION['wa_current_user']->user);
     if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-        $sql .= " AND pu.project_id=prj.project_id AND e.project_id=prj.project_id 
+        $sql .= " AND pu.project_id=prj.project_id AND e.project_id=prj.project_id
         AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
     $result = db_query($sql, "could not get prop details");
     if (db_num_rows($result)) {
@@ -2019,10 +2020,10 @@ function project_notifications()
     " . TB_PREF . "debtors_master as debtor," . TB_PREF . "projects prj ";
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
             $sql .= " , " . TB_PREF . "project_users pu";
-        $sql .= " WHERE debtor.debtor_no = sorder.debtor_no AND sorddr.project_id=prj.project_id AND 
+        $sql .= " WHERE debtor.debtor_no = sorder.debtor_no AND sorddr.project_id=prj.project_id AND
     sorder.rejected_by>0 AND sorder.user=" . db_escape($_SESSION['wa_current_user']->user);
         if (!$_SESSION["wa_current_user"]->can_access('SA_AC_ALL_PRO'))
-            $sql .= " AND pu.project_id=prj.project_id  
+            $sql .= " AND pu.project_id=prj.project_id
                 AND pu.user_id = " . db_escape($_SESSION["wa_current_user"]->username);
         $sql .= " ORDER BY sorder.rejected_on,sorder.order_no   DESC ";
         $result = db_query($sql);
@@ -2083,7 +2084,7 @@ function hrm_notifications()
         table_header($th);
 
         $sql = "SELECT  CONCAT(emp.emp_first_name, ' ', emp.emp_last_name) AS name, IF(request_type=0,'Advance Payment','Leave') as mtype,ppo.id,ppo.request_date
-            FROM " . TB_PREF . "employee_request_types ppo," . TB_PREF . "employee emp WHERE  emp.emp_id = ppo.emp_id 
+            FROM " . TB_PREF . "employee_request_types ppo," . TB_PREF . "employee emp WHERE  emp.emp_id = ppo.emp_id
             AND ppo.status IN (" . implode(',', $emp_req_status) . ")";
         $sql .= " ORDER BY ppo.request_date,ppo.status DESC";
 
@@ -2118,7 +2119,7 @@ function hrm_notifications()
 
         table_header($th);
         $sql = "SELECT  CONCAT(emp.emp_first_name, ' ', emp.emp_last_name) AS name, IF(request_type=0,'Advance Payment','Leave') as mtype,ppo.id,ppo.rejected_on
-            FROM " . TB_PREF . "employee_request_types ppo," . TB_PREF . "employee emp WHERE  emp.emp_id = ppo.emp_id 
+            FROM " . TB_PREF . "employee_request_types ppo," . TB_PREF . "employee emp WHERE  emp.emp_id = ppo.emp_id
             AND ppo.rejected_by>0 AND ppo.entered_by=" . db_escape($_SESSION['wa_current_user']->user);
         $sql .= " ORDER BY ppo.rejected_on,ppo.id   DESC ";
         $result = db_query($sql);
@@ -2161,8 +2162,8 @@ function hrm_notifications()
         }
     }
     if ($_SESSION['wa_current_user']->can_access('SA_APRV_PAYMENT_L3')) {
-        $sql = "select count(DISTINCT ba.batch_id) from " . TB_PREF . "employee_trans e 
-            LEFT JOIN " . TB_PREF . "payment_batch_employees ba  ON e.id= ba.emp_trans_id 
+        $sql = "select count(DISTINCT ba.batch_id) from " . TB_PREF . "employee_trans e
+            LEFT JOIN " . TB_PREF . "payment_batch_employees ba  ON e.id= ba.emp_trans_id
             where status=2";
         $result = db_query($sql, "could not get sales type");
         if (db_num_rows($result)) {
@@ -2202,7 +2203,7 @@ function hrm_notifications()
 
 
     $payment_req_rej_count = 0;
-    $sql = "select count(DISTINCT ba.batch_id) from " . TB_PREF . "employee_trans e 
+    $sql = "select count(DISTINCT ba.batch_id) from " . TB_PREF . "employee_trans e
         LEFT JOIN " . TB_PREF . "payment_batch_employees ba  ON e.id= ba.emp_trans_id
         where rejected_by>0 AND e.user=" . db_escape($_SESSION['wa_current_user']->user);
     $result = db_query($sql, "could not get payment_details");
@@ -2324,6 +2325,124 @@ function mr_notifications()
     }
 }
 
+function petty_cash_notifications()
+{
+    global $path_to_root;
+
+    $user_id = $_SESSION['wa_current_user']->user;
+    $role_id = $_SESSION['wa_current_user']->access;
+
+    // Check if current role can approve Petty Cash Expenses using approval_rules table
+    // ST_PETTYCASH_EXPENSE = 108
+    $can_approve = false;
+    $sql = "SELECT COUNT(*) FROM " . TB_PREF . "approval_rules
+            WHERE role_id = " . db_escape($role_id) . " AND trans_type = 108";
+    $result = db_query($sql, "could not check Petty Cash approval rules");
+    if (db_num_rows($result) && (int)db_fetch($result)[0] > 0)
+        $can_approve = true;
+
+    // Pending approvals for approvers
+    if ($can_approve) {
+        $sql = "SELECT COUNT(*) FROM " . TB_PREF . "petty_cash_expense WHERE status = 1";
+        $result = db_query($sql);
+        $pending_count = db_num_rows($result) ? (int)db_fetch($result)[0] : 0;
+
+        if ($pending_count) {
+            display_noti_heading(_('Petty Cash Expense Approvals (' . $pending_count . ')'));
+            start_noti_table(TABLESTYLE2, 'width="80%"');
+            $th = array(_('Reference'), _('Branch'), _('Entered By'), _('Date'), _('Amount'), '');
+            table_header($th);
+
+            $sql = "SELECT pce.expense_id, pce.reference, pce.expense_date,
+                    pce.total_amount, pce.total_tax,
+                    l.location_name, u.real_name as entered_by_name
+                    FROM " . TB_PREF . "petty_cash_expense pce
+                    LEFT JOIN " . TB_PREF . "locations l ON pce.loc_code = l.loc_code
+                    LEFT JOIN " . TB_PREF . "users u ON pce.entered_by = u.id
+                    WHERE pce.status = 1
+                    ORDER BY pce.expense_date ASC, pce.expense_id ASC";
+            $result = db_query($sql);
+            while ($row = db_fetch($result)) {
+                $total = $row['total_amount'] + $row['total_tax'];
+                start_row();
+                label_cell($row['reference']);
+                label_cell($row['location_name']);
+                label_cell($row['entered_by_name']);
+                label_cell(sql2date($row['expense_date']));
+                amount_cell($total);
+                echo "<td><a class='btn btn-sm btn-primary glow' href='"
+                    . $path_to_root . "/gl/pettycash/inquiry/pc_approval_inquiry.php?expense_id=" . $row['expense_id'] . "'>Review</a></td>";
+                end_row();
+            }
+            end_noti_table(2);
+        }
+    }
+
+    // Rejections for current user (expenses they entered that were rejected)
+    $sql = "SELECT COUNT(*) FROM " . TB_PREF . "petty_cash_expense
+            WHERE status = 3 AND entered_by = " . db_escape($user_id);
+    $result = db_query($sql);
+    $rej_count = db_num_rows($result) ? (int)db_fetch($result)[0] : 0;
+
+    if ($rej_count) {
+        display_noti_heading(_('Petty Cash Expense Rejections (' . $rej_count . ')'));
+        start_noti_table(TABLESTYLE2, 'width="80%"');
+        $th = array(_('Reference'), _('Branch'), _('Date'), _('Reason'), '');
+        table_header($th);
+
+        $sql = "SELECT pce.expense_id, pce.reference, pce.expense_date, pce.rejection_reason,
+                l.location_name
+                FROM " . TB_PREF . "petty_cash_expense pce
+                LEFT JOIN " . TB_PREF . "locations l ON pce.loc_code = l.loc_code
+                WHERE pce.status = 3 AND pce.entered_by = " . db_escape($user_id) . "
+                ORDER BY pce.rejected_date DESC";
+        $result = db_query($sql);
+        while ($row = db_fetch($result)) {
+            start_row();
+            label_cell($row['reference']);
+            label_cell($row['location_name']);
+            label_cell(sql2date($row['expense_date']));
+            label_cell(htmlspecialchars(substr($row['rejection_reason'] ?? '', 0, 80)));
+            echo "<td><a class='btn btn-sm btn-warning glow' href='"
+                . $path_to_root . "/gl/pettycash/pc_expense_entry.php?expense_id=" . $row['expense_id'] . "'>Edit</a></td>";
+            end_row();
+        }
+        end_noti_table(2);
+    }
+
+    // Voided expenses for current user (expenses they entered that were voided)
+    $sql = "SELECT COUNT(*) FROM " . TB_PREF . "petty_cash_expense
+            WHERE status = 4 AND entered_by = " . db_escape($user_id);
+    $result = db_query($sql);
+    $void_count = db_num_rows($result) ? (int)db_fetch($result)[0] : 0;
+
+    if ($void_count) {
+        display_noti_heading(_('Petty Cash Expense Voided (' . $void_count . ')'));
+        start_noti_table(TABLESTYLE2, 'width="80%"');
+        $th = array(_('Reference'), _('Branch'), _('Date'), _('Reason'), '');
+        table_header($th);
+
+        $sql = "SELECT pce.expense_id, pce.reference, pce.expense_date, pce.rejection_reason,
+                l.location_name
+                FROM " . TB_PREF . "petty_cash_expense pce
+                LEFT JOIN " . TB_PREF . "locations l ON pce.loc_code = l.loc_code
+                WHERE pce.status = 4 AND pce.entered_by = " . db_escape($user_id) . "
+                ORDER BY pce.rejected_date DESC";
+        $result = db_query($sql);
+        while ($row = db_fetch($result)) {
+            start_row();
+            label_cell($row['reference']);
+            label_cell($row['location_name']);
+            label_cell(sql2date($row['expense_date']));
+            label_cell(htmlspecialchars(substr($row['rejection_reason'] ?? '', 0, 80)));
+            echo "<td><a class='btn btn-sm btn-secondary glow' href='"
+                . $path_to_root . "/gl/pettycash/view/view_expense.php?expense_id=" . $row['expense_id'] . "'>View</a></td>";
+            end_row();
+        }
+        end_noti_table(2);
+    }
+}
+
 function po_notifications()
 {
 
@@ -2399,7 +2518,7 @@ function po_notifications()
 
         table_header($th);
         $sql = "SELECT po.order_no, s.supp_name, po.ord_date,po.total FROM " . TB_PREF . "purch_orders po,
-            " . TB_PREF . "suppliers s  WHERE  s.supplier_id = po.supplier_id 
+            " . TB_PREF . "suppliers s  WHERE  s.supplier_id = po.supplier_id
                     AND po.rejected_by>0 AND po.created_by=" . db_escape($_SESSION['wa_current_user']->user);
         $sql .= " ORDER BY po.rejected_on,po.ord_date  DESC";
         $result = db_query($sql);
@@ -2437,6 +2556,7 @@ if (check_module('FrontHrm'))
 if (check_module('po_approval'))
     po_notifications();
 mr_notifications();
+petty_cash_notifications();
 
 end_outer_table();
 end_form();

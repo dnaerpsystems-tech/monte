@@ -555,9 +555,12 @@ function submit_petty_cash_expense($expense_id)
 {
     $sql = "UPDATE ".TB_PREF."petty_cash_expense SET 
             status = 1,
+            rejected_by = NULL,
+            rejected_date = NULL,
+            rejection_reason = NULL,
             submitted_date = NOW()
             WHERE expense_id = ".db_escape($expense_id)."
-            AND status = 0";
+            AND (status = 0 OR status = 3)";
     
     db_query($sql, "Could not submit expense");
     

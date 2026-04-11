@@ -2,7 +2,7 @@
 /**********************************************************************
  * Petty Cash Management Module - Expense Entry
  * Copyright (C) Monterose ERP System
- * 
+ *
  * Branch users enter petty cash expenses
  ***********************************************************************/
 $page_security = 'SA_PETTYCASH_EXPENSE';
@@ -25,7 +25,7 @@ if (isset($_GET['AddedID'])) {
     $expense_id = $_GET['AddedID'];
     $expense = get_petty_cash_expense($expense_id);
     page(_($help_context = "Petty Cash Expense Entry"), false, false, "", $js);
-    display_notification_centered(sprintf(_("Expense entry %s has been saved as draft."), 
+    display_notification_centered(sprintf(_("Expense entry %s has been saved as draft."),
         $expense['reference']));
     hyperlink_params($_SERVER['PHP_SELF'], _("&Edit this Expense"), "expense_id=$expense_id");
     hyperlink_params($_SERVER['PHP_SELF'], _("Enter &New Expense"), "NewExpense=1");
@@ -35,9 +35,9 @@ if (isset($_GET['SubmittedID'])) {
     $expense_id = $_GET['SubmittedID'];
     $expense = get_petty_cash_expense($expense_id);
     page(_($help_context = "Petty Cash Expense Entry"), false, false, "", $js);
-    display_notification_centered(sprintf(_("Expense entry %s has been submitted for approval."), 
+    display_notification_centered(sprintf(_("Expense entry %s has been submitted for approval."),
         $expense['reference']));
-    hyperlink_params($path_to_root . "/gl/pettycash/view/view_expense.php", 
+    hyperlink_params($path_to_root . "/gl/pettycash/view/view_expense.php",
         _("&View this Expense"), "expense_id=$expense_id");
     hyperlink_params($_SERVER['PHP_SELF'], _("Enter &New Expense"), "NewExpense=1");
     display_footer_exit();
@@ -46,7 +46,7 @@ if (isset($_GET['UpdatedID'])) {
     $expense_id = $_GET['UpdatedID'];
     $expense = get_petty_cash_expense($expense_id);
     page(_($help_context = "Petty Cash Expense Entry"), false, false, "", $js);
-    display_notification_centered(sprintf(_("Expense entry %s has been updated."), 
+    display_notification_centered(sprintf(_("Expense entry %s has been updated."),
         $expense['reference']));
     hyperlink_params($_SERVER['PHP_SELF'], _("Continue &Editing"), "expense_id=$expense_id");
     hyperlink_params($_SERVER['PHP_SELF'], _("Enter &New Expense"), "NewExpense=1");
@@ -76,17 +76,17 @@ if (isset($_GET['expense_id']) && !isset($_POST['loc_code'])) {
         end_page();
         exit;
     }
-    // Check if can edit
-    if ($expense['status'] != 0) {
-        display_error(_("Only draft expenses can be edited."));
-        hyperlink_params($path_to_root . "/gl/pettycash/view/view_expense.php", 
+    // Check if can edit - only drafts (0) and rejected (3) expenses can be edited
+    if ($expense['status'] != 0 && $expense['status'] != 3) {
+        display_error(_("Only draft or rejected expenses can be edited."));
+        hyperlink_params($path_to_root . "/gl/pettycash/view/view_expense.php",
             _("View this Expense"), "expense_id=$expense_id");
         end_page();
         exit;
     }
-    // Check access - only the creator can edit their own draft expenses
+    // Check access - only the creator can edit their own expenses
     if ($expense['entered_by'] != $_SESSION['wa_current_user']->user) {
-        display_error(_("You don't have permission to edit this expense. Only the creator can edit draft expenses."));
+        display_error(_("You don't have permission to edit this expense. Only the creator can edit their own expenses."));
         end_page();
         exit;
     }
@@ -198,7 +198,7 @@ if (isset($_POST['SaveDraft']) && can_save()) {
         // Update existing
         update_petty_cash_expense($expense['expense_id'], $expense['expense_date'], $expense['memo_']);
         // Delete existing items
-        $sql = "DELETE FROM ".TB_PREF."petty_cash_expense_details 
+        $sql = "DELETE FROM ".TB_PREF."petty_cash_expense_details
                 WHERE expense_id = ".db_escape($expense['expense_id']);
         db_query($sql, "Could not delete expense details");
         $expense_id = $expense['expense_id'];
@@ -248,7 +248,7 @@ if (isset($_POST['Submit']) && can_save()) {
         begin_transaction();
         if ($expense['expense_id'] > 0) {
             update_petty_cash_expense($expense['expense_id'], $expense['expense_date'], $expense['memo_']);
-            $sql = "DELETE FROM ".TB_PREF."petty_cash_expense_details 
+            $sql = "DELETE FROM ".TB_PREF."petty_cash_expense_details
                     WHERE expense_id = ".db_escape($expense['expense_id']);
             db_query($sql, "Could not delete expense details");
             $expense_id = $expense['expense_id'];
@@ -320,7 +320,7 @@ end_outer_table(1);
 //-----------------------------------------------------------------------------------
 display_heading(_("Expense Items"));
 start_table(TABLESTYLE, "width='95%'");
-$th = array(_("#"), _("GL Account"), _("Description"), _("Amount"), _("Tax"), _("Tax Amount"), 
+$th = array(_("#"), _("GL Account"), _("Description"), _("Amount"), _("Tax"), _("Tax Amount"),
             _("Total"), _("Invoice Ref"), _("Invoice Date"), "");
 table_header($th);
 $total_amount = 0;
@@ -364,7 +364,7 @@ end_table(1);
 //-----------------------------------------------------------------------------------
 display_heading2(_("Add Expense Item"));
 start_table(TABLESTYLE2);
-gl_all_accounts_list_row(_("Expense GL Account:"), 'expense_gl_account', null, false, false, 
+gl_all_accounts_list_row(_("Expense GL Account:"), 'expense_gl_account', null, false, false,
                           _("Select Account"), true);
 text_row(_("Description:"), 'description', null, 50, 200);
 amount_row(_("Amount (Net):"), 'amount');

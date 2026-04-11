@@ -595,6 +595,53 @@ $reports->addReport(RC_GL, 710, _('Audit Trail'),
         _('Orientation') => 'ORIENTATION',
         _('Destination') => 'DESTINATION'));
 
+//-----------------------------------------------------------------------------------
+// Petty Cash Reports
+//-----------------------------------------------------------------------------------
+$reports->addReportClass(_('Petty Cash'), RC_PETTYCASH);
+
+$reports->addReport(RC_PETTYCASH, 901, _('Branch Petty Cash &Balance'),
+    array(_('As of Date') => 'DATE',
+        _('Branch') => 'LOCATIONS',
+        _('Comments') => 'TEXTBOX',
+        _('Orientation') => 'ORIENTATION',
+        _('Destination') => 'DESTINATION'));
+
+$reports->addReport(RC_PETTYCASH, 902, _('Expense by &Category'),
+    array(_('Start Date') => 'DATEBEGINM',
+        _('End Date') => 'DATEENDM',
+        _('Branch') => 'LOCATIONS',
+        _('Comments') => 'TEXTBOX',
+        _('Orientation') => 'ORIENTATION',
+        _('Destination') => 'DESTINATION'));
+
+$reports->addReport(RC_PETTYCASH, 903, _('Petty Cash &Tax Report'),
+    array(_('Start Date') => 'DATEBEGINTAX',
+        _('End Date') => 'DATEENDTAX',
+        _('Branch') => 'LOCATIONS',
+        _('Summary Only') => 'YES_NO',
+        _('Comments') => 'TEXTBOX',
+        _('Orientation') => 'ORIENTATION',
+        _('Destination') => 'DESTINATION'));
+
+$reports->addReport(RC_PETTYCASH, 904, _('&Issuance vs Utilization'),
+    array(_('Start Date') => 'DATEBEGINM',
+        _('End Date') => 'DATEENDM',
+        _('Branch') => 'LOCATIONS',
+        _('Comments') => 'TEXTBOX',
+        _('Orientation') => 'ORIENTATION',
+        _('Destination') => 'DESTINATION'));
+
+$reports->addReport(RC_PETTYCASH, 905, _('Petty Cash &Audit Trail'),
+    array(_('Start Date') => 'DATEBEGINM',
+        _('End Date') => 'DATEENDM',
+        _('Type (0=All,1=Iss,2=Exp)') => 'TEXT',
+        _('Branch') => 'LOCATIONS',
+        _('User') => 'USERS',
+        _('Comments') => 'TEXTBOX',
+        _('Orientation') => 'ORIENTATION',
+        _('Destination') => 'DESTINATION'));
+
 add_custom_reports($reports);
 
 echo $reports->getDisplay();

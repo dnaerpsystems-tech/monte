@@ -48,6 +48,8 @@ $refline_options = array(
     ST_MANURECEIVE => array('date', 'user'),
     ST_PRODUCTION_PLAN => array('date', 'location', 'user'),
     ST_DIMENSION => array('date', 'user'),
+    ST_PETTYCASH_ISSUANCE => array('date', 'location', 'user'),
+    ST_PETTYCASH_EXPENSE => array('date', 'location', 'user'),
 );
 
 $refline_placeholders = array(

@@ -12,13 +12,16 @@ include_once($path_to_root . "/gl/includes/gl_db.inc");
 include_once($path_to_root . "/gl/pettycash/includes/db/pettycash_db.inc");
 include_once($path_to_root . "/gl/pettycash/includes/pettycash_ui.inc");
 
+$is_popup = isset($_GET['popup']) && $_GET['popup'] == 1;
+
 $js = "";
 if (user_use_date_picker())
     $js .= get_js_date_picker();
 
 if ($SysPrefs->use_popup_windows)
     $js .= get_js_open_window(800, 500);
-page(_($help_context = "Petty Cash Balance Detail"), false, false, "", $js);
+
+page(_($help_context = "Petty Cash Balance Detail"), false, false, "", $js, $is_popup);
 
 //-----------------------------------------------------------------------------------
 // Get Parameters
@@ -34,23 +37,25 @@ if (empty($as_of_date)) {
 $pc_account = get_petty_cash_account_by_location($loc_code);
 if (!$pc_account) {
     display_error(_("Invalid location or no petty cash account configured."));
-    end_page();
+    end_page($is_popup);
     exit;
 }
 
 //-----------------------------------------------------------------------------------
-// Filter Form
+// Filter Form (hide in popup mode)
 //-----------------------------------------------------------------------------------
-start_form();
-start_table(TABLESTYLE_NOBORDER);
-start_row();
-date_cells(_("From Date:"), 'from_date', '', true);
-date_cells(_("To Date:"), 'as_of_date', '', true);
-hidden('loc_code', $loc_code);
-submit_cells('Search', _("Search"), '', _("Search"), 'default');
-end_row();
-end_table();
-end_form();
+if (!$is_popup) {
+    start_form();
+    start_table(TABLESTYLE_NOBORDER);
+    start_row();
+    date_cells(_("From Date:"), 'from_date', '', true);
+    date_cells(_("To Date:"), 'as_of_date', '', true);
+    hidden('loc_code', $loc_code);
+    submit_cells('Search', _("Search"), '', _("Search"), 'default');
+    end_row();
+    end_table();
+    end_form();
+}
 
 if (!isset($_POST['from_date'])) {
     $_POST['from_date'] = add_days($as_of_date, -30);
@@ -282,11 +287,13 @@ end_row();
 end_table(1);
 
 //-----------------------------------------------------------------------------------
-// Back Link
+// Back Link (hide in popup mode)
 //-----------------------------------------------------------------------------------
-echo "<br>";
-echo "<center>";
-echo "<a href='" . $path_to_root . "/gl/pettycash/inquiry/pc_balance_inquiry.php'>" . _("Back to Balance Inquiry") . "</a>";
-echo "</center>";
+if (!$is_popup) {
+    echo "<br>";
+    echo "<center>";
+    echo "<a href='" . $path_to_root . "/gl/pettycash/inquiry/pc_balance_inquiry.php'>" . _("Back to Balance Inquiry") . "</a>";
+    echo "</center>";
+}
 
-end_page();
+end_page($is_popup);

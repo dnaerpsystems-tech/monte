@@ -7,71 +7,52 @@
  ***********************************************************************/
 $page_security = 'SA_PETTYCASH_EXPENSE';
 $path_to_root = "../..";
-
 include_once($path_to_root . "/includes/session.inc");
 include_once($path_to_root . "/includes/date_functions.inc");
 include_once($path_to_root . "/includes/data_checks.inc");
 include_once($path_to_root . "/includes/ui.inc");
 include_once($path_to_root . "/gl/pettycash/includes/db/pettycash_db.inc");
 include_once($path_to_root . "/gl/pettycash/includes/pettycash_ui.inc");
-
 $js = "";
 if ($SysPrefs->use_popup_windows)
     $js .= get_js_open_window(800, 500);
 if (user_use_date_picker())
     $js .= get_js_date_picker();
-
 //-----------------------------------------------------------------------------------
 // Handle success messages
 //-----------------------------------------------------------------------------------
 if (isset($_GET['AddedID'])) {
     $expense_id = $_GET['AddedID'];
     $expense = get_petty_cash_expense($expense_id);
-    
     page(_($help_context = "Petty Cash Expense Entry"), false, false, "", $js);
-    
     display_notification_centered(sprintf(_("Expense entry %s has been saved as draft."), 
         $expense['reference']));
-    
     hyperlink_params($_SERVER['PHP_SELF'], _("&Edit this Expense"), "expense_id=$expense_id");
     hyperlink_params($_SERVER['PHP_SELF'], _("Enter &New Expense"), "NewExpense=1");
-    
     display_footer_exit();
 }
-
 if (isset($_GET['SubmittedID'])) {
     $expense_id = $_GET['SubmittedID'];
     $expense = get_petty_cash_expense($expense_id);
-    
     page(_($help_context = "Petty Cash Expense Entry"), false, false, "", $js);
-    
     display_notification_centered(sprintf(_("Expense entry %s has been submitted for approval."), 
         $expense['reference']));
-    
     hyperlink_params($path_to_root . "/gl/pettycash/view/view_expense.php", 
         _("&View this Expense"), "expense_id=$expense_id");
     hyperlink_params($_SERVER['PHP_SELF'], _("Enter &New Expense"), "NewExpense=1");
-    
     display_footer_exit();
 }
-
 if (isset($_GET['UpdatedID'])) {
     $expense_id = $_GET['UpdatedID'];
     $expense = get_petty_cash_expense($expense_id);
-    
     page(_($help_context = "Petty Cash Expense Entry"), false, false, "", $js);
-    
     display_notification_centered(sprintf(_("Expense entry %s has been updated."), 
         $expense['reference']));
-    
     hyperlink_params($_SERVER['PHP_SELF'], _("Continue &Editing"), "expense_id=$expense_id");
     hyperlink_params($_SERVER['PHP_SELF'], _("Enter &New Expense"), "NewExpense=1");
-    
     display_footer_exit();
 }
-
 page(_($help_context = "Petty Cash Expense Entry"), false, false, "", $js);
-
 //-----------------------------------------------------------------------------------
 // Initialize expense
 //-----------------------------------------------------------------------------------
@@ -86,18 +67,15 @@ if (isset($_GET['NewExpense']) || !isset($_SESSION['pc_expense'])) {
         'items' => array()
     );
 }
-
 // Load existing expense for editing
 if (isset($_GET['expense_id']) && !isset($_POST['loc_code'])) {
     $expense_id = $_GET['expense_id'];
     $expense = get_petty_cash_expense($expense_id);
-    
     if (!$expense) {
         display_error(_("Expense not found."));
         end_page();
         exit;
     }
-    
     // Check if can edit
     if ($expense['status'] != 0) {
         display_error(_("Only draft expenses can be edited."));
@@ -106,15 +84,12 @@ if (isset($_GET['expense_id']) && !isset($_POST['loc_code'])) {
         end_page();
         exit;
     }
-    
-    // Check access
-    if ($expense['entered_by'] != $_SESSION['wa_current_user']->user && 
-        !$_SESSION['wa_current_user']->can_access('SA_PETTYCASH_APPROVE')) {
-        display_error(_("You don't have permission to edit this expense."));
+    // Check access - only the creator can edit their own draft expenses
+    if ($expense['entered_by'] != $_SESSION['wa_current_user']->user) {
+        display_error(_("You don't have permission to edit this expense. Only the creator can edit draft expenses."));
         end_page();
         exit;
     }
-    
     $_SESSION['pc_expense'] = array(
         'expense_id' => $expense_id,
         'reference' => $expense['reference'],
@@ -123,7 +98,6 @@ if (isset($_GET['expense_id']) && !isset($_POST['loc_code'])) {
         'memo_' => $expense['memo_'],
         'items' => array()
     );
-    
     // Load items
     $details = get_petty_cash_expense_details($expense_id);
     while ($detail = db_fetch($details)) {
@@ -142,13 +116,10 @@ if (isset($_GET['expense_id']) && !isset($_POST['loc_code'])) {
         );
     }
 }
-
 $expense = &$_SESSION['pc_expense'];
-
 //-----------------------------------------------------------------------------------
 // Handle item actions
 //-----------------------------------------------------------------------------------
-
 // Add item
 if (isset($_POST['AddItem'])) {
     if (strlen($_POST['expense_gl_account']) == 0) {
@@ -166,7 +137,6 @@ if (isset($_POST['AddItem'])) {
             $tax_type = get_tax_type($_POST['tax_type_id']);
             $tax_amount = round(input_num('amount') * ($tax_type['rate'] / 100), user_price_dec());
         }
-        
         $expense['items'][] = array(
             'detail_id' => 0,
             'expense_gl_account' => $_POST['expense_gl_account'],
@@ -180,7 +150,6 @@ if (isset($_POST['AddItem'])) {
             'dimension2_id' => get_post('dimension2_id', 0),
             'remarks' => $_POST['line_remarks']
         );
-        
         // Clear form
         $_POST['expense_gl_account'] = '';
         $_POST['description'] = '';
@@ -191,64 +160,52 @@ if (isset($_POST['AddItem'])) {
         $_POST['line_remarks'] = '';
     }
 }
-
 // Delete item
 $delete_item = find_submit('Delete');
 if ($delete_item != -1) {
     unset($expense['items'][$delete_item]);
     $expense['items'] = array_values($expense['items']); // Re-index
 }
-
 //-----------------------------------------------------------------------------------
 // Save functions
 //-----------------------------------------------------------------------------------
 function can_save()
 {
     global $expense;
-    
     if (strlen($expense['loc_code']) == 0) {
         display_error(_("You must select a branch."));
         set_focus('loc_code');
         return false;
     }
-    
     if (!is_date($expense['expense_date'])) {
         display_error(_("The expense date is invalid."));
         set_focus('expense_date');
         return false;
     }
-    
     if (count($expense['items']) == 0) {
         display_error(_("You must add at least one expense item."));
         return false;
     }
-    
     return true;
 }
-
 // Save as draft
 if (isset($_POST['SaveDraft']) && can_save()) {
     $expense['loc_code'] = $_POST['loc_code'];
     $expense['expense_date'] = $_POST['expense_date'];
     $expense['memo_'] = $_POST['memo_'];
-    
     begin_transaction();
-    
     if ($expense['expense_id'] > 0) {
         // Update existing
         update_petty_cash_expense($expense['expense_id'], $expense['expense_date'], $expense['memo_']);
-        
         // Delete existing items
         $sql = "DELETE FROM ".TB_PREF."petty_cash_expense_details 
                 WHERE expense_id = ".db_escape($expense['expense_id']);
         db_query($sql, "Could not delete expense details");
-        
         $expense_id = $expense['expense_id'];
     } else {
         // Create new
         $expense_id = add_petty_cash_expense($expense['loc_code'], $expense['expense_date'], $expense['memo_']);
     }
-    
     // Add items
     foreach ($expense['items'] as $item) {
         add_petty_cash_expense_detail(
@@ -265,49 +222,39 @@ if (isset($_POST['SaveDraft']) && can_save()) {
             $item['remarks']
         );
     }
-    
     commit_transaction();
-    
     unset($_SESSION['pc_expense']);
-    
     if ($expense['expense_id'] > 0) {
         meta_forward($_SERVER['PHP_SELF'], "UpdatedID=$expense_id");
     } else {
         meta_forward($_SERVER['PHP_SELF'], "AddedID=$expense_id");
     }
 }
-
 // Submit for approval
 if (isset($_POST['Submit']) && can_save()) {
     $expense['loc_code'] = $_POST['loc_code'];
     $expense['expense_date'] = $_POST['expense_date'];
     $expense['memo_'] = $_POST['memo_'];
-    
     // Check balance
     $total = 0;
     foreach ($expense['items'] as $item) {
         $total += $item['amount'] + $item['tax_amount'];
     }
-    
     $balance = get_petty_cash_balance($expense['loc_code']);
     if ($total > $balance) {
         display_error(sprintf(_("Total expense amount (%s) exceeds available petty cash balance (%s)."),
             price_format($total), price_format($balance)));
     } else {
         begin_transaction();
-        
         if ($expense['expense_id'] > 0) {
             update_petty_cash_expense($expense['expense_id'], $expense['expense_date'], $expense['memo_']);
-            
             $sql = "DELETE FROM ".TB_PREF."petty_cash_expense_details 
                     WHERE expense_id = ".db_escape($expense['expense_id']);
             db_query($sql, "Could not delete expense details");
-            
             $expense_id = $expense['expense_id'];
         } else {
             $expense_id = add_petty_cash_expense($expense['loc_code'], $expense['expense_date'], $expense['memo_']);
         }
-        
         foreach ($expense['items'] as $item) {
             add_petty_cash_expense_detail(
                 $expense_id,
@@ -323,39 +270,28 @@ if (isset($_POST['Submit']) && can_save()) {
                 $item['remarks']
             );
         }
-        
         // Submit - change status
         submit_petty_cash_expense($expense_id);
-        
         // Send notification
         send_expense_submission_notification($expense_id);
-        
         commit_transaction();
-        
         unset($_SESSION['pc_expense']);
-        
         meta_forward($_SERVER['PHP_SELF'], "SubmittedID=$expense_id");
     }
 }
-
 //-----------------------------------------------------------------------------------
 // Display Form
 //-----------------------------------------------------------------------------------
 start_form();
-
 start_outer_table(TABLESTYLE2);
-
 table_section(1);
-
 if ($expense['expense_id'] > 0) {
     label_row(_("Reference:"), $expense['reference']);
     hidden('expense_id', $expense['expense_id']);
 } else {
     label_row(_("Reference:"), _("Will be generated on save"));
 }
-
 date_row(_("Expense Date:"), 'expense_date', '', true);
-
 // Branch selection
 echo "<tr><td class='label'>" . _("Branch:") . "</td><td>";
 if ($expense['expense_id'] > 0) {
@@ -368,7 +304,6 @@ if ($expense['expense_id'] > 0) {
     echo user_petty_cash_locations_list('loc_code', $expense['loc_code'], true);
 }
 echo "</td></tr>";
-
 // Show balance if location selected
 if (!empty($_POST['loc_code'])) {
     $expense['loc_code'] = $_POST['loc_code'];
@@ -377,55 +312,41 @@ if (!empty($expense['loc_code'])) {
     $balance = get_petty_cash_balance($expense['loc_code']);
     label_row(_("Available Balance:"), display_petty_cash_balance($expense['loc_code']));
 }
-
 table_section(2);
-
 textarea_row(_("Memo:"), 'memo_', $expense['memo_'], 40, 3);
-
 end_outer_table(1);
-
 //-----------------------------------------------------------------------------------
 // Items List
 //-----------------------------------------------------------------------------------
 display_heading(_("Expense Items"));
-
 start_table(TABLESTYLE, "width='95%'");
 $th = array(_("#"), _("GL Account"), _("Description"), _("Amount"), _("Tax"), _("Tax Amount"), 
             _("Total"), _("Invoice Ref"), _("Invoice Date"), "");
 table_header($th);
-
 $total_amount = 0;
 $total_tax = 0;
 $k = 0;
-
 foreach ($expense['items'] as $index => $item) {
     alt_table_row_color($k);
-    
     label_cell($index + 1);
     label_cell($item['expense_gl_account'] . " - " . get_gl_account_name($item['expense_gl_account']));
     label_cell($item['description']);
     amount_cell($item['amount']);
-    
     if ($item['tax_type_id']) {
         $tax_type = get_tax_type($item['tax_type_id']);
         label_cell($tax_type['name'] . " " . $tax_type['rate'] . "%");
     } else {
         label_cell("-");
     }
-    
     amount_cell($item['tax_amount']);
     amount_cell($item['amount'] + $item['tax_amount']);
     label_cell($item['invoice_ref']);
     label_cell($item['invoice_date']);
-    
     delete_button_cell("Delete$index", _("Remove"));
-    
     end_row();
-    
     $total_amount += $item['amount'];
     $total_tax += $item['tax_amount'];
 }
-
 // Totals row
 start_row("class='totalrow'");
 label_cell(_("Total"), "colspan='3' style='font-weight:bold'");
@@ -437,37 +358,23 @@ label_cell("");
 label_cell("");
 label_cell("");
 end_row();
-
 end_table(1);
-
 //-----------------------------------------------------------------------------------
 // Add Item Form
 //-----------------------------------------------------------------------------------
 display_heading2(_("Add Expense Item"));
-
 start_table(TABLESTYLE2);
-
 gl_all_accounts_list_row(_("Expense GL Account:"), 'expense_gl_account', null, false, false, 
                           _("Select Account"), true);
-
 text_row(_("Description:"), 'description', null, 50, 200);
-
 amount_row(_("Amount (Net):"), 'amount');
-
 pc_tax_types_list_row(_("Tax Type:"), 'tax_type_id', null, true, false);
-
 text_row(_("Invoice/Receipt Ref:"), 'invoice_ref', null, 30, 60);
-
 date_row(_("Invoice Date:"), 'invoice_date', '', false);
-
 text_row(_("Line Remarks:"), 'line_remarks', null, 50, 255);
-
 end_table(1);
-
 submit_center('AddItem', _("Add Item"), true, '', 'default');
-
 br();
-
 //-----------------------------------------------------------------------------------
 // Action buttons
 //-----------------------------------------------------------------------------------
@@ -479,60 +386,39 @@ if (count($expense['items']) > 0) {
 }
 end_row();
 end_table();
-
 end_form();
-
 //-----------------------------------------------------------------------------------
 // Helper functions
 //-----------------------------------------------------------------------------------
 function send_expense_submission_notification($expense_id)
 {
     global $path_to_root;
-    
     $expense = get_petty_cash_expense($expense_id);
     if (!$expense) return;
-    
     // Get users with approval permission
     $sql = "SELECT DISTINCT u.id, u.user_id, u.real_name, u.email
             FROM ".TB_PREF."users u
-            JOIN ".TB_PREF."security_roles sr ON u.role_id = sr.id
-            WHERE u.email IS NOT NULL
-            AND u.email != ''
-            AND u.inactive = 0";
-    $users = db_query($sql, "Could not get approvers");
-    
-    $company = get_company_prefs();
-    
-    $subject = sprintf(_("Petty Cash Expense Submitted: %s"), $expense['reference']);
-    
-    $total = $expense['total_amount'] + $expense['total_tax'];
-    
-    $body = "<html><body>";
-    $body .= "<h2>" . _("Petty Cash Expense Submitted for Approval") . "</h2>";
-    $body .= "<table border='1' cellpadding='5' cellspacing='0'>";
-    $body .= "<tr><td><b>" . _("Reference") . "</b></td><td>" . $expense['reference'] . "</td></tr>";
-    $body .= "<tr><td><b>" . _("Branch") . "</b></td><td>" . $expense['location_name'] . "</td></tr>";
-    $body .= "<tr><td><b>" . _("Date") . "</b></td><td>" . sql2date($expense['expense_date']) . "</td></tr>";
-    $body .= "<tr><td><b>" . _("Amount") . "</b></td><td>" . price_format($expense['total_amount']) . "</td></tr>";
-    $body .= "<tr><td><b>" . _("Tax") . "</b></td><td>" . price_format($expense['total_tax']) . "</td></tr>";
-    $body .= "<tr><td><b>" . _("Total") . "</b></td><td>" . price_format($total) . "</td></tr>";
-    $body .= "<tr><td><b>" . _("Submitted By") . "</b></td><td>" . $expense['entered_by_name'] . "</td></tr>";
-    $body .= "</table>";
-    $body .= "<p>" . _("Please review and approve or reject this expense.") . "</p>";
-    $body .= "<p><small>" . _("This is an automated message from") . " " . $company['coy_name'] . "</small></p>";
-    $body .= "</body></html>";
-    
-    while ($user = db_fetch($users)) {
-        if (!empty($user['email'])) {
-            include_once($path_to_root . "/reporting/includes/class.mail.inc");
-            $mail = new email();
-            $mail->to($user['email']);
-            $mail->subject($subject);
-            $mail->text($body);
-            $mail->from($company['email']);
-            $mail->send();
-        }
+            JOIN ".TB_PREF."security_roles r ON u.role_id = r.id
+            WHERE r.role LIKE '%SA_PETTYCASH_APPROVE%'
+              AND u.inactive = 0
+              AND u.email IS NOT NULL
+              AND u.email != ''";
+    $result = db_query($sql, "Could not get approvers");
+    while ($user = db_fetch($result)) {
+        $subject = sprintf(_("Petty Cash Expense %s Submitted for Approval"), $expense['reference']);
+        $message = sprintf(
+            _("A new petty cash expense has been submitted for your approval:\n\n" .
+              "Reference: %s\n" .
+              "Branch: %s\n" .
+              "Amount: %s\n" .
+              "Submitted By: %s\n\n" .
+              "Please review and approve or reject this expense."),
+            $expense['reference'],
+            $expense['location_name'],
+            price_format($expense['total_amount'] + $expense['total_tax']),
+            $expense['entered_by_name']
+        );
+        send_mail($user['email'], $subject, $message);
     }
 }
-
 end_page();

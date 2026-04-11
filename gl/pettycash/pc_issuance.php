@@ -158,6 +158,7 @@ if (isset($_POST['Process']) && can_process()) {
     // Cr: Bank Account
 
     $trans_no = get_next_trans_no(ST_JOURNAL);
+    $journal_ref = $Refs->get_next(ST_JOURNAL, null, $issuance_date);
 
     // Debit petty cash account
     add_gl_trans(ST_JOURNAL, $trans_no, $issuance_date, $pc_account['pc_gl_account'],
@@ -171,16 +172,16 @@ if (isset($_POST['Process']) && can_process()) {
 
     // Add bank transaction
     add_bank_trans(ST_JOURNAL, $trans_no, $_POST['source_bank_account'],
-        $reference, $issuance_date, -$amount, PT_MISC, 0,
+        $journal_ref, $issuance_date, -$amount, PT_MISC, 0,
         get_company_pref('curr_default'), "", 1);
 
-    // Save reference for the GL Journal entry (so it shows in GL transaction view)
-    $Refs->save(ST_JOURNAL, $trans_no, $reference);
-
-
-    // Add journal header
+    // Add journal header with proper journal reference
     add_journal(ST_JOURNAL, $trans_no, $amount, $issuance_date, get_company_pref('curr_default'),
-        $reference, '', 1, $issuance_date, $issuance_date);
+        $journal_ref, '', 1, $issuance_date, $issuance_date);
+
+    // Save reference for the GL Journal entry
+    $Refs->save(ST_JOURNAL, $trans_no, $journal_ref);
+    add_audit_trail(ST_JOURNAL, $trans_no, $issuance_date);
 
     // Add comments
     add_comments(ST_JOURNAL, $trans_no, $issuance_date,

@@ -58,7 +58,11 @@ page(_($help_context = "Petty Cash Expense Entry"), false, false, "", $js);
 //-----------------------------------------------------------------------------------
 // Initialize expense
 //-----------------------------------------------------------------------------------
-if (isset($_GET['NewExpense']) || !isset($_SESSION['pc_expense'])) {
+// Only initialize on fresh page load (NewExpense), not on AJAX refreshes
+$is_ajax_request = isset($_POST['_focus']) || isset($_POST['loc_code']) || isset($_POST['AddItem'])
+                   || isset($_POST['SaveDraft']) || isset($_POST['Submit']);
+
+if ((isset($_GET['NewExpense']) && !$is_ajax_request) || !isset($_SESSION['pc_expense'])) {
     unset($_SESSION['pc_expense']);
     $_SESSION['pc_expense'] = array(
         'expense_id' => 0,
@@ -119,6 +123,15 @@ if (isset($_GET['expense_id']) && !isset($_POST['loc_code'])) {
     }
 }
 $expense = &$_SESSION['pc_expense'];
+
+//-----------------------------------------------------------------------------------
+// Handle location change (AJAX)
+//-----------------------------------------------------------------------------------
+if (isset($_POST['loc_code']) && $_POST['loc_code'] != $expense['loc_code']) {
+    $expense['loc_code'] = $_POST['loc_code'];
+    $Ajax->activate('pc_balance_value');
+}
+
 //-----------------------------------------------------------------------------------
 // Handle item actions
 //-----------------------------------------------------------------------------------
@@ -312,14 +325,17 @@ if ($expense['expense_id'] > 0) {
     echo user_petty_cash_locations_list('loc_code', $expense['loc_code'], true);
 }
 echo "</td></tr>";
-// Show balance if location selected
-if (!empty($_POST['loc_code'])) {
-    $expense['loc_code'] = $_POST['loc_code'];
-}
+// Show balance if location selected - wrap in span for AJAX update
+start_row();
+label_cell(_("Available Balance:"));
+echo "<td><span id='pc_balance_value'>";
 if (!empty($expense['loc_code'])) {
-    $balance = get_petty_cash_balance($expense['loc_code']);
-    label_row(_("Available Balance:"), display_petty_cash_balance($expense['loc_code']));
+    echo display_petty_cash_balance($expense['loc_code']);
+} else {
+    echo "<span class='infotext'>" . _("Select a branch") . "</span>";
 }
+echo "</span></td>";
+end_row();
 table_section(2);
 textarea_row(_("Memo:"), 'memo_', $expense['memo_'], 40, 3);
 file_row(_("Attach File:"), 'filename', 'filename');

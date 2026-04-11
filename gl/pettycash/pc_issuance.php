@@ -44,6 +44,13 @@ if (isset($_GET['AddedID'])) {
 page(_($help_context = "Petty Cash Issuance"), false, false, "", $js);
 
 //-----------------------------------------------------------------------------------
+// Ajax update when location or bank account changes
+//-----------------------------------------------------------------------------------
+if (list_updated('loc_code') || list_updated('source_bank_account')) {
+    $Ajax->activate('_page_body');
+}
+
+//-----------------------------------------------------------------------------------
 // Handle new issuance request
 //-----------------------------------------------------------------------------------
 if (isset($_GET['NewIssuance']) || !isset($_POST['loc_code'])) {

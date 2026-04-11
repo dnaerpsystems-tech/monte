@@ -12,6 +12,7 @@ define('RC_DIMENSIONS', 4);
 define('RC_BANKING', 5);
 define('RC_GL', 6);
 define('RC_FIXEDASSETS', 7);
+define('RC_PETTYCASH', 8);
 
 class BoxReports
 {

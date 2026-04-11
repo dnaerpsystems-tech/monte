@@ -10,7 +10,9 @@ include_once($path_to_root . "/includes/date_functions.inc");
 include_once($path_to_root . "/includes/ui.inc");
 include_once($path_to_root . "/gl/pettycash/includes/db/pettycash_db.inc");
 include_once($path_to_root . "/gl/pettycash/includes/pettycash_ui.inc");
-page(_($help_context = "View Petty Cash Expense"));
+
+$is_popup = isset($_GET['popup']) && $_GET['popup'] == 1;
+page(_($help_context = "View Petty Cash Expense"), false, false, "", "", $is_popup);
 if (!isset($_GET['expense_id'])) {
     display_error(_("No expense ID specified."));
     end_page();
@@ -44,27 +46,27 @@ label_cells(_("Created"), sql2date($expense['created_at']), "class='label'");
 end_row();
 if ($expense['status'] == 1) { // Submitted
     start_row();
-    label_cells(_("Submitted"), $expense['submitted_date'] ? sql2date($expense['submitted_date']) : "-", 
+    label_cells(_("Submitted"), $expense['submitted_date'] ? sql2date($expense['submitted_date']) : "-",
                 "class='label'", "colspan='3'");
     end_row();
 }
 if ($expense['status'] == 2) { // Approved
     start_row();
     label_cells(_("Approved By"), $expense['approved_by_name'], "class='label'");
-    label_cells(_("Approved Date"), $expense['approved_date'] ? sql2date($expense['approved_date']) : "-", 
+    label_cells(_("Approved Date"), $expense['approved_date'] ? sql2date($expense['approved_date']) : "-",
                 "class='label'");
     end_row();
 }
 if ($expense['status'] == 3) { // Rejected
     start_row();
     label_cells(_("Rejected By"), $expense['rejected_by_name'], "class='label'");
-    label_cells(_("Rejected Date"), $expense['rejected_date'] ? sql2date($expense['rejected_date']) : "-", 
+    label_cells(_("Rejected Date"), $expense['rejected_date'] ? sql2date($expense['rejected_date']) : "-",
                 "class='label'");
     end_row();
     if (!empty($expense['rejection_reason'])) {
         start_row();
-        label_cells(_("Rejection Reason"), 
-                    "<span class='redfg'>" . $expense['rejection_reason'] . "</span>", 
+        label_cells(_("Rejection Reason"),
+                    "<span class='redfg'>" . $expense['rejection_reason'] . "</span>",
                     "class='label'", "colspan='3'");
         end_row();
     }
@@ -79,7 +81,7 @@ end_table(1);
 display_heading2(_("Expense Items"));
 $details = get_petty_cash_expense_details($expense_id);
 start_table(TABLESTYLE, "width='90%'");
-$th = array(_("#"), _("GL Account"), _("Description"), _("Amount"), _("Tax Type"), 
+$th = array(_("#"), _("GL Account"), _("Description"), _("Amount"), _("Tax Type"),
             _("Tax Amount"), _("Total"), _("Invoice Ref"), _("Invoice Date"), _("Remarks"));
 table_header($th);
 $total_amount = 0;
@@ -160,16 +162,18 @@ while ($row = db_fetch($history)) {
     end_row();
 }
 end_table(1);
-// Action links
-br();
-// Edit button (only for draft and owner)
-if ($expense['status'] == 0) {
-    if ($expense['entered_by'] == $_SESSION['wa_current_user']->user) {
-        hyperlink_params($path_to_root . "/gl/pettycash/pc_expense_entry.php", 
-            _("Edit Expense"), "expense_id=$expense_id");
-        echo " | ";
+// Action links (hide in popup mode)
+if (!$is_popup) {
+    br();
+    // Edit button (only for draft and owner)
+    if ($expense['status'] == 0) {
+        if ($expense['entered_by'] == $_SESSION['wa_current_user']->user) {
+            hyperlink_params($path_to_root . "/gl/pettycash/pc_expense_entry.php",
+                _("Edit Expense"), "expense_id=$expense_id");
+            echo " | ";
+        }
     }
+    hyperlink_params($path_to_root . "/gl/pettycash/inquiry/pc_expense_inquiry.php",
+        _("Back to Expense Inquiry"), "");
 }
-hyperlink_params($path_to_root . "/gl/pettycash/inquiry/pc_expense_inquiry.php", 
-    _("Back to Expense Inquiry"), "");
-end_page();
+end_page($is_popup);

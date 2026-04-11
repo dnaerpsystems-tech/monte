@@ -447,21 +447,22 @@ function cash_bank_accounts_list_row($label, $name, $selected_id = null,
 //==============================================================================
 
 /**
- * Get link to view petty cash issuance
+ * Get link to view petty cash issuance (popup window)
  */
 function get_pc_issuance_view_link($issuance_id, $reference)
 {
-    return "<a href='" . $GLOBALS['path_to_root'] . 
-           "/gl/pettycash/view/view_issuance.php?issuance_id=$issuance_id'>$reference</a>";
+    global $path_to_root;
+    $url = $path_to_root . "/gl/pettycash/view/view_issuance.php?issuance_id=$issuance_id&popup=1";
+    return "<a target='_blank' href='$url' onclick=\"javascript:openWindow(this.href,this.target); return false;\">$reference</a>";
 }
-
 /**
- * Get link to view petty cash expense
+ * Get link to view petty cash expense (popup window)
  */
 function get_pc_expense_view_link($expense_id, $reference)
 {
-    return "<a href='" . $GLOBALS['path_to_root'] . 
-           "/gl/pettycash/view/view_expense.php?expense_id=$expense_id'>$reference</a>";
+    global $path_to_root;
+    $url = $path_to_root . "/gl/pettycash/view/view_expense.php?expense_id=$expense_id&popup=1";
+    return "<a target='_blank' href='$url' onclick=\"javascript:openWindow(this.href,this.target); return false;\">$reference</a>";
 }
 
 /**

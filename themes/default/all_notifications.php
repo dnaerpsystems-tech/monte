@@ -8,7 +8,11 @@ include_once($path_to_root . '/includes/ui.inc');
 include_once($path_to_root . '/includes/ui/db_pager_view.inc');
 include_once($path_to_root . '/includes/db/approval_db.inc');
 add_access_extensions();
-page(_('Read All Notifications'));
+
+$js = "";
+if ($SysPrefs->use_popup_windows)
+    $js .= get_js_open_window(800, 500);
+page(_('Read All Notifications'), false, false, "", $js);
 
 function start_noti_table($class = false, $extra = "", $padding = '2', $spacing = '0')
 {
@@ -2435,8 +2439,8 @@ function petty_cash_notifications()
             label_cell($row['location_name']);
             label_cell(sql2date($row['expense_date']));
             label_cell(htmlspecialchars(substr($row['rejection_reason'] ?? '', 0, 80)));
-            echo "<td><a class='btn btn-sm btn-secondary glow' href='"
-                . $path_to_root . "/gl/pettycash/view/view_expense.php?expense_id=" . $row['expense_id'] . "'>View</a></td>";
+            $view_url = $path_to_root . "/gl/pettycash/view/view_expense.php?expense_id=" . $row['expense_id'] . "&popup=1";
+            echo "<td><a class='btn btn-sm btn-secondary glow' target='_blank' href='" . $view_url . "' onclick=\"javascript:openWindow(this.href,this.target); return false;\">View</a></td>";
             end_row();
         }
         end_noti_table(2);

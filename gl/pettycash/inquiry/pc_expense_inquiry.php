@@ -13,6 +13,8 @@ include_once($path_to_root . "/gl/pettycash/includes/pettycash_ui.inc");
 $js = "";
 if (user_use_date_picker())
     $js .= get_js_date_picker();
+if ($SysPrefs->use_popup_windows)
+    $js .= get_js_open_window(800, 500);
 page(_($help_context = "Petty Cash Expense Inquiry"), false, false, "", $js);
 //-----------------------------------------------------------------------------------
 // Filter Form
@@ -77,8 +79,9 @@ while ($row = db_fetch($expenses)) {
     label_cell($row['entered_by_name']);
     // Actions
     echo "<td>";
-    // View
-    echo "<a href='" . $path_to_root . "/gl/pettycash/view/view_expense.php?expense_id=" . $row['expense_id'] . "'>" . _("View") . "</a>";
+    // View (popup)
+    $view_url = $path_to_root . "/gl/pettycash/view/view_expense.php?expense_id=" . $row['expense_id'] . "&popup=1";
+    echo "<a target='_blank' href='" . $view_url . "' onclick=\"javascript:openWindow(this.href,this.target); return false;\">" . _("View") . "</a>";
     // Edit (only draft and owner)
     if ($row['status'] == 0) {
         if ($row['entered_by'] == $_SESSION['wa_current_user']->user) {
@@ -111,7 +114,7 @@ end_row();
 end_table(1);
 // Add new expense button
 if ($_SESSION['wa_current_user']->can_access('SA_PETTYCASH_EXPENSE')) {
-    hyperlink_params($path_to_root . "/gl/pettycash/pc_expense_entry.php", 
+    hyperlink_params($path_to_root . "/gl/pettycash/pc_expense_entry.php",
         _("Enter New Expense"), "NewExpense=1");
 }
 end_page();

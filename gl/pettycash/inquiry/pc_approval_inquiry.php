@@ -18,6 +18,8 @@ include_once($path_to_root . "/includes/db/approval_db.inc");
 $js = "";
 if (user_use_date_picker())
     $js .= get_js_date_picker();
+if ($SysPrefs->use_popup_windows)
+    $js .= get_js_open_window(800, 500);
 //-----------------------------------------------------------------------------------
 // Check if user has approval permission based on role configuration
 //-----------------------------------------------------------------------------------
@@ -373,7 +375,9 @@ while ($row = db_fetch($expenses)) {
     if ($row['status'] == 1) {
         echo "<a href='" . $_SERVER['PHP_SELF'] . "?expense_id=" . $row['expense_id'] . "'>" . _("Review") . "</a>";
     } else {
-        echo "<a href='" . $path_to_root . "/gl/pettycash/view/view_expense.php?expense_id=" . $row['expense_id'] . "'>" . _("View") . "</a>";
+        // View (popup)
+        $view_url = $path_to_root . "/gl/pettycash/view/view_expense.php?expense_id=" . $row['expense_id'] . "&popup=1";
+        echo "<a target='_blank' href='" . $view_url . "' onclick=\"javascript:openWindow(this.href,this.target); return false;\">" . _("View") . "</a>";
     }
     echo "</td>";
     end_row();

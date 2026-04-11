@@ -38,8 +38,8 @@ if (isset($_GET['SubmittedID'])) {
     page(_($help_context = "Petty Cash Expense Entry"), false, false, "", $js);
     display_notification_centered(sprintf(_("Expense entry %s has been submitted for approval."),
         $expense['reference']));
-    hyperlink_params($path_to_root . "/gl/pettycash/view/view_expense.php",
-        _("&View this Expense"), "expense_id=$expense_id");
+    $view_url = $path_to_root . "/gl/pettycash/view/view_expense.php?expense_id=$expense_id&popup=1";
+    echo "<a target='_blank' href='$view_url' onclick=\"javascript:openWindow(this.href,this.target); return false;\">" . _("&View this Expense") . "</a><br>";
     hyperlink_params($_SERVER['PHP_SELF'], _("Enter &New Expense"), "NewExpense=1");
     display_footer_exit();
 }
@@ -80,8 +80,8 @@ if (isset($_GET['expense_id']) && !isset($_POST['loc_code'])) {
     // Check if can edit - only drafts (0) and rejected (3) expenses can be edited
     if ($expense['status'] != 0 && $expense['status'] != 3) {
         display_error(_("Only draft or rejected expenses can be edited."));
-        hyperlink_params($path_to_root . "/gl/pettycash/view/view_expense.php",
-            _("View this Expense"), "expense_id=$expense_id");
+        $view_url = $path_to_root . "/gl/pettycash/view/view_expense.php?expense_id=$expense_id&popup=1";
+        echo "<a target='_blank' href='$view_url' onclick=\"javascript:openWindow(this.href,this.target); return false;\">" . _("View this Expense") . "</a><br>";
         end_page();
         exit;
     }

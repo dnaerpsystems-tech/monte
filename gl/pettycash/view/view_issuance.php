@@ -12,7 +12,8 @@ include_once($path_to_root . "/includes/ui.inc");
 include_once($path_to_root . "/gl/pettycash/includes/db/pettycash_db.inc");
 include_once($path_to_root . "/gl/pettycash/includes/pettycash_ui.inc");
 
-page(_($help_context = "View Petty Cash Issuance"));
+$is_popup = isset($_GET['popup']) && $_GET['popup'] == 1;
+page(_($help_context = "View Petty Cash Issuance"), false, false, "", "", $is_popup);
 
 if (!isset($_GET['issuance_id'])) {
     display_error(_("No issuance ID specified."));
@@ -51,7 +52,7 @@ end_row();
 
 start_row();
 label_cells(_("Issued By"), $issuance['issued_by_name'], "class='label'");
-label_cells(_("Issued Date/Time"), sql2date($issuance['issued_date']) . " " . 
+label_cells(_("Issued Date/Time"), sql2date($issuance['issued_date']) . " " .
     date('H:i', strtotime($issuance['issued_date'])), "class='label'");
 end_row();
 
@@ -66,13 +67,13 @@ end_table(1);
 // Show linked journal entry
 if ($issuance['trans_no']) {
     display_heading2(_("Journal Entry"));
-    
+
     $result = get_gl_trans(ST_JOURNAL, $issuance['trans_no']);
-    
+
     start_table(TABLESTYLE, "width='80%'");
     $th = array(_("Account Code"), _("Account Name"), _("Debit"), _("Credit"), _("Memo"));
     table_header($th);
-    
+
     while ($row = db_fetch($result)) {
         start_row();
         label_cell($row['account']);
@@ -87,9 +88,9 @@ if ($issuance['trans_no']) {
         label_cell($row['memo_']);
         end_row();
     }
-    
+
     end_table(1);
-    
+
     display_note(get_gl_view_str(ST_JOURNAL, $issuance['trans_no'], _("View Full Journal Entry")));
 }
 
@@ -113,9 +114,10 @@ while ($row = db_fetch($history)) {
 
 end_table(1);
 
-// Navigation links
-br();
-hyperlink_params($path_to_root . "/gl/pettycash/inquiry/pc_balance_inquiry.php", 
-    _("Back to Balance Inquiry"), "");
-
-end_page();
+// Navigation links (hide in popup mode)
+if (!$is_popup) {
+    br();
+    hyperlink_params($path_to_root . "/gl/pettycash/inquiry/pc_balance_inquiry.php",
+        _("Back to Balance Inquiry"), "");
+}
+end_page($is_popup);

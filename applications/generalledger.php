@@ -74,8 +74,23 @@ class general_ledger_app extends application
         $this->add_rapp_function(2, _("&Revaluation of Currency Accounts"),
             "gl/manage/revaluate_currencies.php?", 'SA_EXCHANGERATE', MENU_MAINTENANCE);
 
+        // Petty Cash Management Module
+        $this->add_module(_("Petty Cash"));
+        $this->add_lapp_function(3, _("Petty Cash &Setup"),
+            "gl/pettycash/pc_setup.php?", 'SA_PETTYCASH_SETUP', MENU_MAINTENANCE);
+        $this->add_lapp_function(3, _("Petty Cash &Issuance"),
+            "gl/pettycash/pc_issuance.php?NewIssuance=1", 'SA_PETTYCASH_ISSUANCE', MENU_TRANSACTION);
+        $this->add_lapp_function(3, _("&Expense Entry"),
+            "gl/pettycash/pc_expense_entry.php?NewExpense=1", 'SA_PETTYCASH_EXPENSE', MENU_TRANSACTION);
+        $this->add_rapp_function(3, _("&Balance Inquiry"),
+            "gl/pettycash/inquiry/pc_balance_inquiry.php?", 'SA_PETTYCASH_VIEW', MENU_INQUIRY);
+        $this->add_rapp_function(3, _("E&xpense Inquiry"),
+            "gl/pettycash/inquiry/pc_expense_inquiry.php?", 'SA_PETTYCASH_VIEW', MENU_INQUIRY);
+        $this->add_rapp_function(3, _("&Pending Approvals"),
+            "gl/pettycash/inquiry/pc_approval_inquiry.php?", 'SA_PETTYCASH_APPROVE', MENU_INQUIRY);
+        $this->add_rapp_function(3, _("Petty Cash &Reports"),
+            "reporting/reports_main.php?Class=9", 'SA_PETTYCASH_REPORT', MENU_REPORT);
+
         $this->add_extensions();
     }
 }
-
-

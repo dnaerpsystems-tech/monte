@@ -290,7 +290,7 @@ if (isset($_POST['Submit']) && can_save()) {
 //-----------------------------------------------------------------------------------
 // Display Form
 //-----------------------------------------------------------------------------------
-start_form();
+start_form(true); // Enable multipart/form-data for file uploads
 start_outer_table(TABLESTYLE2);
 table_section(1);
 if ($expense['expense_id'] > 0) {

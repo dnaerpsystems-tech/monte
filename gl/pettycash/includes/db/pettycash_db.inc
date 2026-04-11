@@ -879,8 +879,6 @@ function approve_petty_cash_expense_with_gl($expense_id, $approval_comments = ''
         null
     );
     
-    // Save reference
-    // Note: Reference already saved for ST_PETTYCASH_EXPENSE, no need to save again
     
     // Add journal header
     add_journal(
@@ -896,6 +894,8 @@ function approve_petty_cash_expense_with_gl($expense_id, $approval_comments = ''
         $trans_date
     );
     
+    // Save reference for the GL Journal entry (so it shows in GL transaction view)
+    $Refs->save(ST_JOURNAL, $trans_no, $reference);
     // Add comments
     $comment = sprintf(_("Petty Cash Expense from %s"), $pc_account['pc_name']);
     if (!empty($approval_comments)) {

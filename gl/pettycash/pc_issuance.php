@@ -174,7 +174,9 @@ if (isset($_POST['Process']) && can_process()) {
         $reference, $issuance_date, -$amount, PT_MISC, 0,
         get_company_pref('curr_default'), "", 1);
 
-    // Note: Reference already saved by add_petty_cash_issuance()
+    // Save reference for the GL Journal entry (so it shows in GL transaction view)
+    $Refs->save(ST_JOURNAL, $trans_no, $reference);
+
 
     // Add journal header
     add_journal(ST_JOURNAL, $trans_no, $amount, $issuance_date, get_company_pref('curr_default'),

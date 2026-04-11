@@ -13,6 +13,7 @@ include_once($path_to_root . "/includes/data_checks.inc");
 include_once($path_to_root . "/includes/ui.inc");
 include_once($path_to_root . "/gl/pettycash/includes/db/pettycash_db.inc");
 include_once($path_to_root . "/gl/pettycash/includes/pettycash_ui.inc");
+include_once($path_to_root . "/admin/db/attachments_db.inc");
 $js = "";
 if ($SysPrefs->use_popup_windows)
     $js .= get_js_open_window(800, 500);
@@ -222,6 +223,9 @@ if (isset($_POST['SaveDraft']) && can_save()) {
             $item['remarks']
         );
     }
+    // Handle file attachment
+    $expense_data = get_petty_cash_expense($expense_id);
+    add_attachment_to_trans(ST_PETTYCASH_EXPENSE, $expense_id, ST_PETTYCASH_EXPENSE, $expense_data['reference']);
     commit_transaction();
     unset($_SESSION['pc_expense']);
     if ($expense['expense_id'] > 0) {
@@ -274,6 +278,9 @@ if (isset($_POST['Submit']) && can_save()) {
         submit_petty_cash_expense($expense_id);
         // Send notification
         send_expense_submission_notification($expense_id);
+        // Handle file attachment
+        $expense_data = get_petty_cash_expense($expense_id);
+        add_attachment_to_trans(ST_PETTYCASH_EXPENSE, $expense_id, ST_PETTYCASH_EXPENSE, $expense_data['reference']);
         commit_transaction();
         unset($_SESSION['pc_expense']);
         meta_forward($_SERVER['PHP_SELF'], "SubmittedID=$expense_id");
@@ -314,6 +321,10 @@ if (!empty($expense['loc_code'])) {
 }
 table_section(2);
 textarea_row(_("Memo:"), 'memo_', $expense['memo_'], 40, 3);
+file_row(_("Attach File:"), 'filename', 'filename');
+if ($expense['expense_id'] > 0) {
+    show_attachments(ST_PETTYCASH_EXPENSE, $expense['expense_id']);
+}
 end_outer_table(1);
 //-----------------------------------------------------------------------------------
 // Items List

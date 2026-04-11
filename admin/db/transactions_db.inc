@@ -241,6 +241,10 @@ function get_systype_db_info($type)
             return array(TB_PREF . "production_plan", null, "trans_id", "reference", null);
         case     ST_MATERIALREQUEST :
             return array(TB_PREF . "material_request", null, "request_id", "reference", "request_date");
+        case     ST_PETTYCASH_ISSUANCE :
+            return array(TB_PREF . "petty_cash_issuance", null, "issuance_id", "reference", "issuance_date");
+        case     ST_PETTYCASH_EXPENSE :
+            return array(TB_PREF . "petty_cash_expense", null, "expense_id", "reference", "expense_date");
     }
 
     display_db_error("invalid type ($type) sent to get_systype_db_info", "", true);

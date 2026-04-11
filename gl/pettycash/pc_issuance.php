@@ -262,7 +262,7 @@ if (!empty($_POST['loc_code']) && !empty($_POST['amount']) && input_num('amount'
             // Credit line
             start_row();
             label_cell($bank_account['account_code']);
-            label_cell($bank_account['account_name'] . " (" . $bank_account['bank_account_name'] . ")");
+            label_cell(get_gl_account_name($bank_account['account_code']) . " (" . $bank_account['bank_account_name'] . ")");
             label_cell("");
             amount_cell($amount);
             end_row();

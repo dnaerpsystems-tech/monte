@@ -60,6 +60,9 @@ if (!$is_popup) {
 if (!isset($_POST['from_date'])) {
     $_POST['from_date'] = add_days($as_of_date, -30);
 }
+if (!isset($_POST['as_of_date'])) {
+    $_POST['as_of_date'] = $as_of_date;
+}
 $from_date = $_POST['from_date'];
 $to_date = $_POST['as_of_date'];
 

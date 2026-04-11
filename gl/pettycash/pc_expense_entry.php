@@ -11,6 +11,7 @@ include_once($path_to_root . "/includes/session.inc");
 include_once($path_to_root . "/includes/date_functions.inc");
 include_once($path_to_root . "/includes/data_checks.inc");
 include_once($path_to_root . "/includes/ui.inc");
+include_once($path_to_root . "/gl/includes/gl_ui.inc");
 include_once($path_to_root . "/gl/pettycash/includes/db/pettycash_db.inc");
 include_once($path_to_root . "/gl/pettycash/includes/pettycash_ui.inc");
 include_once($path_to_root . "/admin/db/attachments_db.inc");
@@ -205,7 +206,7 @@ if (isset($_POST['SaveDraft']) && can_save()) {
         $expense_id = $expense['expense_id'];
     } else {
         // Create new
-        $expense_id = add_petty_cash_expense($expense['loc_code'], $expense['expense_date'], $expense['memo_']);
+        $expense_id = add_petty_cash_expense($expense['loc_code'], $expense['expense_date'], $expense['memo_'], $_POST['reference']);
     }
     // Add items
     foreach ($expense['items'] as $item) {
@@ -257,7 +258,7 @@ if (isset($_POST['Submit']) && can_save()) {
             db_query($sql, "Could not delete expense details");
             $expense_id = $expense['expense_id'];
         } else {
-            $expense_id = add_petty_cash_expense($expense['loc_code'], $expense['expense_date'], $expense['memo_']);
+            $expense_id = add_petty_cash_expense($expense['loc_code'], $expense['expense_date'], $expense['memo_'], $_POST['reference']);
         }
         foreach ($expense['items'] as $item) {
             add_petty_cash_expense_detail(
@@ -296,7 +297,7 @@ if ($expense['expense_id'] > 0) {
     label_row(_("Reference:"), $expense['reference']);
     hidden('expense_id', $expense['expense_id']);
 } else {
-    label_row(_("Reference:"), _("Will be generated on save"));
+    ref_row(_("Reference:"), 'reference', '', $Refs->get_next(ST_PETTYCASH_EXPENSE, null, get_post('expense_date')), false, ST_PETTYCASH_EXPENSE, array('date' => get_post('expense_date')));
 }
 date_row(_("Expense Date:"), 'expense_date', '', true);
 // Branch selection
